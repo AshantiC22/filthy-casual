@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A09}
+.co{--co-out:cubic-bezier(.2,.9,.25,1);--co-spring:cubic-bezier(.3,1.5,.5,1);position:relative;overflow:hidden;background-color:#0B0A09;color:#E6D7B8;font-family:'Barlow Condensed',sans-serif}
+.co *,.co *::before,.co *::after{box-sizing:border-box}
+.ch{position:absolute;left:0;right:0;top:0;height:126px;z-index:20;pointer-events:none}
+.ch>*{pointer-events:auto}
+.ch-strip{position:absolute;left:0;right:0;top:0;height:92px;background-color:#E6D7B8;background-image:url(/_blob/efc3fc7402b92a4ff5ca1d65d00517f6);box-shadow:inset 0 0 90px rgba(96,62,22,.28);clip-path:polygon(0 0,100% 0,100.00% 94.0%,97.78% 94.6%,95.56% 95.2%,93.33% 94.9%,91.11% 94.8%,88.89% 94.6%,86.67% 94.8%,84.44% 94.8%,82.22% 95.1%,80.00% 94.3%,77.78% 95.0%,75.56% 95.0%,73.33% 95.3%,71.11% 95.2%,68.89% 95.0%,66.67% 95.3%,64.44% 95.6%,62.22% 95.5%,60.00% 95.5%,57.78% 95.8%,55.56% 95.4%,53.33% 94.7%,51.11% 94.9%,48.89% 94.6%,46.67% 93.7%,44.44% 93.3%,42.22% 93.1%,40.00% 92.6%,37.78% 91.9%,35.56% 91.9%,33.33% 92.4%,31.11% 92.2%,28.89% 91.9%,26.67% 92.1%,24.44% 92.4%,22.22% 92.3%,20.00% 92.5%,17.78% 93.0%,15.56% 92.9%,13.33% 92.5%,11.11% 92.7%,8.89% 92.8%,6.67% 93.3%,4.44% 92.7%,2.22% 92.4%,0.00% 92.0%)}
+.ch-logo{position:absolute;left:50%;top:6px;width:120px;transform:translateX(-50%) rotate(-2deg);display:block}
+.ch-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.ch-tape{position:absolute;z-index:2;width:46px;height:16px;background-color:rgba(226,211,170,.86);box-shadow:0 1px 2px rgba(0,0,0,.18);clip-path:polygon(3% 8%,97% 0,100% 88%,94% 100%,6% 92%,0 20%)}
+.ch-tape.t1{left:-10px;top:12px;transform:rotate(-28deg)}
+.ch-tape.t2{right:-12px;top:14px;transform:rotate(24deg)}
+.ch-back,.ch-secure{position:absolute;top:30px;display:flex;align-items:center;gap:8px;margin:0;font:700 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0B0A09;text-decoration:none}
+.ch-back{left:48px;transition:color .15s}
+.ch-back svg{transition:transform .25s var(--co-spring)}
+.ch-back:hover{color:#B3241B}
+.ch-back:hover svg{transform:translateX(-3px)}
+.ch-back:focus-visible,.ch-logo:focus-visible{outline:2px solid #B3241B;outline-offset:4px}
+.ch-secure{right:48px}
+.m .ch{height:96px}
+.m .ch-strip{height:64px}
+.m .ch-logo{width:78px;top:4px}
+.m .ch-tape{width:32px;height:12px}
+.m .ch-back{left:10px;top:16px;width:44px;height:30px;justify-content:center}
+.m .ch-back span,.m .ch-secure span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.m .ch-secure{right:18px;top:24px}
+.cf{position:absolute;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;padding:26px 0 30px;border-top:1px solid rgba(230,215,184,.14);font-weight:600;font-size:15px;letter-spacing:.04em;color:#8F8676}
+.cf nav{display:flex;gap:20px;flex-wrap:wrap}
+.cf a{color:#CFC3A8;text-decoration:none;transition:color .15s}
+.cf a:hover{color:#E3A51C}
+.cf a:focus-visible{outline:2px solid #E3A51C;outline-offset:3px}
+.cf p{margin:0}
+.m .cf{left:20px;right:20px;flex-direction:column;align-items:flex-start;gap:12px;padding:22px 0 26px}
+.m .cf{font-size:14px}
+.m .cf nav{gap:14px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.cx{position:absolute;left:120px;top:150px;width:640px;margin:0}
+.cx-t{margin:0;font:400 64px/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.cx-flag{margin:16px 0 0;max-width:600px;border:1px dashed #C42E25;color:#E0574D;font:700 10.5px/1.5 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 9px 6px}
+.cx-cap{margin:34px 0 12px;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#8F8676}
+.cx-exb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cx-wal{position:relative;height:54px;border:1px solid rgba(230,215,184,.32);background-color:#141210;color:#E6D7B8;font:800 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .12s}
+.cx-wal:hover{background-color:#E6D7B8;border-color:#E6D7B8;color:#0B0A09}
+.cx-wal:active{transform:translate(2px,2px)}
+.cx-wal:focus-visible,.cx-pay:focus-visible,.cx-tab:focus-visible{outline:2px solid #E3A51C;outline-offset:3px}
+.cx-wal.busy{color:transparent;background-color:#E6D7B8}
+.cx-wal.busy .cx-spin{display:block;border-color:rgba(11,10,9,.25);border-top-color:#0B0A09}
+.cx-or{display:flex;align-items:center;gap:16px;margin:28px 0 0;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#8F8676}
+.cx-or::before,.cx-or::after{content:"";flex:1;height:1px;background-color:rgba(230,215,184,.16)}
+.cx-sec{margin-top:44px}
+.cx-h{display:flex;align-items:baseline;gap:14px;margin:0 0 18px;font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.cx-h span{font:800 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#E3A51C}
+.cx-row{display:grid;gap:14px;margin-top:14px}
+.cx-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cx-row.c3{grid-template-columns:1.35fr 1fr .8fr}
+.cx-f{position:relative;min-width:0}
+.cx-l{display:flex;justify-content:flex-start;align-items:baseline;gap:8px;margin-bottom:7px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#CFC3A8;white-space:nowrap}
+.cx-l i{margin-left:6px;font-style:normal;font-weight:600;letter-spacing:.04em;text-transform:none;color:#8F8676}
+.cx-l em{margin-left:auto;font-style:normal;font-weight:700;letter-spacing:.04em;text-transform:none;font-size:14px;color:#E0574D;overflow:hidden;text-overflow:ellipsis}
+.cx-in{display:block;width:100%;height:54px;margin:0;padding:0 16px;border:1px solid rgba(230,215,184,.24);border-radius:0;background-color:#141210;color:#E6D7B8;font:600 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;outline:none;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.cx-in::placeholder{color:#5E574C}
+.cx-in:hover{border-color:rgba(230,215,184,.42)}
+.cx-in:focus{border-color:#E3A51C;box-shadow:0 0 0 1px #E3A51C;background-color:#181613}
+.cx-f.bad .cx-in{border-color:#C42E25;box-shadow:0 0 0 1px #C42E25}
+.cx-sel{position:relative;display:block}
+.cx-sel .chev{position:absolute;right:16px;top:20px;color:#CFC3A8;pointer-events:none}
+.cx-sel select{padding-right:40px;cursor:pointer}
+.cx-sel option{background-color:#141210;color:#E6D7B8}
+.cx-note{margin:8px 0 0;font-weight:600;font-size:15px;color:#8F8676}
+.cx-check{display:inline-flex;align-items:center;gap:12px;margin-top:16px;font-weight:600;font-size:17px;color:#CFC3A8;cursor:pointer}
+.cx-check input{position:absolute;opacity:0;width:1px;height:1px}
+.cx-check .box{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.5px solid rgba(230,215,184,.5);color:#0B0A09;transition:background-color .15s,border-color .15s}
+.cx-check .box svg{transform:scale(0);transition:transform .25s var(--co-spring)}
+.cx-check input:checked+.box{background-color:#E3A51C;border-color:#E3A51C}
+.cx-check input:checked+.box svg{transform:scale(1)}
+.cx-check input:focus-visible+.box{outline:2px solid #E3A51C;outline-offset:3px}
+.cx-on-list{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;font-weight:600;font-size:17px;color:#CFC3A8}
+.cx-on-list svg{color:#E3A51C}
+.cx-ship{margin:0;padding:0;border:0;display:grid;gap:10px}
+.cx-rad{position:relative;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:14px;height:76px;padding:0 20px;border:1px solid rgba(230,215,184,.24);background-color:#141210;cursor:pointer;transition:border-color .18s,background-color .18s}
+.cx-rad:hover{border-color:rgba(230,215,184,.45)}
+.cx-rad input{position:absolute;opacity:0;width:1px;height:1px}
+.cx-rad .dot{width:20px;height:20px;border:1.5px solid rgba(230,215,184,.55);display:flex;align-items:center;justify-content:center}
+.cx-rad .dot::after{content:"";width:10px;height:10px;background-color:#E3A51C;transform:scale(0);transition:transform .25s var(--co-spring)}
+.cx-rad.on{border-color:#E6D7B8;background-color:#191714;box-shadow:inset 3px 0 0 #E3A51C}
+.cx-rad.on .dot{border-color:#E3A51C}
+.cx-rad.on .dot::after{transform:scale(1)}
+.cx-rad input:focus-visible~.dot{outline:2px solid #E3A51C;outline-offset:3px}
+.cx-rad b{display:block;font-weight:800;font-size:19px;letter-spacing:.03em;text-transform:uppercase}
+.cx-rad small{display:block;margin-top:3px;font-weight:600;font-size:15px;color:#8F8676}
+.cx-rad .p{font-weight:800;font-size:19px}
+.cx-rad .p.free{color:#E3A51C}
+.cx-sec-note{display:flex;align-items:center;gap:8px;margin:-6px 0 16px;font-weight:600;font-size:15px;color:#8F8676}
+.cx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid rgba(230,215,184,.24);border-bottom:0}
+.cx-tab{position:relative;height:54px;border:0;border-right:1px solid rgba(230,215,184,.24);background-color:#0F0E0C;color:#8F8676;font:800 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:color .15s,background-color .15s}
+.cx-tab:last-child{border-right:0}
+.cx-tab:hover{color:#E6D7B8}
+.cx-tab.on{background-color:#141210;color:#E6D7B8}
+.cx-tab.on::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background-color:#E3A51C}
+.cx-panel{height:212px;padding:22px 20px;border:1px solid rgba(230,215,184,.24);background-color:#141210}
+.cx-panel .cx-in{background-color:#0E0D0B}
+.cx-panel .cx-row:first-child{margin-top:0}
+.cx-card{position:relative}
+.cx-brand{position:absolute;right:12px;bottom:15px;font:700 10px/1 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#0B0A09;background-color:#E6D7B8;padding:5px 6px 4px}
+.cx-brand.off{display:none}
+.cx-alt{display:flex;flex-direction:column;justify-content:center;height:100%}
+.cx-alt b{font:400 30px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.cx-alt p{margin:12px 0 0;max-width:460px;font-weight:600;font-size:17px;line-height:1.35;color:#CFC3A8}
+.cx-alert{min-height:24px;margin:30px 0 10px;font-weight:700;font-size:17px;color:#E0574D;visibility:hidden}
+.cx-alert.on{visibility:visible}
+.cx-pay{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:68px;border:0;background-color:#E6D7B8;color:#0B0A09;font:800 22px/1 'Barlow Condensed',sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,transform .12s}
+.cx-pay:hover{background-color:#E3A51C}
+.cx-pay:active{transform:translate(2px,2px)}
+.cx-pay.busy{cursor:progress;background-color:#E6D7B8}
+.cx-pay.done{background-color:#E3A51C}
+.cx-pay.shA{animation:cxshA .42s var(--co-out)}
+.cx-pay.shB{animation:cxshB .42s var(--co-out)}
+@keyframes cxshA{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}100%{transform:none}}
+@keyframes cxshB{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}100%{transform:none}}
+.cx-spin{display:none;width:20px;height:20px;border:2.5px solid rgba(11,10,9,.25);border-top-color:#0B0A09;border-radius:50%;animation:cxspin .7s linear infinite}
+.cx-wal .cx-spin{position:absolute;left:50%;top:50%;margin:-10px 0 0 -10px}
+.cx-pay.busy .cx-spin{display:block}
+@keyframes cxspin{to{transform:rotate(360deg)}}
+.cx-legal{margin:14px 0 0;font-weight:600;font-size:15px;color:#8F8676}
+.cx-legal a{color:#CFC3A8}
+.cx-go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:#E3A51C;text-decoration:none;visibility:hidden}
+.cx-go.on{visibility:visible}
+.co-side{position:absolute;top:118px;right:0;bottom:0;width:560px;z-index:5;background-color:#E6D7B8;background-image:url(/_blob/efc3fc7402b92a4ff5ca1d65d00517f6);box-shadow:inset 0 0 120px rgba(96,62,22,.3);color:#0B0A09;clip-path:polygon(100% 0,100% 100%,7.8px 100.0%,2.6px 97.4%,5.4px 94.9%,7.0px 92.3%,6.4px 89.7%,8.2px 87.2%,7.7px 84.6%,8.3px 82.1%,0.2px 79.5%,3.9px 76.9%,4.4px 74.4%,0.6px 71.8%,0.1px 69.2%,7.5px 66.7%,8.8px 64.1%,7.1px 61.5%,2.8px 59.0%,6.3px 56.4%,2.7px 53.8%,6.7px 51.3%,2.5px 48.7%,7.0px 46.2%,8.9px 43.6%,8.9px 41.0%,7.9px 38.5%,8.2px 35.9%,6.4px 33.3%,5.0px 30.8%,8.3px 28.2%,0.8px 25.6%,3.3px 23.1%,5.5px 20.5%,4.3px 17.9%,7.1px 15.4%,1.8px 12.8%,0.6px 10.3%,1.1px 7.7%,8.7px 5.1%,1.2px 2.6%,2.0px 0.0%);outline:none}
+.cs-in{position:sticky;top:0;padding:52px 80px 48px 64px}
+.cs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.cs-head h2{margin:0;font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.cs-head h2 span{font:700 18px/1 'Barlow Condensed',sans-serif;color:#6E6456}
+.cs-tag{font:700 10px/1 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#B3241B;border:1px solid rgba(179,36,27,.55);padding:5px 6px 4px}
+.cs-list{margin:0;padding:0;list-style:none}
+.cs-item{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:12px 0}
+.cs-thumb{position:relative;display:block;width:72px;height:90px;background-color:#D3C3A0;outline:1px solid rgba(11,10,9,.85);outline-offset:-1px}
+.cs-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.cs-thumb b{position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;padding:0 6px;background-color:#0B0A09;color:#E6D7B8;font:800 14px/1 'Barlow Condensed',sans-serif}
+.cs-name{display:block;font-weight:800;font-size:19px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+.cs-meta{display:block;margin-top:4px;font-weight:600;font-size:16px;color:#5E5547}
+.cs-price{font-weight:800;font-size:19px}
+.cs-rule{height:0;margin:18px 0;border-top:1.5px dashed rgba(11,10,9,.38)}
+.cs-promo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.cs-pin{width:100%;min-width:0;height:50px;margin:0;padding:0 14px;border:1.5px solid #0B0A09;border-radius:0;background-color:rgba(255,250,238,.45);color:#0B0A09;font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;outline:none}
+.cs-pin::placeholder{color:#7A705F;letter-spacing:.04em}
+.cs-pin:focus{box-shadow:0 0 0 2px #E3A51C}
+.cs-apply{height:50px;padding:0 22px;border:0;background-color:#0B0A09;color:#E6D7B8;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s,transform .12s}
+.cs-apply:hover{background-color:#B3241B}
+.cs-apply:active{transform:translate(2px,2px)}
+.cs-apply:focus-visible,.cs-chip button:focus-visible{outline:2px solid #B3241B;outline-offset:3px}
+.cs-perr{min-height:20px;margin:6px 0 0;font-weight:700;font-size:15px;color:#B3241B}
+.cs-chip{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 14px;background-color:#0B0A09;color:#E6D7B8;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.cs-chip button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;background:transparent;color:#E6D7B8;cursor:pointer}
+.cs-chip button:hover{color:#E3A51C}
+.cs-free{margin-top:8px}
+.cs-free p{margin:0 0 8px;font-weight:700;font-size:16px}
+.cs-track{display:block;height:6px;background-color:rgba(11,10,9,.16)}
+.cs-track span{display:block;height:100%;background-color:#0B0A09;transition:width .6s var(--co-out)}
+.cs-tot{margin:0}
+.cs-tot div{display:flex;justify-content:space-between;padding:6px 0;font-weight:700;font-size:18px}
+.cs-tot dt{color:#4A4237}
+.cs-tot dd{margin:0}
+.cs-tot dd.mute{color:#7A705F;font-weight:600}
+.cs-tot dd.disc{color:#B3241B}
+.cs-total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:16px;border-top:2px solid #0B0A09}
+.cs-total>span:first-child{font-weight:800;font-size:20px;letter-spacing:.08em;text-transform:uppercase;padding-bottom:6px}
+.cs-total b{font:400 44px/1 Anton,Impact,sans-serif}
+.cs-total small{margin-right:10px;font-weight:700;font-size:14px;letter-spacing:.1em;color:#6E6456}
+.cs-trust{margin:18px 0 0;font-weight:600;font-size:15px;color:#5E5547}
+.co-bar{display:none}
+.co-scrim{display:none}
+.cx-empty{position:absolute;left:120px;top:190px}
+.cx-empty p{margin:14px 0 28px;font-weight:600;font-size:20px;color:#CFC3A8}
+.cx-empty a{display:inline-flex;align-items:center;height:60px;padding:0 34px;background-color:#E6D7B8;color:#0B0A09;font:800 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;transition:background-color .15s}
+.cx-empty a:hover{background-color:#E3A51C}
+.d .cf{left:120px;width:640px}
+/* ---- mobile */
+.m .cx{position:relative;left:auto;top:auto;width:auto;padding:24px 20px 0}
+.m .cx-t{font-size:46px}
+.m .cx-flag{font-size:10px}
+.m .cx-cap{margin-top:26px}
+.m .cx-wal{height:50px;font-size:16px}
+.m .cx-sec{margin-top:38px}
+.m .cx-h{font-size:27px}
+.m .cx-row.c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.m .cx-row.c3>:first-child{grid-column:1 / -1}
+.m .cx-rad{height:72px;padding:0 16px;gap:12px}
+.m .cx-rad b{font-size:18px}
+.m .cx-tab{font-size:15px;letter-spacing:.06em}
+.m .cx-panel{height:236px;padding:18px 16px}
+.m .cx-alt b{font-size:26px}
+.m .cx-pay{height:64px;font-size:20px}
+.m .co-bar{position:relative;z-index:12;display:flex;align-items:center;justify-content:space-between;width:100%;height:58px;margin-top:96px;padding:0 20px;border:0;border-bottom:1px solid rgba(11,10,9,.25);background-color:#D9C8A3;background-image:url(/_blob/efc3fc7402b92a4ff5ca1d65d00517f6);background-blend-mode:multiply;color:#0B0A09;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.m .co-bar .l{display:inline-flex;align-items:center;gap:8px}
+.m .co-bar .chev{transition:transform .3s var(--co-out)}
+.m .co-bar[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.m .co-bar b{font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.m .co-bar:focus-visible{outline:2px solid #B3241B;outline-offset:-4px}
+.m .co-scrim{display:block;position:absolute;left:0;right:0;top:154px;bottom:0;z-index:10;background-color:rgba(11,10,9,.66);visibility:hidden;transition:visibility 0s .4s}
+.m .co-scrim.open{visibility:visible;transition:visibility 0s}
+.m .co-side{top:154px;left:0;right:0;bottom:auto;width:auto;z-index:11;clip-path:polygon(0 0,100% 0,100.00% 100%,96.67% calc(100% - 9px),93.33% 100%,90.00% calc(100% - 9px),86.67% 100%,83.33% calc(100% - 9px),80.00% 100%,76.67% calc(100% - 9px),73.33% 100%,70.00% calc(100% - 9px),66.67% 100%,63.33% calc(100% - 9px),60.00% 100%,56.67% calc(100% - 9px),53.33% 100%,50.00% calc(100% - 9px),46.67% 100%,43.33% calc(100% - 9px),40.00% 100%,36.67% calc(100% - 9px),33.33% 100%,30.00% calc(100% - 9px),26.67% 100%,23.33% calc(100% - 9px),20.00% 100%,16.67% calc(100% - 9px),13.33% 100%,10.00% calc(100% - 9px),6.67% 100%,3.33% calc(100% - 9px),0.00% 100%);transform:translateY(-14px);visibility:hidden;transition:transform .4s var(--co-out),visibility 0s .4s}
+.m .co-side.open{transform:none;visibility:visible;transition:transform .4s var(--co-out),visibility 0s}
+.m .cs-in{position:relative;padding:22px 20px 34px}
+.m .cs-head{display:none}
+.m .cs-total b{font-size:38px}
+.m .cx-empty{left:20px;right:20px;top:180px}
+@media (prefers-reduced-motion:reduce){.co *{transition:none!important;animation:none!important}}
+
+</style>
+</helmet>
+<div class="co {{lay}}" style="width: {{w}}; height: {{h}}">
+<header class="ch"><div class="ch-strip" aria-hidden="true"></div><a class="ch-back" href="{{shopHref}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6"></path></svg><span>Keep shopping</span></a><a class="ch-logo" href="{{homeHref}}" aria-label="FILTHY CASUAL home"><span class="ch-tape t1" aria-hidden="true"></span><span class="ch-tape t2" aria-hidden="true"></span><img src="/_blob/779f18fb7fa68f8cac575eb21e5b6f13" alt=""></a><p class="ch-secure"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" fill="none" stroke="currentColor" stroke-width="2.2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg><span>Secure checkout</span></p></header>
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+<button class="co-bar" type="button" aria-expanded="{{sumOpen}}" aria-controls="co-sum-{{sx}}" onClick="{{toggleSum}}" ref="{{sumBtnRef}}"><span class="l">{{sumBarLabel}}<svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"></path></svg></span><b>{{total}}</b></button>
+<div class="co-scrim {{sumCls}}" aria-hidden="true" onClick="{{closeSum}}"></div>
+<form class="cx" novalidate onSubmit="{{submit}}" onKeyDown="{{formKey}}" aria-labelledby="cx-title-{{sx}}">
+<h1 class="cx-t" id="cx-title-{{sx}}">Checkout</h1>
+<p class="cx-flag">&#9888; Placeholder — shipping rates, tax, promo code. Card fields are Stripe&#8217;s, styled to match. Test card 4242 4242 4242 4242</p>
+<p class="cx-cap">Express checkout</p>
+<div class="cx-exb"><sc-for list="{{wallets}}" as="wl" hint-placeholder-count="3"><button class="cx-wal {{wl.cls}}" type="button" onClick="{{wl.go}}" aria-label="{{wl.aria}}"><span class="cx-spin"></span>{{wl.label}}</button></sc-for></div>
+<p class="cx-or">or pay below</p>
+<section class="cx-sec" aria-labelledby="cx-h1-{{sx}}">
+<h2 class="cx-h" id="cx-h1-{{sx}}"><span>01</span>Contact</h2>
+<div class="cx-f {{email_cls}}"><label class="cx-l" for="cx-email-{{sx}}">Email<em id="cx-email-e{{sx}}">{{email_err}}</em></label><input id="cx-email-{{sx}}" class="cx-in" type="email" name="email" autoComplete="email" inputMode="email" placeholder="you@email.com" value="{{email_v}}" onChange="{{email_on}}" onBlur="{{email_blur}}" ref="{{email_ref}}" aria-invalid="{{email_inv}}" aria-describedby="cx-email-e{{sx}}"></div>
+<sc-if value="{{notSubbed}}" hint-placeholder-val="{{ true }}"><label class="cx-check"><input type="checkbox" checked="{{news}}" onChange="{{toggleNews}}"><span class="box"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3"></path></svg></span>Email me early access to new drops</label></sc-if>
+<sc-if value="{{subbed}}" hint-placeholder-val="{{ false }}"><p class="cx-on-list"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3"></path></svg>You&#8217;re on the early-access list.</p></sc-if>
+</section>
+<section class="cx-sec" aria-labelledby="cx-h2-{{sx}}">
+<h2 class="cx-h" id="cx-h2-{{sx}}"><span>02</span>Delivery</h2>
+<div class="cx-f"><label class="cx-l" for="cx-country-{{sx}}">Country</label><span class="cx-sel"><select id="cx-country-{{sx}}" class="cx-in" name="country" autoComplete="country"><option value="US">United States</option></select><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"></path></svg></span></div>
+<div class="cx-row c2"><div class="cx-f {{first_cls}}"><label class="cx-l" for="cx-first-{{sx}}">First name<em id="cx-first-e{{sx}}">{{first_err}}</em></label><input id="cx-first-{{sx}}" class="cx-in" type="text" name="first" autoComplete="given-name" value="{{first_v}}" onChange="{{first_on}}" onBlur="{{first_blur}}" ref="{{first_ref}}" aria-invalid="{{first_inv}}" aria-describedby="cx-first-e{{sx}}"></div><div class="cx-f {{last_cls}}"><label class="cx-l" for="cx-last-{{sx}}">Last name<em id="cx-last-e{{sx}}">{{last_err}}</em></label><input id="cx-last-{{sx}}" class="cx-in" type="text" name="last" autoComplete="family-name" value="{{last_v}}" onChange="{{last_on}}" onBlur="{{last_blur}}" ref="{{last_ref}}" aria-invalid="{{last_inv}}" aria-describedby="cx-last-e{{sx}}"></div></div>
+<div class="cx-row"><div class="cx-f {{addr_cls}}"><label class="cx-l" for="cx-addr-{{sx}}">Address<em id="cx-addr-e{{sx}}">{{addr_err}}</em></label><input id="cx-addr-{{sx}}" class="cx-in" type="text" name="addr" autoComplete="address-line1" placeholder="Street address" value="{{addr_v}}" onChange="{{addr_on}}" onBlur="{{addr_blur}}" ref="{{addr_ref}}" aria-invalid="{{addr_inv}}" aria-describedby="cx-addr-e{{sx}}"></div></div>
+<div class="cx-row"><div class="cx-f {{apt_cls}}"><label class="cx-l" for="cx-apt-{{sx}}">Apartment, suite <i>(optional)</i><em id="cx-apt-e{{sx}}">{{apt_err}}</em></label><input id="cx-apt-{{sx}}" class="cx-in" type="text" name="apt" autoComplete="address-line2" value="{{apt_v}}" onChange="{{apt_on}}" onBlur="{{apt_blur}}" ref="{{apt_ref}}" aria-invalid="{{apt_inv}}" aria-describedby="cx-apt-e{{sx}}"></div></div>
+<div class="cx-row c3"><div class="cx-f {{city_cls}}"><label class="cx-l" for="cx-city-{{sx}}">City<em id="cx-city-e{{sx}}">{{city_err}}</em></label><input id="cx-city-{{sx}}" class="cx-in" type="text" name="city" autoComplete="address-level2" value="{{city_v}}" onChange="{{city_on}}" onBlur="{{city_blur}}" ref="{{city_ref}}" aria-invalid="{{city_inv}}" aria-describedby="cx-city-e{{sx}}"></div><div class="cx-f {{state_cls}}"><label class="cx-l" for="cx-state-{{sx}}">State<em id="cx-state-e{{sx}}">{{state_err}}</em></label><span class="cx-sel"><select id="cx-state-{{sx}}" class="cx-in" name="state" autoComplete="address-level1" value="{{state_v}}" onChange="{{state_on}}" onBlur="{{state_blur}}" ref="{{state_ref}}" aria-invalid="{{state_inv}}" aria-describedby="cx-state-e{{sx}}"><option value="">Select</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"></path></svg></span></div><div class="cx-f {{zip_cls}}"><label class="cx-l" for="cx-zip-{{sx}}">ZIP<em id="cx-zip-e{{sx}}">{{zip_err}}</em></label><input id="cx-zip-{{sx}}" class="cx-in" type="text" name="zip" autoComplete="postal-code" inputMode="numeric" value="{{zip_v}}" onChange="{{zip_on}}" onBlur="{{zip_blur}}" ref="{{zip_ref}}" aria-invalid="{{zip_inv}}" aria-describedby="cx-zip-e{{sx}}"></div></div>
+<div class="cx-row"><div class="cx-f {{phone_cls}}"><label class="cx-l" for="cx-phone-{{sx}}">Phone <i>(optional)</i><em id="cx-phone-e{{sx}}">{{phone_err}}</em></label><input id="cx-phone-{{sx}}" class="cx-in" type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder="(555) 555-5555" value="{{phone_v}}" onChange="{{phone_on}}" onBlur="{{phone_blur}}" ref="{{phone_ref}}" aria-invalid="{{phone_inv}}" aria-describedby="cx-phone-e{{sx}}"></div></div>
+<p class="cx-note">Only used if the courier needs you.</p>
+</section>
+<section class="cx-sec" aria-labelledby="cx-h3-{{sx}}">
+<h2 class="cx-h" id="cx-h3-{{sx}}"><span>03</span>Shipping</h2>
+<fieldset class="cx-ship"><legend class="sr">Shipping method</legend>
+<sc-for list="{{ships}}" as="r" hint-placeholder-count="2"><label class="cx-rad {{r.cls}}"><input type="radio" name="ship-{{sx}}" value="{{r.id}}" checked="{{r.on}}" onChange="{{r.pick}}"><span class="dot"></span><span class="t"><b>{{r.label}}</b><small>{{r.days}}</small></span><span class="p {{r.pcls}}">{{r.price}}</span></label></sc-for>
+</fieldset>
+</section>
+<section class="cx-sec" aria-labelledby="cx-h4-{{sx}}">
+<h2 class="cx-h" id="cx-h4-{{sx}}"><span>04</span>Payment</h2>
+<p class="cx-sec-note"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" fill="none" stroke="currentColor" stroke-width="2.2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg>Card details go straight to Stripe. We never see or store them.</p>
+<div class="cx-tabs" role="tablist" aria-label="Payment method" onKeyDown="{{tabKey}}"><sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button class="cx-tab {{tb.cls}}" type="button" role="tab" id="cx-tab-{{tb.id}}-{{sx}}" aria-selected="{{tb.sel}}" aria-controls="cx-pp-{{sx}}" tabIndex="{{tb.ti}}" onClick="{{tb.pick}}" ref="{{tb.ref}}">{{tb.label}}</button></sc-for></div>
+<div class="cx-panel" role="tabpanel" id="cx-pp-{{sx}}" aria-labelledby="{{panelBy}}">
+<sc-if value="{{payCard}}" hint-placeholder-val="{{ true }}">
+<div class="cx-row"><div class="cx-card"><div class="cx-f {{card_cls}}"><label class="cx-l" for="cx-card-{{sx}}">Card number<em id="cx-card-e{{sx}}">{{card_err}}</em></label><input id="cx-card-{{sx}}" class="cx-in" type="text" name="card" autoComplete="cc-number" inputMode="numeric" placeholder="1234 1234 1234 1234" value="{{card_v}}" onChange="{{card_on}}" onBlur="{{card_blur}}" ref="{{card_ref}}" aria-invalid="{{card_inv}}" aria-describedby="cx-card-e{{sx}}"></div><span class="cx-brand {{brandCls}}">{{brand}}</span></div></div>
+<div class="cx-row c2"><div class="cx-f {{exp_cls}}"><label class="cx-l" for="cx-exp-{{sx}}">Expiry<em id="cx-exp-e{{sx}}">{{exp_err}}</em></label><input id="cx-exp-{{sx}}" class="cx-in" type="text" name="exp" autoComplete="cc-exp" inputMode="numeric" placeholder="MM / YY" value="{{exp_v}}" onChange="{{exp_on}}" onBlur="{{exp_blur}}" ref="{{exp_ref}}" aria-invalid="{{exp_inv}}" aria-describedby="cx-exp-e{{sx}}"></div><div class="cx-f {{cvc_cls}}"><label class="cx-l" for="cx-cvc-{{sx}}">Security code<em id="cx-cvc-e{{sx}}">{{cvc_err}}</em></label><input id="cx-cvc-{{sx}}" class="cx-in" type="text" name="cvc" autoComplete="cc-csc" inputMode="numeric" placeholder="CVC" value="{{cvc_v}}" onChange="{{cvc_on}}" onBlur="{{cvc_blur}}" ref="{{cvc_ref}}" aria-invalid="{{cvc_inv}}" aria-describedby="cx-cvc-e{{sx}}"></div></div>
+</sc-if>
+<sc-if value="{{payKlarna}}" hint-placeholder-val="{{ false }}"><div class="cx-alt"><b>4 payments of {{split}}</b><p>Interest-free. Klarna opens after you tap pay to finish up, no card needed here.</p></div></sc-if>
+<sc-if value="{{payAfter}}" hint-placeholder-val="{{ false }}"><div class="cx-alt"><b>4 payments of {{split}}</b><p>Interest-free, every two weeks. Afterpay opens after you tap pay to finish up.</p></div></sc-if>
+</div>
+</section>
+<p class="cx-alert {{alertCls}}" role="status">{{alert}}</p>
+<button class="cx-pay {{payCls}}" type="button" onClick="{{submit}}" aria-busy="{{busy}}"><span class="cx-spin"></span><span>{{payLabel}}</span></button>
+<p class="cx-legal">By paying you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+<a class="cx-go {{goCls}}" href="{{doneHref}}" tabIndex="{{goTab}}" ref="{{goRef}}">View your order &#8594;</a>
+</form>
+<aside class="co-side {{sumCls}}" id="co-sum-{{sx}}" aria-label="Order summary" tabIndex="-1" ref="{{sumRef}}" onKeyDown="{{sumKey}}">
+<div class="cs-in">
+<div class="cs-head"><h2>Order summary <span>({{count}})</span></h2><sc-if value="{{sample}}" hint-placeholder-val="{{ true }}"><span class="cs-tag">Sample bag</span></sc-if></div>
+<ul class="cs-list"><sc-for list="{{items}}" as="it" hint-placeholder-count="2"><li class="cs-item"><span class="cs-thumb"><img src="{{it.img}}" alt=""><b aria-label="{{it.qtyLabel}}">{{it.qty}}</b></span><span><span class="cs-name">{{it.name}}</span><span class="cs-meta">{{it.meta}}</span></span><span class="cs-price">{{it.line}}</span></li></sc-for></ul>
+<div class="cs-rule"></div>
+<sc-if value="{{promoOff}}" hint-placeholder-val="{{ true }}"><form class="cs-promo" novalidate onSubmit="{{applyPromo}}"><label class="sr" for="cs-pin-{{sx}}">Promo code</label><input id="cs-pin-{{sx}}" class="cs-pin" type="text" autoComplete="off" autoCapitalize="characters" placeholder="Promo code" value="{{promoIn}}" onChange="{{onPromo}}" onKeyDown="{{promoKey}}" aria-describedby="cs-perr-{{sx}}"><button class="cs-apply" type="button" onClick="{{applyPromo}}">Apply</button></form>
+<p class="cs-perr" id="cs-perr-{{sx}}" role="status">{{promoErr}}</p></sc-if>
+<sc-if value="{{promoOn}}" hint-placeholder-val="{{ false }}"><p class="cs-chip">{{promoCode}} &#183; 10% off<button type="button" onClick="{{removePromo}}" aria-label="Remove promo code"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button></p></sc-if>
+<div class="cs-free"><p>{{freeMsg}}</p><span class="cs-track"><span style="width: {{freePct}}"></span></span></div>
+<div class="cs-rule"></div>
+<dl class="cs-tot">
+<div><dt>Subtotal</dt><dd>{{subtotal}}</dd></div>
+<sc-if value="{{discOn}}" hint-placeholder-val="{{ false }}"><div><dt>Discount</dt><dd class="disc">{{disc}}</dd></div></sc-if>
+<div><dt>Shipping</dt><dd>{{shipLine}}</dd></div>
+<div><dt>Tax</dt><dd class="{{taxCls}}">{{taxLine}}</dd></div>
+</dl>
+<div class="cs-total"><span>Total</span><span><small>USD</small><b>{{total}}</b></span></div>
+<p class="cs-trust">Returns within [X] days &#183; Ships in [X] business days</p>
+</div>
+</aside>
+</sc-if>
+<sc-if value="{{noItems}}" hint-placeholder-val="{{ false }}">
+<div class="cx-empty"><h1 class="cx-t">Your bag is empty.</h1><p>Add something first, then come back here to pay.</p><a href="{{shopHref}}">Shop all</a></div>
+</sc-if>
+<footer class="cf" style="{{footPos}}"><nav aria-label="Policies"><a href="{{helpHref}}">Shipping</a><a href="{{helpHref}}">Returns</a><a href="#">Privacy</a><a href="#">Terms</a><a href="{{contactHref}}">Contact</a></nav><p>&#169; 2026 FILTHY CASUAL</p></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["desktop","mobile"],"default":"desktop"},"demo":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2250}}'>
+class Component extends DCLogic {
+  sample() { return [{"id": "sig-tee-black", "name": "Signature Tee", "meta": "Oversized fit · Black", "size": "L", "img": "/_blob/995eb9c774b99341bbccb9cec398632d", "price": 26, "qty": 1}, {"id": "sig-cutoff-coffee", "name": "Signature Cutoff", "meta": "Regular fit · Coffee", "size": "M", "img": "/_blob/a6a2cb0170b38cae4758fd95205a0207", "price": 24, "qty": 1}]; }
+  isMobile() { return (this.props.layout ?? 'desktop') === 'mobile'; }
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  // ---- lifecycle: load -> render -> mutate -> persist -> sync
+  componentDidMount() {
+    this._alive = true; this._timers = this._timers || new Set();
+    this.load();
+    this._onStorage = (e) => { if (e.key === 'fc.store.v1' && this.st('status', 'idle') === 'idle') this.load(); };
+    try { window.addEventListener('storage', this._onStorage); } catch (err) {}
+  }
+  componentWillUnmount() {
+    this._alive = false; this._timers.forEach((t) => clearTimeout(t)); this._timers.clear();
+    try { window.removeEventListener('storage', this._onStorage); } catch (err) {}
+  }
+  componentDidUpdate(pp, ps) {
+    const s = this.state || {}, p = ps || {};
+    if (s.sumOpen && !p.sumOpen && this._sum) this._sum.focus();
+    if (!s.sumOpen && p.sumOpen && this._sumBtn) this._sumBtn.focus();
+  }
+  later(fn, ms) { this._timers = this._timers || new Set(); const id = setTimeout(() => { this._timers.delete(id); if (this._alive) fn(); }, ms); this._timers.add(id); return id; }
+  readStore() { try { const raw = window.localStorage.getItem('fc.store.v1'); const d = raw ? JSON.parse(raw) : null; return d && d.v === 1 ? d : null; } catch (err) { return null; } }
+  load() { const d = this.readStore() || {}; this.setState({ bag: Array.isArray(d.bag) ? d.bag : [], sub: d.sub || '' }); }
+  demoOn() { const d = this.props.demo; return !(d === false || d === 'false'); }
+  cart() {
+    const b = this.st('bag', []);
+    if (b.length) return { items: b, sample: false };
+    return this.demoOn() ? { items: this.sample(), sample: true } : { items: [], sample: false };
+  }
+  money(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2); }
+  val(k) { return String(this.st('f', {})[k] || '').trim(); }
+  // ---- input formatting (the real build gets this from Stripe's fields)
+  fmt(k, raw) {
+    const v = String(raw);
+    if (k === 'card') {
+      const d = v.replace(/\D/g, '');
+      if (/^3[47]/.test(d)) { const x = d.slice(0, 15); return [x.slice(0, 4), x.slice(4, 10), x.slice(10)].filter(Boolean).join(' '); }
+      return d.slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+    if (k === 'exp') { let d = v.replace(/\D/g, '').slice(0, 4); if (d.length === 1 && d > '1') d = '0' + d; return d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d; }
+    if (k === 'cvc') return v.replace(/\D/g, '').slice(0, 4);
+    if (k === 'zip') return v.replace(/[^\d-]/g, '').slice(0, 10);
+    if (k === 'phone') {
+      const d = v.replace(/\D/g, '').slice(0, 10);
+      if (d.length < 4) return d;
+      if (d.length < 7) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+      return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+    }
+    return v;
+  }
+  luhn(d) { let s = 0, alt = false; for (let i = d.length - 1; i >= 0; i--) { let n = +d[i]; if (alt) { n *= 2; if (n > 9) n -= 9; } s += n; alt = !alt; } return s % 10 === 0; }
+  brand(d) { if (/^4/.test(d)) return 'Visa'; if (/^(5[1-5]|2[2-7])/.test(d)) return 'Mastercard'; if (/^3[47]/.test(d)) return 'Amex'; if (/^6(011|5)/.test(d)) return 'Discover'; return ''; }
+  errors() {
+    const g = (k) => this.val(k), e = {};
+    ['email', 'first', 'last', 'addr', 'city', 'state', 'zip'].forEach((k) => { if (!g(k)) e[k] = k === 'state' ? 'Pick one' : 'Required'; });
+    if (g('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g('email'))) e.email = 'Enter a valid email';
+    if (g('zip') && !/^\d{5}(-\d{4})?$/.test(g('zip'))) e.zip = '5 digits';
+    if (g('phone') && g('phone').replace(/\D/g, '').length < 10) e.phone = 'Enter the full number';
+    if (this.st('pay', 'card') === 'card') {
+      const d = g('card').replace(/\D/g, ''), amex = /^3[47]/.test(d);
+      if (!d) e.card = 'Required'; else if (d.length !== (amex ? 15 : 16) || !this.luhn(d)) e.card = 'Check the number';
+      const m = g('exp').match(/^(\d{2}) \/ (\d{2})$/);
+      if (!g('exp')) e.exp = 'Required';
+      else if (!m || +m[1] < 1 || +m[1] > 12) e.exp = 'MM / YY';
+      else { const now = new Date(), y = 2000 + +m[2]; if (y < now.getFullYear() || (y === now.getFullYear() && +m[1] < now.getMonth() + 1)) e.exp = 'Expired'; }
+      const c = g('cvc'); if (!c) e.cvc = 'Required'; else if (c.length !== (amex ? 4 : 3)) e.cvc = amex ? '4 digits' : '3 digits';
+    }
+    return e;
+  }
+  totals(items) {
+    const sub = items.reduce((n, b) => n + b.qty * b.price, 0), promo = this.st('promo', null);
+    const disc = promo ? Math.round(sub * promo.pct) / 100 : 0, net = sub - disc, FREE = 100, freeStd = net >= FREE;
+    const shipId = this.st('ship', 'std'), ship = shipId === 'exp' ? 15 : (freeStd ? 0 : 6);
+    const st = this.val('state'), zp = this.val('zip'), addrOk = !!st && /^\d{5}(-\d{4})?$/.test(zp);
+    const tax = addrOk ? Math.round(net * 8.25) / 100 : null;   // stand-in rate; Stripe Tax returns the real amount for the address
+    return { sub, disc, net, ship, shipId, freeStd, tax, total: net + ship + (tax || 0), left: Math.max(0, FREE - net) };
+  }
+  // ---- placing the order (stand-in for confirming the Stripe Checkout Session)
+  place(paid, wallet) {
+    const { items, sample } = this.cart(), t = this.totals(items), g = (k) => this.val(k);
+    this.setState({ status: 'busy', busyBy: wallet || 'pay' });
+    this.later(() => {
+      const ship = t.shipId === 'exp' ? { id: 'exp', label: 'Express', days: [2, 3] } : { id: 'std', label: 'Standard', days: [5, 8] };
+      const filled = g('first') && g('addr') && g('city') && g('state') && g('zip');
+      const order = {
+        v: 1, num: 'FC-' + String(Math.floor(10000 + Math.random() * 90000)), at: Date.now(), sample,
+        items: items.map((b) => ({ name: b.name, meta: b.meta || '', size: b.size, img: b.img, price: b.price, qty: b.qty })),
+        totals: { sub: t.sub, disc: t.disc, ship: t.ship, tax: t.tax || 0, total: t.total }, promo: (this.st('promo', null) || {}).code || '',
+        email: g('email'), first: g('first'),
+        shipTo: filled ? [g('first') + ' ' + g('last'), g('addr') + (g('apt') ? ', ' + g('apt') : ''), g('city') + ', ' + g('state') + ' ' + g('zip')] : ['Address from ' + wallet],
+        ship, paid
+      };
+      try { window.localStorage.setItem('fc.order.v1', JSON.stringify(order)); } catch (err) {}
+      const d = this.readStore() || {}, sub = d.sub || (this.st('news', false) && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g('email')) ? g('email') : '');
+      try { window.localStorage.setItem('fc.store.v1', JSON.stringify({ v: 1, bag: [], wish: d.wish || {}, sub })); } catch (err) {}
+      this.setState({ status: 'done' });
+      this.later(() => { if (this._go) this._go.click(); }, 650);
+    }, 1400);
+  }
+  pay(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (this.st('status', 'idle') !== 'idle') return;
+    const err = this.errors(), bad = this.F.filter((k) => err[k]);
+    if (bad.length) {
+      this.setState({ submitted: true, shake: this.st('shake', 0) + 1 });
+      const el = this._els[bad[0]]; if (el) el.focus();
+      return;
+    }
+    const pm = this.st('pay', 'card'), d = this.val('card').replace(/\D/g, '');
+    this.place(pm === 'card' ? (this.brand(d) || 'Card') + ' ending ' + d.slice(-4) : pm === 'klarna' ? 'Klarna, 4 payments' : 'Afterpay, 4 payments');
+  }
+  handlers() {
+    if (this._h) return this._h;
+    this.F = ['email', 'first', 'last', 'addr', 'apt', 'city', 'state', 'zip', 'phone', 'card', 'exp', 'cvc'];
+    this._els = {}; this._tabs = {};
+    const h = {};
+    this.F.forEach((k) => {
+      h[k + '_on'] = (e) => { const f = Object.assign({}, this.st('f', {})); f[k] = this.fmt(k, e.target.value); this.setState({ f }); };
+      // a field shows its error once you leave it with something typed, or after you try to pay
+      h[k + '_blur'] = () => { const t = this.st('t', {}); if (!t[k] && this.val(k)) this.setState({ t: Object.assign({}, t, { [k]: true }) }); };
+      h[k + '_ref'] = (el) => { if (el) this._els[k] = el; };
+    });
+    this.PAYS = [{ id: 'card', label: 'Card' }, { id: 'klarna', label: 'Klarna' }, { id: 'afterpay', label: 'Afterpay' }];
+    this.PAYS.forEach((p) => { p.pick = () => this.setState({ pay: p.id }); p.ref = (el) => { if (el) this._tabs[p.id] = el; }; });
+    this.SHIPS = [{ id: 'std', label: 'Standard', days: '5–8 business days' }, { id: 'exp', label: 'Express', days: '2–3 business days' }];
+    this.SHIPS.forEach((r) => { r.pick = () => this.setState({ ship: r.id }); });
+    this.WALLETS = ['Apple Pay', 'Google Pay', 'PayPal'].map((label) => ({ label, go: () => { if (this.st('status', 'idle') === 'idle') this.place(label, label); } }));
+    this._h = Object.assign(h, {
+      submit: (e) => this.pay(e),
+      formKey: (e) => { const t = e.target; if (e.key === 'Enter' && t && t.tagName === 'INPUT' && t.type !== 'checkbox' && t.type !== 'radio') { e.preventDefault(); this.pay(); } },
+      promoKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this._h.applyPromo(); } },
+      toggleNews: () => this.setState({ news: !this.st('news', false) }),
+      onPromo: (e) => this.setState({ promoIn: String(e.target.value).toUpperCase().slice(0, 20), promoErr: '' }),
+      applyPromo: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const c = this.st('promoIn', '').trim();
+        if (!c) { this.setState({ promoErr: 'Enter a code first.' }); return; }
+        if (c === 'DROP01') this.setState({ promo: { code: c, pct: 10 }, promoIn: '', promoErr: '' });
+        else this.setState({ promoErr: 'That code doesn’t work.' });
+      },
+      removePromo: () => this.setState({ promo: null }),
+      toggleSum: () => this.setState({ sumOpen: !this.st('sumOpen', false) }),
+      closeSum: () => this.setState({ sumOpen: false }),
+      sumKey: (e) => { if (e.key === 'Escape' && this.st('sumOpen', false)) { e.preventDefault(); this.setState({ sumOpen: false }); } },
+      tabKey: (e) => {
+        const ids = this.PAYS.map((p) => p.id), i = ids.indexOf(this.st('pay', 'card'));
+        const j = e.key === 'ArrowRight' ? (i + 1) % 3 : e.key === 'ArrowLeft' ? (i + 2) % 3 : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1;
+        if (j < 0) return;
+        e.preventDefault(); this.setState({ pay: ids[j] });
+        const el = this._tabs[ids[j]]; if (el) el.focus();
+      },
+      sumRef: (el) => { this._sum = el; }, sumBtnRef: (el) => { this._sumBtn = el; }, goRef: (el) => { this._go = el; }
+    });
+    return this._h;
+  }
+  renderVals() {
+    const h = this.handlers(), m = this.isMobile(), { items, sample } = this.cart(), t = this.totals(items);
+    const err = this.errors(), tch = this.st('t', {}), subm = this.st('submitted', false), f = this.st('f', {});
+    const status = this.st('status', 'idle'), busyBy = this.st('busyBy', ''), pay = this.st('pay', 'card'), sh = this.st('shake', 0);
+    const promo = this.st('promo', null), open = this.st('sumOpen', false), subEmail = this.st('sub', '');
+    const v = Object.assign({}, h);
+    this.F.forEach((k) => {
+      const show = !!err[k] && (subm || !!tch[k]);
+      v[k + '_v'] = f[k] || ''; v[k + '_err'] = show ? err[k] : ''; v[k + '_cls'] = show ? 'bad' : ''; v[k + '_inv'] = show ? 'true' : 'false';
+    });
+    const nBad = Object.keys(err).length, d = String(f.card || '').replace(/\D/g, '');
+    return Object.assign(v, {
+      lay: m ? 'm' : 'd', sx: m ? 'm' : 'd', w: (m ? 390 : 1440) + 'px', h: (m ? 2410 : 2250) + 'px',
+      footPos: m ? '' : 'left: 120px; width: 640px',
+      homeHref: m ? 'HomeMobile.dc.html' : 'Home.dc.html', shopHref: m ? 'ShopPageMobile.dc.html' : 'ShopPage.dc.html',
+      doneHref: m ? 'OrderConfirmedMobile.dc.html' : 'OrderConfirmed.dc.html', helpHref: m ? 'HelpPageMobile.dc.html' : 'HelpPage.dc.html', contactHref: m ? 'ContactPageMobile.dc.html' : 'ContactPage.dc.html',
+      hasItems: items.length > 0, noItems: items.length === 0, sample,
+      count: String(items.reduce((n, b) => n + b.qty, 0)),
+      items: items.map((b) => ({ name: b.name, img: b.img, qty: String(b.qty), qtyLabel: 'Quantity ' + b.qty, line: this.money(b.qty * b.price),
+        meta: (b.meta ? b.meta.split(' · ').pop() + ' · ' : '') + 'Size ' + b.size })),
+      subtotal: this.money(t.sub), discOn: t.disc > 0, disc: '−' + this.money(t.disc),
+      shipLine: t.ship === 0 ? 'Free' : this.money(t.ship), taxLine: t.tax === null ? 'Added with your address' : this.money(t.tax), taxCls: t.tax === null ? 'mute' : '',
+      total: this.money(t.total),
+      freeMsg: t.freeStd ? 'Free standard shipping unlocked' : this.money(t.left) + ' away from free shipping', freePct: Math.min(100, t.net).toFixed(1) + '%',
+      ships: this.SHIPS.map((r) => { const price = r.id === 'exp' ? 15 : (t.freeStd ? 0 : 6);
+        return { id: r.id, label: r.label, days: r.days, pick: r.pick, on: t.shipId === r.id, cls: t.shipId === r.id ? 'on' : '', price: price ? this.money(price) : 'Free', pcls: price ? '' : 'free' }; }),
+      news: this.st('news', false), subbed: !!subEmail, notSubbed: !subEmail,
+      tabs: this.PAYS.map((p) => ({ id: p.id, label: p.label, pick: p.pick, ref: p.ref, sel: p.id === pay ? 'true' : 'false', cls: p.id === pay ? 'on' : '', ti: p.id === pay ? '0' : '-1' })),
+      panelBy: 'cx-tab-' + pay + '-' + (m ? 'm' : 'd'),
+      payCard: pay === 'card', payKlarna: pay === 'klarna', payAfter: pay === 'afterpay',
+      split: this.money(Math.ceil(t.total * 100 / 4) / 100), brand: this.brand(d), brandCls: this.brand(d) ? '' : 'off',
+      wallets: this.WALLETS.map((w) => ({ label: w.label, go: w.go, aria: 'Pay with ' + w.label, cls: status === 'busy' && busyBy === w.label ? 'busy' : '' })),
+      alert: subm && nBad ? (nBad === 1 ? 'Fix 1 field above.' : 'Fix ' + nBad + ' fields above.') : '', alertCls: subm && nBad ? 'on' : '',
+      payCls: [status === 'busy' && busyBy === 'pay' ? 'busy' : status === 'done' ? 'done' : '', sh ? (sh % 2 ? 'shA' : 'shB') : ''].join(' '),
+      payLabel: status === 'busy' && busyBy === 'pay' ? 'Processing' : status === 'done' ? 'Paid' : 'Pay ' + this.money(t.total),
+      busy: status === 'busy' ? 'true' : 'false', goCls: status === 'done' ? 'on' : '', goTab: status === 'done' ? '0' : '-1',
+      sumOpen: open ? 'true' : 'false', sumCls: open ? 'open' : '', sumBarLabel: open ? 'Hide order summary' : 'Show order summary',
+      promoOn: !!promo, promoOff: !promo, promoCode: promo ? promo.code : '', promoIn: this.st('promoIn', ''), promoErr: this.st('promoErr', '')
+    });
+  }
+}
+</script>
+</body>
+</html>

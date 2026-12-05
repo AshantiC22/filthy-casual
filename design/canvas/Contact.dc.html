@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A09}
+.sp{--sp-out:cubic-bezier(.2,.9,.25,1);--sp-spring:cubic-bezier(.3,1.5,.5,1);position:relative;overflow:hidden;background-color:#0B0A09;color:#E6D7B8;font-family:'Barlow Condensed',sans-serif}
+.sp *,.sp *::before,.sp *::after{box-sizing:border-box}
+.sp a{color:inherit}
+.sp-in{position:relative}
+.sp-wrap{padding:84px 120px 120px}
+.m .sp-wrap{padding:40px 20px 72px}
+.sp-kick{display:inline-block;font:700 11px/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#0B0A09;background-color:#E3A51C;padding:6px 8px 5px}
+.sp-h1{margin:0;font:400 104px/.9 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.m .sp-h1{font-size:58px}
+.sp-kick+.sp-h1{margin-top:18px}
+.sp-lead{margin:22px 0 0;max-width:620px;font-weight:600;font-size:23px;line-height:1.3;color:#CFC3A8}
+.m .sp-lead{font-size:19px}
+.sp-h2{margin:0;font:400 54px/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.m .sp-h2{font-size:38px}
+.sp-flag{display:inline-block;margin:18px 0 0;max-width:640px;border:1px dashed #C42E25;color:#E0574D;font:700 10.5px/1.5 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 9px 6px}
+.sp-stamp{position:absolute;left:18px;top:18px;z-index:3;font:700 12px/1.25 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#E0574D;border:2px solid #C42E25;background-color:rgba(11,10,9,.72);padding:8px 10px 7px;transform:rotate(-3deg)}
+.sp-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.sp-b1,.sp-b2{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 32px;font:800 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s,transform .12s}
+.sp-b1{background-color:#E6D7B8;color:#0B0A09!important}
+.sp-b1:hover{background-color:#E3A51C}
+.sp-b2{border:1.5px solid rgba(230,215,184,.5);background:transparent;color:#E6D7B8}
+.sp-b2:hover{border-color:#E6D7B8;background-color:#E6D7B8;color:#0B0A09}
+.sp-b1:active,.sp-b2:active{transform:translate(2px,2px)}
+.sp a:focus-visible,.sp button:focus-visible{outline:2px solid #E3A51C;outline-offset:3px}
+.m .sp-ctas{flex-direction:column}
+.m .sp-b1,.m .sp-b2{width:100%}
+.sp-l{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#CFC3A8;white-space:nowrap}
+.sp-l i{font-style:normal;font-weight:600;letter-spacing:.04em;text-transform:none;color:#8F8676}
+.sp-l em{margin-left:auto;font-style:normal;font-weight:700;letter-spacing:.04em;text-transform:none;font-size:14px;color:#E0574D;overflow:hidden;text-overflow:ellipsis}
+.sp-in-f{display:block;width:100%;height:54px;margin:0;padding:0 16px;border:1px solid rgba(230,215,184,.24);border-radius:0;background-color:#141210;color:#E6D7B8;font:600 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;outline:none;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+.sp-in-f::placeholder{color:#5E574C}
+.sp-in-f:hover{border-color:rgba(230,215,184,.42)}
+.sp-in-f:focus{border-color:#E3A51C;box-shadow:0 0 0 1px #E3A51C}
+.sp-f{position:relative;min-width:0}
+.sp-f.bad .sp-in-f{border-color:#C42E25;box-shadow:0 0 0 1px #C42E25}
+.sp-spin{display:none;width:20px;height:20px;border:2.5px solid rgba(11,10,9,.25);border-top-color:#0B0A09;border-radius:50%;animation:spspin .7s linear infinite}
+.busy .sp-spin{display:block}
+@keyframes spspin{to{transform:rotate(360deg)}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.sp-paper{background-color:#E6D7B8;background-image:url(/_blob/efc3fc7402b92a4ff5ca1d65d00517f6);box-shadow:inset 0 0 90px rgba(96,62,22,.28);color:#0B0A09}
+.sp-tape{position:absolute;left:50%;top:-12px;z-index:3;width:120px;height:30px;margin-left:-60px;background-color:rgba(226,211,170,.82);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(2deg);clip-path:polygon(2% 10%,98% 0,100% 85%,96% 100%,4% 92%,0 25%)}
+@media (prefers-reduced-motion:reduce){.sp *{transition:none!important;animation:none!important}}
+
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:90px;align-items:start;padding:84px 120px 120px}
+.ct-dl{margin:40px 0 0;border-top:1px solid rgba(230,215,184,.16)}
+.ct-dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(230,215,184,.16)}
+.ct-dl dt{font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#8F8676;padding-top:4px}
+.ct-dl dd{margin:0;font-weight:700;font-size:20px}
+.ct-dl a{color:#E3A51C;text-decoration:none}
+.ct-qh{margin:40px 0 12px;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#8F8676}
+.ct-quick{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ct-quick a{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 20px;border:1px solid rgba(230,215,184,.22);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:border-color .15s,color .15s}
+.ct-quick a:hover{border-color:#E6D7B8;color:#E3A51C}
+.ct-sheetw{position:relative;transform:rotate(.8deg);filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
+.ct-sheet{position:relative;min-height:800px;padding:46px 44px 44px;clip-path:polygon(0 1%,6% 0,19% .8%,33% 0,48% .9%,63% .2%,79% .9%,92% 0,100% .6%,100% 100%,0 100%)}
+.ct-h{margin:0;font:400 44px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.ct-sub{margin:8px 0 0;font-weight:600;font-size:17px;color:#5E5547}
+.ct-row{display:grid;gap:14px;margin-top:18px}
+.ct-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct .sp-l{color:#3E372D}
+.ct .sp-l i{color:#7A705F}
+.ct .sp-l em{color:#B3241B}
+.ct-in{display:block;width:100%;height:52px;margin:0;padding:0 14px;border:1.5px solid #0B0A09;border-radius:0;background-color:rgba(255,250,238,.5);color:#0B0A09;font:600 19px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.02em;outline:none;appearance:none;-webkit-appearance:none;transition:box-shadow .15s,background-color .15s}
+.ct-in::placeholder{color:#8A806E}
+.ct-in:focus{box-shadow:0 0 0 3px #E3A51C;background-color:rgba(255,250,238,.75)}
+textarea.ct-in{height:170px;padding:12px 14px;resize:none}
+.sp-f.bad .ct-in{border-color:#B3241B;box-shadow:0 0 0 1px #B3241B}
+.ct-sel{position:relative;display:block}
+.ct-sel .chev{position:absolute;right:14px;top:20px;color:#0B0A09;pointer-events:none}
+.ct-sel select{padding-right:40px;cursor:pointer}
+.ct-count{display:block;margin-top:6px;text-align:right;font-weight:700;font-size:14px;color:#7A705F}
+.ct-count.max{color:#B3241B}
+.ct-use{margin:8px 0 0;padding:0;border:0;background:transparent;font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:#B3241B;text-decoration:underline;cursor:pointer}
+.ct-alert{min-height:22px;margin:16px 0 8px;font-weight:700;font-size:16px;color:#B3241B;visibility:hidden}
+.ct-alert.on{visibility:visible}
+.ct-send{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:62px;border:0;background-color:#0B0A09;color:#E6D7B8;font:800 20px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,transform .12s}
+.ct-send:hover{background-color:#B3241B}
+.ct-send:active{transform:translate(2px,2px)}
+.ct-send .sp-spin{border-color:rgba(230,215,184,.3);border-top-color:#E6D7B8}
+.ct-send.busy{cursor:progress;background-color:#0B0A09}
+.ct-send:focus-visible,.ct-again:focus-visible,.ct-use:focus-visible{outline:2px solid #B3241B;outline-offset:3px}
+.ct-saved{min-height:20px;margin:12px 0 0;font-weight:600;font-size:15px;color:#7A705F}
+.ct-done{display:flex;flex-direction:column;justify-content:center;min-height:710px}
+.ct-done .ct-h{font-size:110px;line-height:.9}
+.ct-done p{margin:20px 0 0;max-width:420px;font-weight:600;font-size:21px;line-height:1.35;color:#3E372D}
+.ct-again{align-self:flex-start;margin-top:30px;height:54px;padding:0 26px;border:1.5px solid #0B0A09;background:transparent;color:#0B0A09;font:800 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s}
+.ct-again:hover{background-color:#0B0A09;color:#E6D7B8}
+.m .ct-grid{grid-template-columns:1fr;gap:50px;padding:40px 20px 72px}
+.m .ct-sheetw{transform:rotate(.5deg);margin:0 -4px}
+.m .ct-sheet{min-height:0;padding:36px 22px 30px}
+.m .ct-row.c2{grid-template-columns:1fr}
+.m .ct-done{min-height:600px}
+.m .ct-done .ct-h{font-size:80px}
+
+</style>
+</helmet>
+<div class="sp ct {{lay}}" style="width: {{w}}; height: {{h}}"><div class="sp-in ct-grid">
+<div>
+<h1 class="sp-h1">Contact</h1>
+<p class="sp-lead">Questions about an order, sizing or a drop? Send it here. We reply within [X] business days.</p>
+<dl class="ct-dl"><div><dt>Email</dt><dd><a href="#">[hello@yourdomain.com]</a></dd></div><div><dt>Hours</dt><dd>[Days and hours]</dd></div></dl>
+<p class="ct-qh">Faster answers</p>
+<ul class="ct-quick"><li><a href="{{trackHref}}">Track your order<span aria-hidden="true"> &#8594;</span></a></li><li><a href="{{helpHref}}">Shipping and returns<span aria-hidden="true"> &#8594;</span></a></li><li><a href="{{sizeHref}}">Size guide<span aria-hidden="true"> &#8594;</span></a></li></ul>
+<p class="sp-flag">&#9888; Placeholder &#8212; email, hours and reply time.</p>
+</div>
+<div class="ct-sheetw"><span class="sp-tape" aria-hidden="true"></span>
+<section class="ct-sheet sp-paper" aria-labelledby="ct-h-{{sx}}">
+<sc-if value="{{formOn}}" hint-placeholder-val="{{ true }}">
+<h2 class="ct-h" id="ct-h-{{sx}}">Send a message</h2>
+<p class="ct-sub">Order questions go fastest with your order number.</p>
+<form novalidate onSubmit="{{submit}}" onKeyDown="{{formKey}}">
+<div class="ct-row c2"><div class="sp-f {{name_cls}}"><label class="sp-l" for="f-name-{{sx}}">Name<em id="f-name-e{{sx}}">{{name_err}}</em></label><input type="text" id="f-name-{{sx}}" class="ct-in" name="name" autoComplete="name" value="{{name_v}}" onChange="{{name_on}}" onBlur="{{name_blur}}" ref="{{name_ref}}" aria-invalid="{{name_inv}}" aria-describedby="f-name-e{{sx}}"></div><div class="sp-f {{email_cls}}"><label class="sp-l" for="f-email-{{sx}}">Email<em id="f-email-e{{sx}}">{{email_err}}</em></label><input type="email" id="f-email-{{sx}}" class="ct-in" name="email" autoComplete="email" inputMode="email" placeholder="you@email.com" value="{{email_v}}" onChange="{{email_on}}" onBlur="{{email_blur}}" ref="{{email_ref}}" aria-invalid="{{email_inv}}" aria-describedby="f-email-e{{sx}}"></div></div>
+<div class="ct-row"><div><div class="sp-f {{order_cls}}"><label class="sp-l" for="f-order-{{sx}}">Order number <i>(optional)</i><em id="f-order-e{{sx}}">{{order_err}}</em></label><input type="text" id="f-order-{{sx}}" class="ct-in" name="order" placeholder="FC-12345" value="{{order_v}}" onChange="{{order_on}}" onBlur="{{order_blur}}" ref="{{order_ref}}" aria-invalid="{{order_inv}}" aria-describedby="f-order-e{{sx}}"></div><sc-if value="{{recentOn}}" hint-placeholder-val="{{ false }}"><button class="ct-use" type="button" onClick="{{useRecent}}">Use my last order, {{recentNum}}</button></sc-if></div></div>
+<div class="ct-row"><div class="sp-f {{topic_cls}}"><label class="sp-l" for="f-topic-{{sx}}">Topic<em id="f-topic-e{{sx}}">{{topic_err}}</em></label><span class="ct-sel"><select id="f-topic-{{sx}}" class="ct-in" name="topic" value="{{topic_v}}" onChange="{{topic_on}}" onBlur="{{topic_blur}}" ref="{{topic_ref}}" aria-invalid="{{topic_inv}}" aria-describedby="f-topic-e{{sx}}"><option value="">Pick one</option><option value="An order">An order</option><option value="Returns and exchanges">Returns and exchanges</option><option value="Sizing and fit">Sizing and fit</option><option value="A product">A product</option><option value="Collabs and wholesale">Collabs and wholesale</option><option value="Something else">Something else</option></select><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"></path></svg></span></div></div>
+<div class="ct-row"><div><div class="sp-f {{msg_cls}}"><label class="sp-l" for="f-msg-{{sx}}">Message<em id="f-msg-e{{sx}}">{{msg_err}}</em></label><textarea id="f-msg-{{sx}}" class="ct-in" name="msg" placeholder="What can we help with?" value="{{msg_v}}" onChange="{{msg_on}}" onBlur="{{msg_blur}}" ref="{{msg_ref}}" aria-invalid="{{msg_inv}}" aria-describedby="f-msg-e{{sx}}" rows="6"></textarea></div><span class="ct-count {{countCls}}" aria-live="polite">{{count}}</span></div></div>
+<p class="ct-alert {{alertCls}}" role="status">{{alert}}</p>
+<button class="ct-send {{sendCls}}" type="button" onClick="{{submit}}" aria-busy="{{busy}}"><span class="sp-spin"></span><span>{{sendLabel}}</span></button>
+<p class="ct-saved" aria-live="polite">{{saved}}</p>
+</form>
+</sc-if>
+<sc-if value="{{doneOn}}" hint-placeholder-val="{{ false }}"><div class="ct-done"><h2 class="ct-h" id="ct-h-{{sx}}">Sent.</h2><p>{{doneMsg}}</p><button class="ct-again" type="button" onClick="{{again}}" ref="{{againRef}}">Send another</button></div></sc-if>
+</section>
+</div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["desktop","mobile"],"default":"desktop"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  hrefs(m) {
+    const x = m ? 'Mobile' : '', p = (n) => n + x + '.dc.html';
+    return { homeHref: p('Home'), shopHref: p('ShopPage'), productHref: p('ProductPage'), helpHref: p('HelpPage'), contactHref: p('ContactPage'),
+      trackHref: p('TrackOrderPage'), sizeHref: p('SizeGuidePage'), aboutHref: p('AboutPage'), cutoffHref: p('ProductPageCutoff') };
+  }
+  isMobile() { return (this.props.layout ?? 'desktop') === 'mobile'; }
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  later(fn, ms) { this._timers = this._timers || new Set(); const id = setTimeout(() => { this._timers.delete(id); if (this._alive !== false) fn(); }, ms); this._timers.add(id); return id; }
+  clearTimers() { this._alive = false; if (this._timers) { this._timers.forEach((t) => clearTimeout(t)); this._timers.clear(); } }
+  read(key) { try { const r = window.localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch (err) { return null; } }
+  write(key, v) { try { window.localStorage.setItem(key, JSON.stringify(v)); } catch (err) {} }
+  base(name) { const m = this.isMobile(), hh = {"About": [2740, 4070], "SizeGuide": [1320, 1770], "Help": [2300, 2740], "Contact": [1040, 1680], "TrackOrder": [1380, 1930], "NotFound": [760, 760]}[name]; return Object.assign({ lay: m ? 'm' : 'd', sx: m ? 'm' : 'd', w: (m ? 390 : 1440) + 'px', h: hh[m ? 1 : 0] + 'px' }, this.hrefs(m)); }
+
+  // shared form plumbing: values, touched, submitted, per-field errors
+  formInit(fields, fmt) {
+    this._els = this._els || {};
+    const h = {};
+    fields.forEach((k) => {
+      h[k + '_on'] = (e) => { const f = Object.assign({}, this.st('f', {})); f[k] = fmt ? fmt(k, e.target.value) : e.target.value; this.setState({ f }); if (this.onEdit) this.onEdit(f); };
+      h[k + '_blur'] = () => { const t = this.st('t', {}); if (!t[k] && this.val(k)) this.setState({ t: Object.assign({}, t, { [k]: true }) }); };
+      h[k + '_ref'] = (el) => { if (el) this._els[k] = el; };
+    });
+    return h;
+  }
+  val(k) { return String(this.st('f', {})[k] || '').trim(); }
+  formVals(fields, err) {
+    const v = {}, tch = this.st('t', {}), subm = this.st('submitted', false), f = this.st('f', {});
+    fields.forEach((k) => { const show = !!err[k] && (subm || !!tch[k]); v[k + '_v'] = f[k] || ''; v[k + '_err'] = show ? err[k] : ''; v[k + '_cls'] = show ? 'bad' : ''; v[k + '_inv'] = show ? 'true' : 'false'; });
+    return v;
+  }
+  firstBad(fields, err) { const k = fields.find((x) => err[x]); if (k && this._els[k]) this._els[k].focus(); return k; }
+  isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  componentDidMount() {
+    this._alive = true;
+    const d = this.read('fc.contact.v1'), o = this.read('fc.order.v1');
+    this.setState({ f: d && d.f ? d.f : {}, recent: o && o.v === 1 && !o.sample ? o.num : '', savedAt: d && d.f && d.f.msg ? 'Draft restored from this device.' : '' });
+  }
+  componentWillUnmount() { this.clearTimers(); }
+  componentDidUpdate(pp, ps) { if (this.st('status', '') === 'done' && (ps || {}).status !== 'done' && this._again) this._again.focus(); }
+  onEdit(f) {   // persist the draft, debounced
+    if (this._saveT) clearTimeout(this._saveT);
+    this._saveT = this.later(() => { this.write('fc.contact.v1', { f }); this.setState({ savedAt: 'Draft saved on this device.' }); }, 400);
+  }
+  fmt(k, v) { if (k === 'order') { const d = String(v).toUpperCase().replace(/[^0-9]/g, '').slice(0, 5); return d ? 'FC-' + d : ''; } if (k === 'msg') return String(v).slice(0, 1000); return v; }
+  errors() {
+    const e = {}, g = (k) => this.val(k);
+    if (!g('name')) e.name = 'Required';
+    if (!g('email')) e.email = 'Required'; else if (!this.isEmail(g('email'))) e.email = 'Enter a valid email';
+    if (g('order') && !/^FC-\d{5}$/.test(g('order'))) e.order = 'Looks like FC-12345';
+    if (!g('topic')) e.topic = 'Pick one';
+    if (!g('msg')) e.msg = 'Required'; else if (g('msg').length < 10) e.msg = 'A bit more detail';
+    return e;
+  }
+  send() {
+    if (this.st('status', 'idle') !== 'idle') return;
+    const err = this.errors(), F = this.F;
+    if (F.some((k) => err[k])) { this.setState({ submitted: true }); this.firstBad(F, err); return; }
+    this.setState({ status: 'busy' });
+    this.later(() => {   // stand-in for POST /api/contact
+      this.write('fc.contact.v1', null);
+      this.setState({ status: 'done', sentName: this.val('name').split(' ')[0], sentEmail: this.val('email') });
+    }, 1200);
+  }
+  handlers() {
+    if (this._h) return this._h;
+    this.F = ['name', 'email', 'order', 'topic', 'msg'];
+    this._h = Object.assign(this.formInit(this.F, (k, v) => this.fmt(k, v)), {
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.send(); },
+      formKey: (e) => { const t = e.target; if (e.key === 'Enter' && t && t.tagName === 'INPUT') { e.preventDefault(); this.send(); } },
+      useRecent: () => { const f = Object.assign({}, this.st('f', {}), { order: this.st('recent', '') }); this.setState({ f }); this.onEdit(f); },
+      again: () => this.setState({ status: 'idle', f: {}, t: {}, submitted: false, savedAt: '' }),
+      againRef: (el) => { this._again = el; }
+    });
+    return this._h;
+  }
+  renderVals() {
+    const h = this.handlers(), err = this.errors(), status = this.st('status', 'idle'), nBad = Object.keys(err).length, subm = this.st('submitted', false);
+    const len = String(this.st('f', {}).msg || '').length, recent = this.st('recent', '');
+    return Object.assign(this.base('Contact'), h, this.formVals(this.F, err), {
+      formOn: status !== 'done', doneOn: status === 'done',
+      recentOn: !!recent && this.val('order') !== recent, recentNum: recent,
+      count: len + ' / 1000', countCls: len >= 1000 ? 'max' : '',
+      alert: subm && nBad ? (nBad === 1 ? 'Fix 1 field above.' : 'Fix ' + nBad + ' fields above.') : '', alertCls: subm && nBad ? 'on' : '',
+      sendCls: status === 'busy' ? 'busy' : '', busy: status === 'busy' ? 'true' : 'false', sendLabel: status === 'busy' ? 'Sending' : 'Send message',
+      saved: this.st('savedAt', ''),
+      doneMsg: 'Thanks' + (this.st('sentName', '') ? ', ' + this.st('sentName', '') : '') + '. We’ll reply to ' + this.st('sentEmail', 'your email') + ' within [X] business days.'
+    });
+  }
+}
+</script>
+</body>
+</html>

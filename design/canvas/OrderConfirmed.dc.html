@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order confirmed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A09}
+.oc{--co-out:cubic-bezier(.2,.9,.25,1);--co-spring:cubic-bezier(.3,1.5,.5,1);position:relative;overflow:hidden;background-color:#0B0A09;color:#E6D7B8;font-family:'Barlow Condensed',sans-serif}
+.oc *,.oc *::before,.oc *::after{box-sizing:border-box}
+.ch{position:absolute;left:0;right:0;top:0;height:126px;z-index:20;pointer-events:none}
+.ch>*{pointer-events:auto}
+.ch-strip{position:absolute;left:0;right:0;top:0;height:92px;background-color:#E6D7B8;background-image:url(/_blob/efc3fc7402b92a4ff5ca1d65d00517f6);box-shadow:inset 0 0 90px rgba(96,62,22,.28);clip-path:polygon(0 0,100% 0,100.00% 94.0%,97.78% 94.6%,95.56% 95.2%,93.33% 94.9%,91.11% 94.8%,88.89% 94.6%,86.67% 94.8%,84.44% 94.8%,82.22% 95.1%,80.00% 94.3%,77.78% 95.0%,75.56% 95.0%,73.33% 95.3%,71.11% 95.2%,68.89% 95.0%,66.67% 95.3%,64.44% 95.6%,62.22% 95.5%,60.00% 95.5%,57.78% 95.8%,55.56% 95.4%,53.33% 94.7%,51.11% 94.9%,48.89% 94.6%,46.67% 93.7%,44.44% 93.3%,42.22% 93.1%,40.00% 92.6%,37.78% 91.9%,35.56% 91.9%,33.33% 92.4%,31.11% 92.2%,28.89% 91.9%,26.67% 92.1%,24.44% 92.4%,22.22% 92.3%,20.00% 92.5%,17.78% 93.0%,15.56% 92.9%,13.33% 92.5%,11.11% 92.7%,8.89% 92.8%,6.67% 93.3%,4.44% 92.7%,2.22% 92.4%,0.00% 92.0%)}
+.ch-logo{position:absolute;left:50%;top:6px;width:120px;transform:translateX(-50%) rotate(-2deg);display:block}
+.ch-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.ch-tape{position:absolute;z-index:2;width:46px;height:16px;background-color:rgba(226,211,170,.86);box-shadow:0 1px 2px rgba(0,0,0,.18);clip-path:polygon(3% 8%,97% 0,100% 88%,94% 100%,6% 92%,0 20%)}
+.ch-tape.t1{left:-10px;top:12px;transform:rotate(-28deg)}
+.ch-tape.t2{right:-12px;top:14px;transform:rotate(24deg)}
+.ch-back,.ch-secure{position:absolute;top:30px;display:flex;align-items:center;gap:8px;margin:0;font:700 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0B0A09;text-decoration:none}
+.ch-back{left:48px;transition:color .15s}
+.ch-back svg{transition:transform .25s var(--co-spring)}
+.ch-back:hover{color:#B3241B}
+.ch-back:hover svg{transform:translateX(-3px)}
+.ch-back:focus-visible,.ch-logo:focus-visible{outline:2px solid #B3241B;outline-offset:4px}
+.ch-secure{right:48px}
+.m .ch{height:96px}
+.m .ch-strip{height:64px}
+.m .ch-logo{width:78px;top:4px}
+.m .ch-tape{width:32px;height:12px}
+.m .ch-back{left:10px;top:16px;width:44px;height:30px;justify-content:center}
+.m .ch-back span,.m .ch-secure span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.m .ch-secure{right:18px;top:24px}
+.cf{position:absolute;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;padding:26px 0 30px;border-top:1px solid rgba(230,215,184,.14);font-weight:600;font-size:15px;letter-spacing:.04em;color:#8F8676}
+.cf nav{display:flex;gap:20px;flex-wrap:wrap}
+.cf a{color:#CFC3A8;text-decoration:none;transition:color .15s}
+.cf a:hover{color:#E3A51C}
+.cf a:focus-visible{outline:2px solid #E3A51C;outline-offset:3px}
+.cf p{margin:0}
+.m .cf{left:20px;right:20px;flex-direction:column;align-items:flex-start;gap:12px;padding:22px 0 26px}
+.m .cf{font-size:14px}
+.m .cf nav{gap:14px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.ocm{position:absolute;left:120px;top:170px;width:600px}
+.oc-tags{display:flex;gap:8px;margin:0}
+.oc-tag{font:700 11px/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#0B0A09;background-color:#E3A51C;padding:6px 8px 5px}
+.oc-tag.s{background-color:transparent;color:#E0574D;border:1px solid rgba(224,87,77,.6)}
+.oc-h{margin:18px 0 0;font:400 96px/.9 Anton,Impact,sans-serif;text-transform:uppercase}
+.oc-sub{margin:20px 0 0;max-width:520px;font-weight:600;font-size:22px;line-height:1.3;color:#CFC3A8}
+.oc-sub b{color:#E6D7B8;font-weight:700}
+.oc-eta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:36px 0 0;padding:18px 0;border-top:1px solid rgba(230,215,184,.16);border-bottom:1px solid rgba(230,215,184,.16)}
+.oc-eta span{font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#8F8676}
+.oc-eta b{font:400 32px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.oc-eta small{font-weight:600;font-size:16px;color:#8F8676}
+.oc-steps{position:relative;margin:30px 0 0;padding:0;list-style:none}
+.oc-steps::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background-color:rgba(230,215,184,.16)}
+.oc-steps li{position:relative;display:grid;grid-template-columns:24px 1fr;gap:18px;padding:9px 0}
+.oc-steps .mk{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border:1.5px solid rgba(230,215,184,.4);background-color:#0B0A09;color:#0B0A09}
+.oc-steps li.done .mk{background-color:#E3A51C;border-color:#E3A51C}
+.oc-steps b{display:block;font-weight:800;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.oc-steps li:not(.done) b{color:#CFC3A8}
+.oc-steps small{display:block;margin-top:3px;font-weight:600;font-size:16px;color:#8F8676}
+.oc-cta{display:flex;gap:12px;margin-top:34px}
+.oc-b1,.oc-b2{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 32px;font:800 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s,transform .12s}
+.oc-b1{background-color:#E6D7B8;color:#0B0A09}
+.oc-b1:hover{background-color:#E3A51C}
+.oc-b2{border:1.5px solid rgba(230,215,184,.5);color:#E6D7B8}
+.oc-b2:hover{border-color:#E6D7B8;background-color:#E6D7B8;color:#0B0A09}
+.oc-b1:active,.oc-b2:active,.oc-eab:active{transform:translate(2px,2px)}
+.oc-b1:focus-visible,.oc-b2:focus-visible,.oc-eab:focus-visible{outline:2px solid #E3A51C;outline-offset:3px}
+.oc-ea{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:30px;padding:18px 20px;border:1px dashed rgba(230,215,184,.3)}
+.oc-ea p{margin:0;font-weight:600;font-size:17px;line-height:1.3;color:#CFC3A8}
+.oc-ea p b{display:block;font-weight:800;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:#E6D7B8}
+.oc-eab{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border:0;background-color:#E3A51C;color:#0B0A09;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,transform .12s}
+.oc-eab:hover{background-color:#E6D7B8}
+.oc-eab.on{background-color:transparent;color:#E3A51C;cursor:default}
+.oc-slip{position:absolute;left:810px;top:150px;width:500px;padding:46px 40px 58px;background-color:#E6D7B8;background-image:url(/_blob/efc3fc7402b92a4ff5ca1d65d00517f6);box-shadow:inset 0 0 90px rgba(96,62,22,.28);color:#0B0A09;clip-path:polygon(0 0,100% 0,100.00% 100%,97.50% calc(100% - 9px),95.00% 100%,92.50% calc(100% - 9px),90.00% 100%,87.50% calc(100% - 9px),85.00% 100%,82.50% calc(100% - 9px),80.00% 100%,77.50% calc(100% - 9px),75.00% 100%,72.50% calc(100% - 9px),70.00% 100%,67.50% calc(100% - 9px),65.00% 100%,62.50% calc(100% - 9px),60.00% 100%,57.50% calc(100% - 9px),55.00% 100%,52.50% calc(100% - 9px),50.00% 100%,47.50% calc(100% - 9px),45.00% 100%,42.50% calc(100% - 9px),40.00% 100%,37.50% calc(100% - 9px),35.00% 100%,32.50% calc(100% - 9px),30.00% 100%,27.50% calc(100% - 9px),25.00% 100%,22.50% calc(100% - 9px),20.00% 100%,17.50% calc(100% - 9px),15.00% 100%,12.50% calc(100% - 9px),10.00% 100%,7.50% calc(100% - 9px),5.00% 100%,2.50% calc(100% - 9px),0.00% 100%)}
+.oc-slipw{position:absolute;left:810px;top:150px;width:500px;transform:rotate(-1.4deg);filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
+.oc-slipw .oc-slip{position:relative;left:auto;top:auto;width:100%}
+.oc-tape{position:absolute;left:50%;top:-12px;z-index:3;width:120px;height:30px;margin-left:-60px;background-color:rgba(226,211,170,.82);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(2deg);clip-path:polygon(2% 10%,98% 0,100% 85%,96% 100%,4% 92%,0 25%)}
+.os-head{display:flex;align-items:center;gap:16px}
+.os-head img{width:70px;height:auto}
+.os-head h2{margin:0;font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.os-head p{margin:4px 0 0;font-weight:700;font-size:15px;letter-spacing:.06em;color:#5E5547}
+.os-rule{height:0;margin:20px 0;border-top:1.5px dashed rgba(11,10,9,.38)}
+.os-list{margin:0;padding:0;list-style:none}
+.os-item{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:7px 0}
+.os-item img{display:block;width:52px;height:65px;object-fit:cover;outline:1px solid rgba(11,10,9,.85);outline-offset:-1px;background-color:#D3C3A0}
+.os-name{display:block;font-weight:800;font-size:17px;line-height:1.1;text-transform:uppercase}
+.os-meta{display:block;margin-top:3px;font-weight:600;font-size:15px;color:#5E5547}
+.os-price{font-weight:800;font-size:17px;text-align:right}
+.os-price small{display:block;font-weight:600;font-size:14px;color:#5E5547}
+.os-tot{margin:0}
+.os-tot div{display:flex;justify-content:space-between;padding:4px 0;font-weight:700;font-size:17px}
+.os-tot dt{color:#4A4237}
+.os-tot dd{margin:0}
+.os-tot dd.disc{color:#B3241B}
+.os-total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;padding-top:12px;border-top:2px solid #0B0A09}
+.os-total span{font-weight:800;font-size:18px;letter-spacing:.08em;text-transform:uppercase;padding-bottom:4px}
+.os-total b{font:400 38px/1 Anton,Impact,sans-serif}
+.os-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.os-two h3{margin:0 0 6px;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#5E5547}
+.os-two p{margin:0;font-weight:600;font-size:16px;line-height:1.35}
+.oc-seal{position:absolute;z-index:4;right:-34px;bottom:-40px;width:136px;height:136px;transform:rotate(-12deg);filter:drop-shadow(0 4px 3px rgba(60,10,6,.45));animation:ocSeal .95s var(--co-out) both}
+.oc-seal svg{display:block;width:100%;height:100%}
+@keyframes ocSeal{0%{transform:translate(18px,-60px) scale(1.9) rotate(-34deg)}55%{transform:translate(0,0) scale(.9) rotate(-10deg)}75%{transform:scale(1.05) rotate(-13deg)}100%{transform:scale(1) rotate(-12deg)}}
+.d .cf{left:120px;right:120px}
+/* ---- mobile */
+.m .ocm{position:relative;left:auto;top:auto;width:auto;padding:118px 20px 0}
+.m .oc-h{font-size:62px}
+.m .oc-sub{font-size:19px}
+.m .oc-slipw{position:relative;left:auto;top:auto;width:auto;margin:34px -4px 0;transform:rotate(-.8deg)}
+.m .oc-slip{padding:40px 22px 54px}
+.m .os-head img{width:56px}
+.m .os-head h2{font-size:26px}
+.m .os-two{grid-template-columns:1fr;gap:14px}
+.m .oc-seal{width:100px;height:100px;right:-6px;bottom:-34px}
+.m .oc-eta b{font-size:27px}
+.m .oc-cta{flex-direction:column}
+.m .oc-b1,.m .oc-b2{width:100%}
+.m .oc-ea{flex-direction:column;align-items:flex-start}
+@media (prefers-reduced-motion:reduce){.oc *{transition:none!important;animation:none!important}}
+
+</style>
+</helmet>
+<div class="oc {{lay}}" style="width: {{w}}; height: {{h}}">
+<header class="ch"><div class="ch-strip" aria-hidden="true"></div><a class="ch-logo" href="{{homeHref}}" aria-label="FILTHY CASUAL home"><span class="ch-tape t1" aria-hidden="true"></span><span class="ch-tape t2" aria-hidden="true"></span><img src="/_blob/779f18fb7fa68f8cac575eb21e5b6f13" alt=""></a></header>
+<main class="ocm">
+<p class="oc-tags"><span class="oc-tag">Order {{num}}</span><sc-if value="{{sample}}" hint-placeholder-val="{{ true }}"><span class="oc-tag s">Sample order</span></sc-if></p>
+<h1 class="oc-h">Order<br>confirmed.</h1>
+<p class="oc-sub">{{thanks}}</p>
+<sc-if value="{{m}}" hint-placeholder-val="{{ false }}"><div class="oc-slipw"><span class="oc-tape" aria-hidden="true"></span>
+<section class="oc-slip" aria-labelledby="os-h-{{sx}}">
+<div class="os-head"><img src="/_blob/779f18fb7fa68f8cac575eb21e5b6f13" alt=""><div><h2 id="os-h-{{sx}}">Receipt</h2><p>{{num}} &#183; {{date}}</p></div></div>
+<div class="os-rule"></div>
+<ul class="os-list"><sc-for list="{{items}}" as="it" hint-placeholder-count="2"><li class="os-item"><img src="{{it.img}}" alt=""><span><span class="os-name">{{it.name}}</span><span class="os-meta">{{it.meta}}</span></span><span class="os-price">{{it.line}}<small>{{it.qty}}</small></span></li></sc-for></ul>
+<div class="os-rule"></div>
+<dl class="os-tot">
+<div><dt>Subtotal</dt><dd>{{subtotal}}</dd></div>
+<sc-if value="{{discOn}}" hint-placeholder-val="{{ false }}"><div><dt>Discount {{promo}}</dt><dd class="disc">{{disc}}</dd></div></sc-if>
+<div><dt>Shipping</dt><dd>{{shipLine}}</dd></div>
+<div><dt>Tax</dt><dd>{{tax}}</dd></div>
+</dl>
+<div class="os-total"><span>Paid</span><b>{{total}}</b></div>
+<div class="os-rule"></div>
+<div class="os-two"><div><h3>Ship to</h3><p><sc-for list="{{shipTo}}" as="ln" hint-placeholder-count="3">{{ln.t}}<br></sc-for></p></div><div><h3>Paid with</h3><p>{{paid}}</p></div></div>
+</section>
+<span class="oc-seal" aria-hidden="true"><svg  viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5c3 0 4.2 2.3 6.8 3 2.8.8 5.3-.6 7.3 1.5 2 2 .8 4.6 1.6 7.2.8 2.7 3.6 3.9 3.6 6.8s-2.6 4.3-3.4 7c-.8 2.6.5 5.3-1.5 7.3s-4.7.7-7.3 1.5c-2.7.8-3.9 3.7-6.9 3.7s-4.2-2.8-6.9-3.6c-2.6-.8-5.4.5-7.4-1.5s-.6-4.7-1.4-7.3C5.7 28.4 3 27.2 3 24.2s2.8-4.1 3.6-6.8c.8-2.6-.5-5.3 1.5-7.3s4.7-.7 7.3-1.5C18.1 7.8 21 3.5 24 3.5Z" fill="#B3241B" stroke="#0B0A09" stroke-width="1.6"></path><circle cx="24" cy="24.2" r="13.2" fill="none" stroke="#7E120D" stroke-width="2"></circle><path d="M15.5 16.5c3-2.6 7-3.6 10.6-2.8" stroke="#E8574C" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".8"></path><text x="24" y="30" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="15" fill="#F2E6CC" letter-spacing=".5">FC</text></svg></span>
+</div></sc-if>
+<div class="oc-after">
+<p class="oc-eta"><span>Arrives</span><b>{{eta}}</b><small>{{shipLabel}}</small></p>
+<ol class="oc-steps">
+<li class="done"><span class="mk"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3"></path></svg></span><span><b>Confirmed</b><small>Just now</small></span></li>
+<li><span class="mk"></span><span><b>Packed</b><small>Black mailer, parchment tissue, wax seal.</small></span></li>
+<li><span class="mk"></span><span><b>Shipped</b><small>Your tracking link comes by email.</small></span></li>
+<li><span class="mk"></span><span><b>Delivered</b><small>{{eta}}</small></span></li>
+</ol>
+<div class="oc-cta"><a class="oc-b1" href="{{shopHref}}">Keep shopping</a><a class="oc-b2" href="{{trackHref}}">Track your order</a></div>
+<sc-if value="{{eaShow}}" hint-placeholder-val="{{ true }}"><div class="oc-ea"><p><b>Next drop, first.</b>Early access goes to {{eaEmail}}.</p><button class="oc-eab {{eaCls}}" type="button" onClick="{{join}}" aria-disabled="{{eaDone}}">{{eaLabel}}</button></div></sc-if>
+</div>
+</main>
+<sc-if value="{{d}}" hint-placeholder-val="{{ true }}"><div class="oc-slipw"><span class="oc-tape" aria-hidden="true"></span>
+<section class="oc-slip" aria-labelledby="os-h-{{sx}}">
+<div class="os-head"><img src="/_blob/779f18fb7fa68f8cac575eb21e5b6f13" alt=""><div><h2 id="os-h-{{sx}}">Receipt</h2><p>{{num}} &#183; {{date}}</p></div></div>
+<div class="os-rule"></div>
+<ul class="os-list"><sc-for list="{{items}}" as="it" hint-placeholder-count="2"><li class="os-item"><img src="{{it.img}}" alt=""><span><span class="os-name">{{it.name}}</span><span class="os-meta">{{it.meta}}</span></span><span class="os-price">{{it.line}}<small>{{it.qty}}</small></span></li></sc-for></ul>
+<div class="os-rule"></div>
+<dl class="os-tot">
+<div><dt>Subtotal</dt><dd>{{subtotal}}</dd></div>
+<sc-if value="{{discOn}}" hint-placeholder-val="{{ false }}"><div><dt>Discount {{promo}}</dt><dd class="disc">{{disc}}</dd></div></sc-if>
+<div><dt>Shipping</dt><dd>{{shipLine}}</dd></div>
+<div><dt>Tax</dt><dd>{{tax}}</dd></div>
+</dl>
+<div class="os-total"><span>Paid</span><b>{{total}}</b></div>
+<div class="os-rule"></div>
+<div class="os-two"><div><h3>Ship to</h3><p><sc-for list="{{shipTo}}" as="ln" hint-placeholder-count="3">{{ln.t}}<br></sc-for></p></div><div><h3>Paid with</h3><p>{{paid}}</p></div></div>
+</section>
+<span class="oc-seal" aria-hidden="true"><svg  viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5c3 0 4.2 2.3 6.8 3 2.8.8 5.3-.6 7.3 1.5 2 2 .8 4.6 1.6 7.2.8 2.7 3.6 3.9 3.6 6.8s-2.6 4.3-3.4 7c-.8 2.6.5 5.3-1.5 7.3s-4.7.7-7.3 1.5c-2.7.8-3.9 3.7-6.9 3.7s-4.2-2.8-6.9-3.6c-2.6-.8-5.4.5-7.4-1.5s-.6-4.7-1.4-7.3C5.7 28.4 3 27.2 3 24.2s2.8-4.1 3.6-6.8c.8-2.6-.5-5.3 1.5-7.3s4.7-.7 7.3-1.5C18.1 7.8 21 3.5 24 3.5Z" fill="#B3241B" stroke="#0B0A09" stroke-width="1.6"></path><circle cx="24" cy="24.2" r="13.2" fill="none" stroke="#7E120D" stroke-width="2"></circle><path d="M15.5 16.5c3-2.6 7-3.6 10.6-2.8" stroke="#E8574C" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".8"></path><text x="24" y="30" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="15" fill="#F2E6CC" letter-spacing=".5">FC</text></svg></span>
+</div></sc-if>
+<footer class="cf" style="{{footPos}}"><nav aria-label="Policies"><a href="{{helpHref}}">Shipping</a><a href="{{helpHref}}">Returns</a><a href="#">Privacy</a><a href="#">Terms</a><a href="{{contactHref}}">Contact</a></nav><p>&#169; 2026 FILTHY CASUAL</p></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["desktop","mobile"],"default":"desktop"},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  sample() { return {"v": 1, "num": "FC-48213", "items": [{"id": "sig-tee-black", "name": "Signature Tee", "meta": "Oversized fit · Black", "size": "L", "img": "/_blob/995eb9c774b99341bbccb9cec398632d", "price": 26, "qty": 1}, {"id": "sig-cutoff-coffee", "name": "Signature Cutoff", "meta": "Regular fit · Coffee", "size": "M", "img": "/_blob/a6a2cb0170b38cae4758fd95205a0207", "price": 24, "qty": 1}], "totals": {"sub": 50, "disc": 0, "ship": 6, "tax": 4.13, "total": 60.13}, "promo": "", "email": "you@email.com", "first": "", "shipTo": ["Your Name", "123 Main Street", "City, ST 00000"], "ship": {"id": "std", "label": "Standard", "days": [5, 8]}, "paid": "Visa ending 4242"}; }
+  isMobile() { return (this.props.layout ?? 'desktop') === 'mobile'; }
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  componentDidMount() {
+    this.load();
+    this._onStorage = (e) => { if (e.key === 'fc.order.v1' || e.key === 'fc.store.v1') this.load(); };
+    try { window.addEventListener('storage', this._onStorage); } catch (err) {}
+  }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._onStorage); } catch (err) {} }
+  read(key) { try { const r = window.localStorage.getItem(key); const d = r ? JSON.parse(r) : null; return d && d.v === 1 ? d : null; } catch (err) { return null; } }
+  load() { const o = this.read('fc.order.v1'), s = this.read('fc.store.v1'); this.setState({ order: o, sub: (s && s.sub) || '' }); }
+  order() {
+    const o = this.st('order', null);
+    if (o) return o;
+    if (!this._at) this._at = Date.now();
+    return Object.assign({}, this.sample(), { at: this._at, sample: true });
+  }
+  money(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2); }
+  addBiz(at, n) { const d = new Date(at); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) k++; } return d; }
+  day(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+  join() {
+    const o = this.order();
+    if (!o.email || this.st('sub', '')) return;
+    if (!o.sample) {
+      const s = this.read('fc.store.v1') || { v: 1, bag: [], wish: {} };
+      try { window.localStorage.setItem('fc.store.v1', JSON.stringify(Object.assign({}, s, { v: 1, sub: o.email }))); } catch (err) {}
+    }
+    this.setState({ sub: o.email, joined: true });
+  }
+  renderVals() {
+    if (!this._join) this._join = () => this.join();
+    const m = this.isMobile(), o = this.order(), t = o.totals || {}, days = (o.ship && o.ship.days) || [5, 8];
+    const eta = this.day(this.addBiz(o.at, days[0])) + ' – ' + this.day(this.addBiz(o.at, days[1]));
+    const sub = this.st('sub', ''), joined = this.st('joined', false);
+    return {
+      lay: m ? 'm' : 'd', sx: m ? 'm' : 'd', m, d: !m, w: (m ? 390 : 1440) + 'px', h: (m ? 2040 : 1200) + 'px',
+      footPos: m ? '' : 'left: 120px; right: 120px',
+      homeHref: m ? 'HomeMobile.dc.html' : 'Home.dc.html', shopHref: m ? 'ShopPageMobile.dc.html' : 'ShopPage.dc.html',
+      helpHref: m ? 'HelpPageMobile.dc.html' : 'HelpPage.dc.html', contactHref: m ? 'ContactPageMobile.dc.html' : 'ContactPage.dc.html', trackHref: m ? 'TrackOrderPageMobile.dc.html' : 'TrackOrderPage.dc.html',
+      num: o.num, sample: !!o.sample, date: new Date(o.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      thanks: (o.first ? 'Thanks, ' + o.first + '. ' : 'Thanks. ') + (o.email ? 'Your receipt is on its way to ' + o.email + '.' : 'Your receipt is on its way.'),
+      eta, shipLabel: ((o.ship && o.ship.label) || 'Standard') + ' shipping',
+      items: (o.items || []).map((b) => ({ name: b.name, img: b.img, line: this.money(b.qty * b.price), qty: b.qty > 1 ? b.qty + ' × ' + this.money(b.price) : 'Qty 1',
+        meta: (b.meta ? b.meta.split(' · ').pop() + ' · ' : '') + 'Size ' + b.size })),
+      subtotal: this.money(t.sub || 0), discOn: (t.disc || 0) > 0, disc: '−' + this.money(t.disc || 0), promo: o.promo ? '(' + o.promo + ')' : '',
+      shipLine: t.ship ? this.money(t.ship) : 'Free', tax: this.money(t.tax || 0), total: this.money(t.total || 0),
+      shipTo: (o.shipTo || []).map((x) => ({ t: x })), paid: o.paid || '',
+      eaShow: !!o.email && (!sub || joined), eaEmail: o.email || '', eaCls: joined ? 'on' : '', eaDone: joined ? 'true' : 'false',
+      eaLabel: joined ? 'You’re on the list' : 'Get early access', join: this._join
+    };
+  }
+}
+</script>
+</body>
+</html>

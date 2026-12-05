@@ -1,0 +1,684 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Hero.dc.html": {
+   "h": 900,
+   "page": "h01",
+   "title": "Hero — Drop 01 (desktop)",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "HeroMobile.dc.html": {
+   "h": 844,
+   "page": "h01",
+   "title": "Hero — Drop 01 (mobile)",
+   "w": 390,
+   "x": 1520,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Desktop — Shop menu open",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Mobile.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mobile — closed",
+   "w": 390,
+   "x": 1520,
+   "y": 0
+  },
+  "MobileMenu.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Mobile — menu open",
+   "w": 390,
+   "x": 1990,
+   "y": 0
+  },
+  "Scrolled.dc.html": {
+   "h": 160,
+   "title": "Desktop — scrolled (compact bar)",
+   "w": 1440,
+   "x": 0,
+   "y": 1020
+  },
+  "Watchers.dc.html": {
+   "h": 340,
+   "is_interactive": true,
+   "page": "c02",
+   "title": "The Watchers — desktop",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "WatchersMobile.dc.html": {
+   "h": 250,
+   "is_interactive": true,
+   "page": "c02",
+   "title": "The Watchers — mobile",
+   "w": 390,
+   "x": 0,
+   "y": 460
+  },
+  "Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3081,
+   "title": "Home — desktop",
+   "page": "home",
+   "is_interactive": true
+  },
+  "HomeMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 3570,
+   "title": "Home — mobile",
+   "page": "home",
+   "is_interactive": true
+  },
+  "GymLookbook.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Rip Set — lookbook",
+   "page": "gym"
+  },
+  "GymTech.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 1440,
+   "h": 1000,
+   "title": "Rip Set — tech sheet + colourways",
+   "page": "gym"
+  },
+  "Gifting.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 741,
+   "title": "Women’s Wear / Men’s Wear — desktop (placeholder photos)",
+   "page": "gift",
+   "is_interactive": true
+  },
+  "GiftingMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 762,
+   "title": "Women’s Wear / Men’s Wear — mobile (placeholder photos)",
+   "page": "gift",
+   "is_interactive": true
+  },
+  "GiftsHim.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 660,
+   "title": "Men’s Wear — desktop",
+   "page": "rails",
+   "is_interactive": true
+  },
+  "GiftsHimMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 534,
+   "title": "Men’s Wear — mobile",
+   "page": "rails",
+   "is_interactive": true
+  },
+  "Footer.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 640,
+   "title": "Footer — desktop",
+   "page": "footer",
+   "is_interactive": true
+  },
+  "FooterMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 1320,
+   "title": "Footer — mobile",
+   "page": "footer",
+   "is_interactive": true
+  },
+  "ProductRail.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 660,
+   "title": "Component — ProductRail (Gym Collection + The Rip Set rails, Home)",
+   "page": "components",
+   "is_interactive": true
+  },
+  "SiteFooter.dc.html": {
+   "x": 0,
+   "y": 780,
+   "w": 1440,
+   "h": 640,
+   "title": "Component — SiteFooter (shared by the footer boards + Home)",
+   "page": "components",
+   "is_interactive": true
+  },
+  "ProductDetail.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1180,
+   "title": "Product detail — desktop (component)",
+   "page": "pdp",
+   "is_interactive": true
+  },
+  "ProductDetailMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 1770,
+   "title": "Product detail — mobile",
+   "page": "pdp",
+   "is_interactive": true
+  },
+  "ProductPage.dc.html": {
+   "x": 0,
+   "y": 1890,
+   "w": 1440,
+   "h": 2620,
+   "title": "Product page — full (desktop)",
+   "page": "pdp",
+   "is_interactive": true
+  },
+  "ProductPageMobile.dc.html": {
+   "x": 1520,
+   "y": 1890,
+   "w": 390,
+   "h": 3734,
+   "title": "Product page — full (mobile)",
+   "page": "pdp",
+   "is_interactive": true
+  },
+  "ShopGrid.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Shop grid — desktop (component)",
+   "page": "shop",
+   "is_interactive": true
+  },
+  "ShopGridMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 780,
+   "title": "Shop grid — mobile",
+   "page": "shop",
+   "is_interactive": true
+  },
+  "ShopPage.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 1440,
+   "h": 1780,
+   "title": "Shop page — full (desktop)",
+   "page": "shop",
+   "is_interactive": true
+  },
+  "ShopPageMobile.dc.html": {
+   "x": 1520,
+   "y": 1120,
+   "w": 390,
+   "h": 2210,
+   "title": "Shop page — full (mobile)",
+   "page": "shop",
+   "is_interactive": true
+  },
+  "Checkout.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2250,
+   "title": "Checkout — desktop",
+   "page": "checkout",
+   "is_interactive": true
+  },
+  "CheckoutMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 2410,
+   "title": "Checkout — mobile",
+   "page": "checkout",
+   "is_interactive": true
+  },
+  "OrderConfirmed.dc.html": {
+   "x": 0,
+   "y": 2530,
+   "w": 1440,
+   "h": 1200,
+   "title": "Order confirmed — desktop",
+   "page": "checkout",
+   "is_interactive": true
+  },
+  "OrderConfirmedMobile.dc.html": {
+   "x": 1520,
+   "y": 2530,
+   "w": 390,
+   "h": 2040,
+   "title": "Order confirmed — mobile",
+   "page": "checkout",
+   "is_interactive": true
+  },
+  "TrackOrderPage.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2160,
+   "title": "Track your order — desktop",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "TrackOrderPageMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 3360,
+   "title": "Track your order — mobile",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "AboutPage.dc.html": {
+   "x": 0,
+   "y": 3560,
+   "w": 1440,
+   "h": 3520,
+   "title": "About — desktop",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "AboutPageMobile.dc.html": {
+   "x": 1520,
+   "y": 3560,
+   "w": 390,
+   "h": 5500,
+   "title": "About — mobile",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "SizeGuidePage.dc.html": {
+   "x": 0,
+   "y": 9260,
+   "w": 1440,
+   "h": 2100,
+   "title": "Size guide — desktop",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "SizeGuidePageMobile.dc.html": {
+   "x": 1520,
+   "y": 9260,
+   "w": 390,
+   "h": 3200,
+   "title": "Size guide — mobile",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "HelpPage.dc.html": {
+   "x": 0,
+   "y": 12660,
+   "w": 1440,
+   "h": 3080,
+   "title": "Help — desktop",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "HelpPageMobile.dc.html": {
+   "x": 1520,
+   "y": 12660,
+   "w": 390,
+   "h": 4170,
+   "title": "Help — mobile",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "ContactPage.dc.html": {
+   "x": 0,
+   "y": 17030,
+   "w": 1440,
+   "h": 1820,
+   "title": "Contact — desktop",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "ContactPageMobile.dc.html": {
+   "x": 1520,
+   "y": 17030,
+   "w": 390,
+   "h": 3110,
+   "title": "Contact — mobile",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "NotFoundPage.dc.html": {
+   "x": 0,
+   "y": 20340,
+   "w": 1440,
+   "h": 1540,
+   "title": "404 — desktop",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "NotFoundPageMobile.dc.html": {
+   "x": 1520,
+   "y": 20340,
+   "w": 390,
+   "h": 2190,
+   "title": "404 — mobile",
+   "page": "pages",
+   "is_interactive": true
+  },
+  "TrackOrder.dc.html": {
+   "x": 0,
+   "y": 1540,
+   "w": 1440,
+   "h": 1380,
+   "title": "Component — Track your order",
+   "page": "components",
+   "is_interactive": true
+  },
+  "About.dc.html": {
+   "x": 0,
+   "y": 3040,
+   "w": 1440,
+   "h": 2740,
+   "title": "Component — About",
+   "page": "components",
+   "is_interactive": true
+  },
+  "SizeGuide.dc.html": {
+   "x": 0,
+   "y": 5900,
+   "w": 1440,
+   "h": 1320,
+   "title": "Component — Size guide",
+   "page": "components",
+   "is_interactive": true
+  },
+  "Help.dc.html": {
+   "x": 0,
+   "y": 7340,
+   "w": 1440,
+   "h": 2300,
+   "title": "Component — Help",
+   "page": "components",
+   "is_interactive": true
+  },
+  "Contact.dc.html": {
+   "x": 0,
+   "y": 9760,
+   "w": 1440,
+   "h": 1040,
+   "title": "Component — Contact",
+   "page": "components",
+   "is_interactive": true
+  },
+  "NotFound.dc.html": {
+   "x": 0,
+   "y": 10920,
+   "w": 1440,
+   "h": 760,
+   "title": "Component — 404",
+   "page": "components",
+   "is_interactive": true
+  },
+  "ProductPageCutoff.dc.html": {
+   "x": 0,
+   "y": 5824,
+   "w": 1440,
+   "h": 2620,
+   "title": "Product page — Signature Cutoff (desktop)",
+   "page": "pdp",
+   "is_interactive": true
+  },
+  "ProductPageCutoffMobile.dc.html": {
+   "x": 1520,
+   "y": 5824,
+   "w": 390,
+   "h": 3734,
+   "title": "Product page — Signature Cutoff (mobile)",
+   "page": "pdp",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-04T03:35:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "home",
+  "view": "canvas"
+ },
+ "notes": {
+  "title": {
+   "kind": "title1",
+   "maxW": 2380,
+   "text": "Navbar — Concept 01",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "title02": {
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "c02",
+   "text": "Navbar — Final: The Watchers",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleH1": {
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "h01",
+   "text": "Hero — Drop 01 (model)",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleHome": {
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "home",
+   "text": "Home — full page: navbar → hero → sections → footer",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleGym": {
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "gym",
+   "text": "Gym Set — The Rip Set",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleGift": {
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "gift",
+   "text": "Section 02 — Gym to street (Women’s / Men’s Wear)",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleRails": {
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "rails",
+   "text": "Sections 03 + 04 — Gym Collection / The Rip Set",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleFooter": {
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "footer",
+   "text": "Section 05 — Footer",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleComponents": {
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "components",
+   "text": "Shared components",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titlePdp": {
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "pdp",
+   "text": "Product page — Signature Tee",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titleShop": {
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "shop",
+   "text": "Shop page — all products",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Scrolled.dc.html",
+  "Mobile.dc.html",
+  "MobileMenu.dc.html",
+  "Watchers.dc.html",
+  "WatchersMobile.dc.html",
+  "Hero.dc.html",
+  "HeroMobile.dc.html",
+  "Gifting.dc.html",
+  "GiftingMobile.dc.html",
+  "GiftsHim.dc.html",
+  "GiftsHimMobile.dc.html",
+  "Footer.dc.html",
+  "FooterMobile.dc.html",
+  "ProductRail.dc.html",
+  "SiteFooter.dc.html",
+  "Home.dc.html",
+  "HomeMobile.dc.html",
+  "GymLookbook.dc.html",
+  "GymTech.dc.html",
+  "ProductDetail.dc.html",
+  "ProductDetailMobile.dc.html",
+  "ProductPage.dc.html",
+  "ProductPageMobile.dc.html",
+  "ShopGrid.dc.html",
+  "ShopGridMobile.dc.html",
+  "ShopPage.dc.html",
+  "ShopPageMobile.dc.html",
+  "Checkout.dc.html",
+  "CheckoutMobile.dc.html",
+  "OrderConfirmed.dc.html",
+  "OrderConfirmedMobile.dc.html",
+  "TrackOrder.dc.html",
+  "TrackOrderPage.dc.html",
+  "TrackOrderPageMobile.dc.html",
+  "About.dc.html",
+  "AboutPage.dc.html",
+  "AboutPageMobile.dc.html",
+  "SizeGuide.dc.html",
+  "SizeGuidePage.dc.html",
+  "SizeGuidePageMobile.dc.html",
+  "Help.dc.html",
+  "HelpPage.dc.html",
+  "HelpPageMobile.dc.html",
+  "Contact.dc.html",
+  "ContactPage.dc.html",
+  "ContactPageMobile.dc.html",
+  "NotFound.dc.html",
+  "NotFoundPage.dc.html",
+  "NotFoundPageMobile.dc.html",
+  "ProductPageCutoff.dc.html",
+  "ProductPageCutoffMobile.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "c01",
+   "name": "Navbar — Concept 01: Torn Paper"
+  },
+  {
+   "id": "c02",
+   "name": "Navbar — Final: The Watchers"
+  },
+  {
+   "id": "h01",
+   "name": "Hero — Drop 01 (model)"
+  },
+  {
+   "id": "gift",
+   "name": "Section 02 — Gym to street"
+  },
+  {
+   "id": "rails",
+   "name": "Section 03 — Men’s Wear rail"
+  },
+  {
+   "id": "footer",
+   "name": "Section 05 — Footer"
+  },
+  {
+   "id": "components",
+   "name": "Shared components (rail + footer)"
+  },
+  {
+   "id": "home",
+   "name": "Home — full page (combined)"
+  },
+  {
+   "id": "pdp",
+   "name": "Product pages — Signature Tee + Signature Cutoff"
+  },
+  {
+   "id": "shop",
+   "name": "Shop page — all products"
+  },
+  {
+   "id": "gym",
+   "name": "Gym Set — The Rip Set (concept)"
+  },
+  {
+   "id": "checkout",
+   "name": "Checkout — bag → pay → order confirmed"
+  },
+  {
+   "id": "pages",
+   "name": "Small pages — About, Size guide, Help, Contact, Track order, 404"
+  }
+ ],
+ "title": "FILTHY CASUAL — Navbar Concept"
+}

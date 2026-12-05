@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A09}
+.sp{--sp-out:cubic-bezier(.2,.9,.25,1);--sp-spring:cubic-bezier(.3,1.5,.5,1);position:relative;overflow:hidden;background-color:#0B0A09;color:#E6D7B8;font-family:'Barlow Condensed',sans-serif}
+.sp *,.sp *::before,.sp *::after{box-sizing:border-box}
+.sp a{color:inherit}
+.sp-in{position:relative}
+.sp-wrap{padding:84px 120px 120px}
+.m .sp-wrap{padding:40px 20px 72px}
+.sp-kick{display:inline-block;font:700 11px/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#0B0A09;background-color:#E3A51C;padding:6px 8px 5px}
+.sp-h1{margin:0;font:400 104px/.9 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.m .sp-h1{font-size:58px}
+.sp-kick+.sp-h1{margin-top:18px}
+.sp-lead{margin:22px 0 0;max-width:620px;font-weight:600;font-size:23px;line-height:1.3;color:#CFC3A8}
+.m .sp-lead{font-size:19px}
+.sp-h2{margin:0;font:400 54px/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.m .sp-h2{font-size:38px}
+.sp-flag{display:inline-block;margin:18px 0 0;max-width:640px;border:1px dashed #C42E25;color:#E0574D;font:700 10.5px/1.5 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 9px 6px}
+.sp-stamp{position:absolute;left:18px;top:18px;z-index:3;font:700 12px/1.25 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#E0574D;border:2px solid #C42E25;background-color:rgba(11,10,9,.72);padding:8px 10px 7px;transform:rotate(-3deg)}
+.sp-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.sp-b1,.sp-b2{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 32px;font:800 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s,transform .12s}
+.sp-b1{background-color:#E6D7B8;color:#0B0A09!important}
+.sp-b1:hover{background-color:#E3A51C}
+.sp-b2{border:1.5px solid rgba(230,215,184,.5);background:transparent;color:#E6D7B8}
+.sp-b2:hover{border-color:#E6D7B8;background-color:#E6D7B8;color:#0B0A09}
+.sp-b1:active,.sp-b2:active{transform:translate(2px,2px)}
+.sp a:focus-visible,.sp button:focus-visible{outline:2px solid #E3A51C;outline-offset:3px}
+.m .sp-ctas{flex-direction:column}
+.m .sp-b1,.m .sp-b2{width:100%}
+.sp-l{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#CFC3A8;white-space:nowrap}
+.sp-l i{font-style:normal;font-weight:600;letter-spacing:.04em;text-transform:none;color:#8F8676}
+.sp-l em{margin-left:auto;font-style:normal;font-weight:700;letter-spacing:.04em;text-transform:none;font-size:14px;color:#E0574D;overflow:hidden;text-overflow:ellipsis}
+.sp-in-f{display:block;width:100%;height:54px;margin:0;padding:0 16px;border:1px solid rgba(230,215,184,.24);border-radius:0;background-color:#141210;color:#E6D7B8;font:600 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;outline:none;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+.sp-in-f::placeholder{color:#5E574C}
+.sp-in-f:hover{border-color:rgba(230,215,184,.42)}
+.sp-in-f:focus{border-color:#E3A51C;box-shadow:0 0 0 1px #E3A51C}
+.sp-f{position:relative;min-width:0}
+.sp-f.bad .sp-in-f{border-color:#C42E25;box-shadow:0 0 0 1px #C42E25}
+.sp-spin{display:none;width:20px;height:20px;border:2.5px solid rgba(11,10,9,.25);border-top-color:#0B0A09;border-radius:50%;animation:spspin .7s linear infinite}
+.busy .sp-spin{display:block}
+@keyframes spspin{to{transform:rotate(360deg)}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.sp-paper{background-color:#E6D7B8;background-image:url(/_blob/efc3fc7402b92a4ff5ca1d65d00517f6);box-shadow:inset 0 0 90px rgba(96,62,22,.28);color:#0B0A09}
+.sp-tape{position:absolute;left:50%;top:-12px;z-index:3;width:120px;height:30px;margin-left:-60px;background-color:rgba(226,211,170,.82);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(2deg);clip-path:polygon(2% 10%,98% 0,100% 85%,96% 100%,4% 92%,0 25%)}
+@media (prefers-reduced-motion:reduce){.sp *{transition:none!important;animation:none!important}}
+
+.ab .sp-in{padding-bottom:120px}
+.m.ab .sp-in{padding-bottom:72px}
+.ab-hero{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:80px;align-items:start;padding:84px 120px 0}
+.ab-photo{position:relative;margin:0;height:660px;background-color:#141210;outline:1px solid rgba(230,215,184,.16)}
+.ab-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ab-sec{padding:130px 120px 0}
+.ab-sub{margin:14px 0 0;font-weight:600;font-size:21px;color:#8F8676}
+.ab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:44px}
+.ab-card{position:relative;padding:40px 34px 46px;clip-path:polygon(0 2%,8% 0,22% 1.5%,40% 0,58% 1.8%,77% .4%,92% 1.6%,100% 0,100% 98%,90% 100%,71% 98.4%,52% 100%,33% 98.6%,15% 100%,0 98.2%);transition:transform .35s var(--sp-spring)}
+.ab-card:nth-child(1){transform:rotate(-1deg)}
+.ab-card:nth-child(2){transform:rotate(.8deg) translateY(14px)}
+.ab-card:nth-child(3){transform:rotate(-.6deg)}
+.ab-card:hover{transform:rotate(0) translateY(-6px)}
+.ab-n{display:block;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#B3241B}
+.ab-card h3{margin:14px 0 0;font:400 72px/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.ab-card p{margin:16px 0 0;font-weight:600;font-size:20px;line-height:1.35;color:#3E372D}
+.ab-casual{display:grid;grid-template-columns:460px minmax(0,1fr);gap:60px;align-items:baseline;margin-top:70px;padding-top:40px;border-top:1px solid rgba(230,215,184,.16)}
+.ab-casual h3{margin:0;font:400 44px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.ab-casual p{margin:0;max-width:560px;font-weight:600;font-size:22px;line-height:1.35;color:#CFC3A8}
+.ab-split{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ab-line{display:block;padding:44px 40px 46px 0;border-top:1px solid rgba(230,215,184,.16);border-bottom:1px solid rgba(230,215,184,.16);text-decoration:none}
+.ab-line+.ab-line{padding-left:40px;border-left:1px solid rgba(230,215,184,.16)}
+.ab-big{display:block;font:400 132px/.85 Anton,Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #E6D7B8;transition:color .25s}
+.ab-line:hover .ab-big{color:#E3A51C;-webkit-text-stroke-color:#E3A51C}
+.ab-line p{margin:20px 0 0;max-width:460px;font-weight:600;font-size:21px;line-height:1.35;color:#CFC3A8}
+.ab-go{display:inline-flex;margin-top:22px;font-weight:800;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:#E3A51C}
+.ab-made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:44px 0 0;padding:0;list-style:none;counter-reset:mk}
+.ab-made li{counter-increment:mk;padding-top:22px;border-top:3px solid #E3A51C}
+.ab-made li::before{content:"0" counter(mk);display:block;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#E3A51C}
+.ab-made b{display:block;margin-top:14px;font-weight:800;font-size:25px;letter-spacing:.03em;text-transform:uppercase}
+.ab-made p{margin:10px 0 0;font-weight:600;font-size:20px;line-height:1.35;color:#CFC3A8}
+.ab-uni{display:flex;align-items:center;gap:28px;margin:130px 120px 0;padding:40px 44px;border:1px dashed rgba(230,215,184,.3)}
+.ab-soon{flex:none;font:700 11px/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#0B0A09;background-color:#B3241B;color:#E6D7B8;padding:6px 8px 5px}
+.ab-uni h2{flex:none;margin:0;font:400 46px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.ab-uni p{margin:0;font-weight:600;font-size:21px;line-height:1.35;color:#CFC3A8}
+.m .ab-hero{grid-template-columns:1fr;gap:40px;padding:40px 20px 0}
+.m .ab-photo{height:480px}
+.m .ab-sec{padding:88px 20px 0}
+.m .ab-cards{grid-template-columns:1fr;gap:22px;margin-top:30px}
+.m .ab-card{padding:32px 26px 36px}
+.m .ab-card:nth-child(2){transform:rotate(.8deg)}
+.m .ab-card h3{font-size:58px}
+.m .ab-card p{font-size:19px}
+.m .ab-casual{grid-template-columns:1fr;gap:14px;margin-top:48px}
+.m .ab-casual h3{font-size:36px}
+.m .ab-casual p{font-size:19px}
+.m .ab-split{grid-template-columns:1fr}
+.m .ab-line{padding:34px 0}
+.m .ab-line+.ab-line{padding-left:0;border-left:0;border-top:0}
+.m .ab-big{font-size:96px}
+.m .ab-line p{font-size:19px}
+.m .ab-made{grid-template-columns:1fr;gap:30px;margin-top:30px}
+.m .ab-uni{flex-direction:column;align-items:flex-start;gap:14px;margin:88px 20px 0;padding:28px 24px}
+.m .ab-uni h2{font-size:38px}
+.m .ab-uni p{font-size:19px}
+
+</style>
+</helmet>
+<div class="sp ab {{lay}}" style="width: {{w}}; height: {{h}}"><div class="sp-in">
+<section class="ab-hero" aria-labelledby="ab-h1-{{sx}}">
+<div>
+<span class="sp-kick">About</span>
+<h1 class="sp-h1" id="ab-h1-{{sx}}">Too filthy<br>to be<br>ordinary.</h1>
+<p class="sp-lead">FILTHY CASUAL is an independent streetwear and gym wear brand for people who train hard, think differently and don&#8217;t fit the ordinary.</p>
+<div class="sp-ctas"><a class="sp-b1" href="{{productHref}}">Shop Drop 01</a><a class="sp-b2" href="{{shopHref}}">Shop all</a></div>
+</div>
+<figure class="ab-photo"><img src="/_blob/2c28d6f08b0c99090d77773ff69db277" alt="Model wearing the Signature Tee, back view"><span class="sp-stamp">Placeholder &#8212; Real photo needed</span></figure>
+</section>
+<section class="ab-sec" aria-labelledby="ab-h2a-{{sx}}">
+<h2 class="sp-h2" id="ab-h2a-{{sx}}">What the name means</h2>
+<p class="ab-sub">Three things at once.</p>
+<div class="ab-cards">
+<article class="ab-card sp-paper"><span class="ab-n">01</span><h3>Grimy</h3><p>Worn textures, aged graphics, torn paper and cracked lettering. Nothing looks fresh out of the packet.</p></article>
+<article class="ab-card sp-paper"><span class="ab-n">02</span><h3>Loud</h3><p>Unfiltered expression, dark humour and bold statements. Designs that push back on ordinary fashion.</p></article>
+<article class="ab-card sp-paper"><span class="ab-n">03</span><h3>Weird</h3><p>Original characters, distorted creatures and surreal artwork you won&#8217;t mistake for anyone else&#8217;s.</p></article>
+</div>
+<div class="ab-casual"><h3>Casual keeps it wearable.</h3><p>Relaxed, everyday clothes that go from the gym to the street. Outrageous to look at, easy to live in.</p></div>
+</section>
+<section class="ab-sec" aria-label="Gym and street">
+<div class="ab-split">
+<a class="ab-line" href="{{cutoffHref}}"><span class="ab-big">Gym</span><p>Built to train in. It starts with the Signature Cutoff.</p><span class="ab-go">Shop the Cutoff &#8594;</span></a>
+<a class="ab-line" href="{{productHref}}"><span class="ab-big">Street</span><p>Built for everywhere else. It starts with the Signature Tee.</p><span class="ab-go">Shop the Tee &#8594;</span></a>
+</div>
+</section>
+<section class="ab-sec" aria-labelledby="ab-h2b-{{sx}}">
+<h2 class="sp-h2" id="ab-h2b-{{sx}}">Made properly</h2>
+<ol class="ab-made">
+<li><b>Tested before it&#8217;s sold</b><p>Every print is wash-tested on a real garment before it goes on sale.</p></li>
+<li><b>Prints that hold up</b><p>We&#8217;re after soft, flexible prints that survive the wash, not just the photo.</p></li>
+<li><b>Packed like a collectible</b><p>Black mailer, parchment tissue and a red wax seal.</p></li>
+</ol>
+</section>
+<section class="ab-uni" aria-labelledby="ab-h2c-{{sx}}"><span class="ab-soon">Soon</span><h2 id="ab-h2c-{{sx}}">The Universe</h2><p>An original cast of characters is in the works, with limited drops to match.</p></section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["desktop","mobile"],"default":"desktop"},"$preview":{"width":1440,"height":2740}}'>
+class Component extends DCLogic {
+  hrefs(m) {
+    const x = m ? 'Mobile' : '', p = (n) => n + x + '.dc.html';
+    return { homeHref: p('Home'), shopHref: p('ShopPage'), productHref: p('ProductPage'), helpHref: p('HelpPage'), contactHref: p('ContactPage'),
+      trackHref: p('TrackOrderPage'), sizeHref: p('SizeGuidePage'), aboutHref: p('AboutPage'), cutoffHref: p('ProductPageCutoff') };
+  }
+  isMobile() { return (this.props.layout ?? 'desktop') === 'mobile'; }
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  later(fn, ms) { this._timers = this._timers || new Set(); const id = setTimeout(() => { this._timers.delete(id); if (this._alive !== false) fn(); }, ms); this._timers.add(id); return id; }
+  clearTimers() { this._alive = false; if (this._timers) { this._timers.forEach((t) => clearTimeout(t)); this._timers.clear(); } }
+  read(key) { try { const r = window.localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch (err) { return null; } }
+  write(key, v) { try { window.localStorage.setItem(key, JSON.stringify(v)); } catch (err) {} }
+  base(name) { const m = this.isMobile(), hh = {"About": [2740, 4070], "SizeGuide": [1320, 1770], "Help": [2300, 2740], "Contact": [1040, 1680], "TrackOrder": [1380, 1930], "NotFound": [760, 760]}[name]; return Object.assign({ lay: m ? 'm' : 'd', sx: m ? 'm' : 'd', w: (m ? 390 : 1440) + 'px', h: hh[m ? 1 : 0] + 'px' }, this.hrefs(m)); }
+
+  renderVals() { return this.base('About'); }
+}
+</script>
+</body>
+</html>

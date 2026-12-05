@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Navbar — desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Barlow+Condensed:wght@500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A09}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.grime{background-image:url(/_blob/9870706837a97aa218bac3c6917546ad)}
+.paper{background:#E6D7B8 url(/_blob/efc3fc7402b92a4ff5ca1d65d00517f6)}
+.edge-m{background:url(/_blob/7bbd00307ab403836e0241b70b23b9d3) repeat-x;background-size:640px 18px}
+.edge-p{background:url(/_blob/6814b11300f1c491beda6b9c5fb7cf1b) repeat-x;background-size:640px 18px}
+.sc-p{background:url(/_blob/d46fa4fe9aa2635e1c83741ad0008385) no-repeat center/100% 100%}
+.sc-m{background:url(/_blob/9a443bd57b880bd65f5c704f24fbcfba) no-repeat center/100% 100%}
+.sc-c{background:url(/_blob/1588d7759aca247fef0cecafc32c1c96) no-repeat center/100% 100%}
+.nl{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;font:700 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#E6D7B8;background:no-repeat center/100% 100%;transition:transform .15s}
+.nl:hover{color:#0B0A09;background-image:url(/_blob/d46fa4fe9aa2635e1c83741ad0008385);transform:rotate(-2deg)}
+.nl.on{color:#0B0A09;background-image:url(/_blob/9a443bd57b880bd65f5c704f24fbcfba);transform:rotate(-2deg)}
+.ic{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#E6D7B8;position:relative}
+.ic:hover{color:#E3A51C}
+.ml a:hover{text-decoration:underline;text-decoration-color:#C62A22;text-decoration-thickness:2px;text-underline-offset:4px}
+.mb{display:none!important}
+:focus-visible{outline:2px solid #E3A51C;outline-offset:2px}
+@media (max-width:960px){.dt{display:none!important}.mb{display:inline-flex!important}}
+</style>
+</helmet>
+<div class="grime" style="position: relative; min-height: 900px; background-color: #0B0A09; color: #E6D7B8; font-family: 'Barlow Condensed', sans-serif; overflow: hidden">
+
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; z-index: 7; background-color: #E3A51C; color: #0B0A09">
+<div style="max-width: 1440px; margin: 0 auto; height: 36px; padding: 0 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">
+<a class="dt" href="#">Size Guide</a>
+<p style="margin: 0 auto; display: flex; align-items: center; gap: 14px; white-space: nowrap">
+<span>Drop 01 — The Signature Tee — [DROP DATE]</span>
+<svg class="dt" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 0v10M0 5h10M1.5 1.5l7 7M8.5 1.5l-7 7"></path></svg>
+<span class="dt">Free shipping over [$XX]</span>
+</p>
+<a class="dt" href="#">Contact</a>
+</div>
+<div class="edge-m" style="position: absolute; left: 0; right: 0; bottom: -16px; height: 18px"></div>
+</div>
+</sc-if>
+
+<header class="grime" style="position: relative; z-index: 6; background-color: #0B0A09; border-bottom: 1px solid #2A2825">
+<nav aria-label="Main" style="max-width: 1440px; margin: 0 auto; height: 84px; padding: 0 32px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px">
+<div style="display: flex; align-items: center; gap: 4px">
+<button class="ic mb" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h13M3 18h18"></path></svg></button>
+<button class="nl dt {{onCls}}" onClick="{{toggle}}" aria-expanded="{{expanded}}" aria-controls="mega">Shop <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" style="transform: {{chev}}" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></button>
+<a class="nl dt" href="#">Streetwear</a>
+<a class="nl dt" href="#">Gym Wear</a>
+<a class="nl dt" href="#">Collections</a>
+</div>
+
+<a href="#" style="position: relative; display: block; width: {{logoW}}; height: 84px">
+<img src="/_blob/779f18fb7fa68f8cac575eb21e5b6f13" alt="Filthy Casual — home" style="position: absolute; left: 0; top: {{logoTop}}; width: 100%; height: auto; transform: rotate(-2deg); filter: drop-shadow(0 10px 14px rgba(0,0,0,0.65))">
+</a>
+
+<div style="display: flex; align-items: center; justify-content: flex-end; gap: 4px">
+<a class="nl dt" href="#">Universe <span style="font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 6px; background-color: #C62A22; color: #F4EAD2">Soon</span></a>
+<a class="nl dt" href="#">About</a>
+<span class="dt" aria-hidden="true" style="width: 1px; height: 24px; background-color: #3A3733; margin: 0 10px"></span>
+<button class="ic" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
+<a class="ic dt" href="#" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<a class="ic" href="#" aria-label="Cart, 1 item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+<span aria-hidden="true" style="position: absolute; top: 3px; right: 1px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; background-color: #C62A22; color: #F4EAD2; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.6)">1</span></a>
+</div>
+</nav>
+</header>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<div id="mega" class="dt" style="position: absolute; left: 0; right: 0; top: {{megaTop}}; z-index: 5; filter: drop-shadow(0 18px 22px rgba(0,0,0,0.6))">
+<div class="paper" style="color: #0B0A09">
+<div style="max-width: 1440px; margin: 0 auto; padding: 64px 32px 44px; box-sizing: border-box; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px">
+
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 18px">
+<a href="#" class="sc-m" style="align-self: flex-start; padding: 10px 16px 8px; font-family: 'Ultra', serif; font-size: 22px; line-height: 1; text-transform: uppercase; transform: rotate(-1.5deg)">Streetwear</a>
+<div class="ml" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; font-size: 19px; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.04em">
+<a href="#">Oversized Tees</a><a href="#">Baggy Sweatpants</a>
+<a href="#">Heavyweight Hoodies</a><a href="#">Wide-Leg Sweats</a>
+<a href="#">Zip-Up Hoodies</a><a href="#">Cargo Pants</a>
+<a href="#">Long Sleeves</a><a href="#">Distressed Denim</a>
+<a href="#">Baseball Jerseys</a><a href="#">Hats &amp; Accessories</a>
+</div>
+<a href="#" style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px">Shop all streetwear</a>
+</div>
+
+<div style="grid-column: span 2; display: flex; flex-direction: column; gap: 18px">
+<a href="#" class="sc-c" style="align-self: flex-start; padding: 10px 16px 8px; font-family: 'Ultra', serif; font-size: 22px; line-height: 1; text-transform: uppercase; color: #F4EAD2; transform: rotate(1.5deg)">Gym Wear</a>
+<div class="ml" style="display: flex; flex-direction: column; gap: 10px; font-size: 19px; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.04em">
+<a href="#">Oversized Gym Tees</a><a href="#">Pump Covers</a><a href="#">Training Shirts</a><a href="#">Training Tanks</a><a href="#">Gym Shorts</a><a href="#">Sweatpants</a><a href="#">Athletic Hoodies</a>
+</div>
+<a href="#" style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px">Shop all gym wear</a>
+</div>
+
+<div style="grid-column: span 2; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; padding: 10px 0 8px; font-family: 'Ultra', serif; font-size: 22px; line-height: 1; text-transform: uppercase">Collections</p>
+<div class="ml" style="display: flex; flex-direction: column; gap: 12px">
+<a href="#" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">Signature</span><span style="font-family: 'Courier Prime', monospace; font-size: 12px; color: #4A453D">The core logo pieces</span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">Character</span><span style="font-family: 'Courier Prime', monospace; font-size: 12px; color: #4A453D">Muck, Trip, Raze, Grub, Boil</span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">Gym</span><span style="font-family: 'Courier Prime', monospace; font-size: 12px; color: #4A453D">Pump covers, shorts, tanks</span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em">Street</span><span style="font-family: 'Courier Prime', monospace; font-size: 12px; color: #4A453D">Statement pieces</span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #9E1F19">Limited Drops</span><span style="font-family: 'Courier Prime', monospace; font-size: 12px; color: #4A453D">Small runs, exclusive art</span></a>
+</div>
+</div>
+
+<a href="#" class="grime" style="grid-column: span 4; align-self: start; display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px; background-color: #0B0A09; color: #E6D7B8; transform: rotate(0.6deg)">
+<div style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background-color: #151412; border: 1px solid #2A2825"><img src="/_blob/779f18fb7fa68f8cac575eb21e5b6f13" alt="Signature Tee back print" style="width: 82%; height: auto"></div>
+<div style="min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<span class="sc-c" style="padding: 6px 12px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #F4EAD2; transform: rotate(-3deg)">DROP 01 · SHIRT 01</span>
+<p style="margin: 0; font-family: 'Ultra', serif; font-size: 22px; line-height: 1.05; text-transform: uppercase">Signature Tee</p>
+<p style="margin: 0; font-family: 'Courier Prime', monospace; font-size: 13px; line-height: 1.4; color: #A39D92">Black · 100% cotton · Oversized fit<br>[YOUR PRICE]</p>
+<span style="display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 10px 14px; background-color: #E3A51C; color: #0B0A09; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Shop the drop <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</a>
+
+</div>
+</div>
+<div class="edge-p" style="height: 18px; margin-top: -4px"></div>
+</div>
+</sc-if>
+
+<section style="position: relative; z-index: 1; max-width: 1440px; min-height: 779px; margin: 0 auto; padding: 0 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px">
+<p style="margin: 0; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #8F897E">Hero — next step</p>
+<h1 style="margin: 0; font-family: 'Ultra', serif; font-weight: 400; font-size: clamp(40px, 6.6vw, 96px); line-height: 0.98; text-transform: uppercase; color: #E6D7B8">Too <span style="color: #E3A51C">Filthy</span> to Be Ordinary.</h1>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showBar":{"editor":"boolean","default":true,"section":"Navbar"},"hangingLogo":{"editor":"boolean","default":true,"section":"Navbar"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const open = this.state && this.state.open !== undefined ? this.state.open : true;
+    const showBar = this.props.showBar ?? true;
+    const hang = this.props.hangingLogo ?? true;
+    return {
+      open: open,
+      showBar: showBar,
+      onCls: open ? 'on' : '',
+      expanded: open ? 'true' : 'false',
+      chev: open ? 'rotate(180deg)' : 'none',
+      megaTop: showBar ? '121px' : '85px',
+      logoW: hang ? '124px' : '78px',
+      logoTop: hang ? '8px' : '3px',
+      toggle: () => this.setState({ open: !open })
+    };
+  }
+}
+</script>
+</body>
+</html>

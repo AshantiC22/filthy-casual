@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero — Drop 01</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Ultra&amp;family=Barlow+Condensed:wght@600;700;800&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A09}
+a{color:inherit;text-decoration:none}
+.grime{background-image:url(/_blob/9870706837a97aa218bac3c6917546ad)}
+.worn{-webkit-mask-image:url(/_blob/a05433edacfde1c339fdb07b39dc679c);mask-image:url(/_blob/a05433edacfde1c339fdb07b39dc679c);-webkit-mask-size:240px;mask-size:240px}
+.dust{animation:dust .5s steps(3) infinite}
+@keyframes dust{0%{background-position:0 0}33%{background-position:-90px 40px}66%{background-position:60px -70px}100%{background-position:-30px 110px}}
+.btn1,.btn2{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;box-sizing:border-box;white-space:nowrap;flex:none;font:800 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:background-color .15s,color .15s}
+.btn1{background-color:#E6D7B8;color:#0B0A09;border:2px solid #E6D7B8}.btn1:hover{background-color:#E3A51C;border-color:#E3A51C;color:#0B0A09}
+.btn2{background-color:transparent;color:#E6D7B8;border:2px solid #E6D7B8}.btn2:hover{background-color:#E6D7B8;color:#0B0A09}
+.hero a:focus-visible{outline:2px solid #E3A51C;outline-offset:3px}
+
+:root{--fc-ease-out:cubic-bezier(.2,.9,.25,1);--fc-ease-spring:cubic-bezier(.3,1.5,.5,1);--fc-ink:#0B0A09;--fc-paper:#E6D7B8;--fc-mustard:#E3A51C;--fc-crimson:#B3241B}
+@media (prefers-reduced-motion:no-preference){
+.fc-in{animation:fcIn0 0.90s var(--fc-ease-out)}
+@keyframes fcIn0{0%{transform:translateY(26px)}100%{transform:none}}
+.fc-in.d1{animation:fcIn1 0.98s var(--fc-ease-out)}
+@keyframes fcIn1{0%,8.2%{transform:translateY(26px)}100%{transform:none}}
+.fc-in.d2{animation:fcIn2 1.06s var(--fc-ease-out)}
+@keyframes fcIn2{0%,15.1%{transform:translateY(26px)}100%{transform:none}}
+.fc-in.d3{animation:fcIn3 1.14s var(--fc-ease-out)}
+@keyframes fcIn3{0%,21.1%{transform:translateY(26px)}100%{transform:none}}
+.fc-in.d4{animation:fcIn4 1.22s var(--fc-ease-out)}
+@keyframes fcIn4{0%,26.2%{transform:translateY(26px)}100%{transform:none}}
+@supports (animation-timeline:view()){
+.fc-rv{animation:fcRv linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.fc-rv.d1{animation-range:entry 8% entry 78%}.fc-rv.d2{animation-range:entry 16% entry 86%}
+@keyframes fcRv{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.fc-par{animation:fcPar linear both;animation-timeline:scroll(root);animation-range:0 900px}
+@keyframes fcPar{to{transform:translateY(90px)}}
+.fc-par.slow{animation-name:fcPar2}
+@keyframes fcPar2{to{transform:translateY(40px)}}
+}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background-color: #0B0A09">
+<div class="hero" style="position: absolute; inset: 0; overflow: hidden; font-family: 'Barlow Condensed', sans-serif; color: #E6D7B8">
+<img src="/_blob/7e97e77ddad74a4be3618df3bd626b5c" alt="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px">
+<div aria-hidden="true" style="position: absolute; left: 520px; top: 40px; width: 940px; height: 860px; background: radial-gradient(ellipse at 52% 42%, rgba(227,165,28,0.16), rgba(227,165,28,0) 62%); mix-blend-mode: screen"></div>
+<img class="fc-par" src="/_blob/35c024b9a8be84af859e41c91b3d7cd5" alt="Model wearing the FILTHY CASUAL Signature Tee, front view" style="position: absolute; left: 500px; top: 140px; width: 517px; height: 760px; filter: drop-shadow(18px 26px 22px rgba(0,0,0,0.75))">
+<img class="fc-par slow" src="/_blob/e8fd71ec0953cd77f6afe53aa47517a0" alt="Back view of the Signature Tee showing the large FILTHY CASUAL back print" style="position: absolute; left: 852px; top: 70px; width: 584px; height: 830px; filter: drop-shadow(18px 26px 22px rgba(0,0,0,0.75))">
+<div aria-hidden="true" style="position: absolute; z-index: 3; left: 1120px; top: 760px; padding: 8px 12px 7px; border: 2.5px solid #E0392E; outline: 1px solid rgba(224,57,46,0.55); outline-offset: 3px; background-color: rgba(11,10,9,0.62); color: #E0392E; font-family: 'Courier Prime', monospace; font-weight: 700; text-transform: uppercase; transform: rotate(-5deg); pointer-events: none"><div style="font-size: 19px; letter-spacing: 0.14em; line-height: 1">Placeholder</div><div style="margin-top: 4px; font-size: 11px; letter-spacing: 0.1em; line-height: 1.2">Real photo shoot needed — model, front + back</div></div>
+<div class="grime dust" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: screen"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 55% 46%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.62) 100%)"></div>
+<div style="position: absolute; left: 72px; top: 150px; width: 480px">
+<p class="fc-in d1" style="margin: 0; font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #E3A51C">New in</p>
+<h1 class="worn fc-in d2" style="margin: 10px 0 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 68px; line-height: 0.96; letter-spacing: 0.01em; text-transform: uppercase; color: #E6D7B8">Drop 01:<br>Signature Tee</h1>
+<p class="fc-in d3" style="margin: 16px 0 0; font-size: 19px; font-weight: 600; line-height: 1.35; color: #CFC3A8">Oversized black tee. 100% cotton.<br>Too filthy to be ordinary.</p>
+<div class="fc-in d4" style="margin-top: 28px; display: flex; gap: 14px">
+<a class="btn1" href="ProductPage.dc.html">Shop Drop 01</a>
+<a class="btn2" href="ProductPage.dc.html">See the back print</a>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

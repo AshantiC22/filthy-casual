@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+# Node
+node_modules/
+coverage/
+# Raw photos and renders used by tools/imaging (kept out of the repo)
+work/
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
