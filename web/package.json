@@ -1,0 +1,12 @@
+{
+  "name": "filthy-casual-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FILTHY CASUAL storefront: shared logic (bag, checkout, catalog, rail, orders) with unit tests. The React app is built on top of this in Phase 2.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage"
+  }
+}
