@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  web:
+    name: Unit tests (bag, checkout, catalog, rail, orders)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  design:
+    name: Tokens + reproducible canvas build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy==2.5.3
+      - name: Tokens build and WCAG contrast check
+        run: python3 design-system/build_tokens.py
+      - name: Rebuild the canvas from source and fail if anything differs
+        run: |
+          cd tools/canvas && python3 hero_model.py && cd ../..
+          git diff --exit-code -- design/canvas design-system/dist
