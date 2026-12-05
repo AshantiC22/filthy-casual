@@ -179,3 +179,10 @@ Each page is one component (prop `layout`) inside the navbar and footer.
 - The checkout footer and "Track your order" on the confirmed page are wired too.
 
 **Still placeholders:** the photos, product names, prices, the $100 free-shipping threshold, shipping rates, the tax rate, the demo promo code, the returns and shipping-time copy, the contact email, hours and reply time, and the size measurements.
+
+## 7. Code repo, tests and CI
+- **Repo:** `AshantiC22/filthy-casual` on GitHub is the source of truth for code. The canvas files are generated from `tools/canvas/`, so edit the builders, not the `.dc.html` files.
+- **Logic layer:** the rules above live in `web/src/lib/` as pure functions with unit tests (`cd web && npm test`): bag, money (integer cents), checkout (Luhn, totals, promo), catalog (filters, one-pass facet counts, sort), rail (snap, paging, inertia) and orders (business days, stage, lookup). `web/src/store.js` is the React store from §2, built on `lib/cart.js`.
+- **Tokens:** `design-system/tokens.json` → `dist/tokens.css` + `dist/tailwind.preset.cjs` (`build_tokens.py`, with a WCAG contrast check).
+- **CI (GitHub Actions):** unit tests, the contrast check, and a rebuild of the whole canvas that fails if any file differs from what's committed.
+- **Deeper docs in the repo:** `docs/engineering/architecture.md`, `algorithms.md`, `decisions.md`, `sdlc-log.md`, `learning-notes.md`.

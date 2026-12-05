@@ -338,6 +338,19 @@ The founder's call: show only the shirts we actually have. That means two men's 
 - **Every colour has model photos now.** Grey, Coffee and Apricot each have front/back model photos from the founder, prepared the same way. All four colours show model front → model back → flat back → flat front, and the "Real photo needed" tiles are gone from the Signature Tee. The Cutoff still has them.
 - **The Cutoff now has 5 colours, all with model photos:** **Black** (solid, unwashed: a new colour), **Washed Black**, Grey, Coffee and **Blue** (new). Each shows model front → model back → flat back → flat front, with new flat-lay renders for solid Black and Blue. The solid-black photo was taller than the others, so its plain studio backdrop was extended sideways to reach 4:5 rather than cropping the head or the hem. The shop and rail cards read "Regular fit · 5 colours" and use the solid-black flat. The shop colour filter gained Blue.
 
+## 18. Design System + GitHub repo
+- **Design System:** https://claude.ai/artifact/2VYgkUhx3TpTgEfPHAr6Q6
+  - **Tokens:** colours in two themes named for the brand's real grounds (**Ink** for the page, **Parchment** for the navbar strip, footer and paper panels), plus type, spacing, radius, shadows and easing.
+  - **Contrast:** every text colour pair the notes promise passes WCAG contrast, checked by a script.
+  - **Components:** 10, each with a live preview and guidelines: RansomTag, PlaceholderStamp, MouthCart, ChevronButton, Button, Tag, ProductCard, SizePicker, ColourSwatch, TextField.
+  - **No drift:** the previews are generated from the site's own generators and CSS, so they match the canvas exactly.
+  - **The rest:** a brand-book README (voice, visual rules, iconography, the "never" list), a cover, and the logo, textures and product flats as assets.
+- **Repo:** `AshantiC22/filthy-casual`.
+  - **What's in it:** the canvas source (52 files), the Python generators, the Design System build, the tokens → CSS + Tailwind build, and the engineering docs (architecture, algorithms and complexity, decisions, a log of what broke and how it was fixed, learning notes).
+  - **Logic layer:** the store logic (bag, money in cents, checkout, catalog, rail, orders) is ported into tested JavaScript modules, with 31 tests.
+  - **Reproducible:** rebuilding the canvas from the repo gives byte-identical files.
+  - **CI:** runs the tests, the contrast check and the rebuild on every push.
+
 ## Placeholders still to fill
 [DROP DATE] · [YOUR PRICE] · [$XX] free-shipping threshold · female model photo · $100 free-shipping threshold · checkout link · **FILTHY CASUAL product photos for the Women's/Men's Wear tiles and both gift rails (currently Gymshark placeholders), plus real product names, prices and ratings for the rails**
 

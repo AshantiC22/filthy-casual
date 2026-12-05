@@ -12,7 +12,10 @@ Order of work. Product shots and photos come last, by the founder's choice. Plac
 2. ✅ **Shop / collection page.** Done on the canvas. A product grid with filters (Gym / Street, size, colour), sort, and the collection header.
 3. ✅ **Checkout.** Done on the canvas. The bag drawer's Checkout opens our own checkout page (contact, delivery, shipping, payment, order summary), Pay leads to an order-confirmed page. In the real build Stripe runs it behind the scenes (Checkout Sessions with Stripe's payment fields styled to match), so shoppers never leave the site.
 4. ✅ **Small pages.** Done on the canvas: Track your order, About (what FILTHY means), Size guide, Help (FAQ / shipping / returns), Contact, and a 404 page. Footer, navbar and checkout links now open them.
-5. **Design System.** Lock the colours, fonts, spacing, motion and components into one reference so every page and every future asset uses them.
+5. ✅ **Design System.** Done: https://claude.ai/artifact/2VYgkUhx3TpTgEfPHAr6Q6
+   - Tokens for colours (Ink and Parchment themes), type, spacing, radius, shadows and easing; every promised text colour pair passes WCAG contrast.
+   - 10 components with live previews and guidelines, generated from the site's own code so they can't drift.
+   - The brand book, the cover, and assets (logo, textures, product flats).
 
 ## Phase 2 — Build the real site
 - **Stack (from the brand doc):**
@@ -21,11 +24,11 @@ Order of work. Product shots and photos come last, by the founder's choice. Plac
   - Stripe Checkout Sessions in "elements" mode (our own checkout page, Stripe's payment fields) + Stripe Tax;
   - AWS or similar hosting.
 - **Build order:**
-  1. Repo and tokens
+  1. ✅ Repo and tokens. Everything lives in the GitHub repo `AshantiC22/filthy-casual`: canvas source, generators, Design System build, docs, CI. Tokens → CSS variables + a Tailwind preset.
   2. Components from the component map (`design-rules.md`)
   3. Product catalog + admin
-  4. Bag store (`store.js`)
-  5. Stripe checkout + order emails
+  4. ✅ Bag store logic. `web/src/lib/cart.js` + `web/src/store.js`, unit tested. The checkout, catalog, rail and order rules are ported and tested too (31 tests).
+  5. Stripe checkout + order emails. The totals, promo and validation rules are done and tested; the Stripe wiring is next.
   6. Newsletter
   7. Analytics
 - **Trade-off to accept:** a custom site means owning payments, tax, inventory and order emails. Stripe covers most of that.
