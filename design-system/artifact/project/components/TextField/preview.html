@@ -1,0 +1,27 @@
+<!-- @dsCard group="Forms" height=160 width=720 subtitle="Label above, raised field, mustard focus, error on the label line" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Ultra&family=Barlow+Condensed:wght@600;700;800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+body{margin:0;background-color:var(--surface);color:var(--text);font-family:var(--font-ui)}
+.stage{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;padding:24px;box-sizing:border-box;background-color:var(--surface);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.cap{margin:10px 0 0;font:600 15px/1.2 var(--font-ui);letter-spacing:.02em;color:var(--text-3)}
+.cap b{font-weight:700;color:var(--text-2)}
+.cx-flag{margin:16px 0 0;max-width:600px;border:1px dashed var(--error-line);color:var(--error);font:700 10.5px/1.5 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 9px 6px}
+.cx-row{display:grid;gap:14px;margin-top:14px}
+.cx-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cx-row.c3{grid-template-columns:1.35fr 1fr .8fr}
+.cx-f{position:relative;min-width:0}
+.cx-l{display:flex;justify-content:flex-start;align-items:baseline;gap:8px;margin-bottom:7px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);white-space:nowrap}
+.cx-l i{margin-left:6px;font-style:normal;font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--text-3)}
+.cx-l em{margin-left:auto;font-style:normal;font-weight:700;letter-spacing:.04em;text-transform:none;font-size:14px;color:var(--error);overflow:hidden;text-overflow:ellipsis}
+.cx-in{display:block;width:100%;height:54px;margin:0;padding:0 16px;border:1px solid color-mix(in srgb,var(--text) 24%,transparent);border-radius:0;background-color:var(--surface-raised);color:var(--text);font:600 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;outline:none;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.cx-in::placeholder{color:#5E574C}
+.cx-in:hover{border-color:color-mix(in srgb,var(--text) 42%,transparent)}
+.cx-in:focus{border-color:var(--mustard);box-shadow:0 0 0 1px var(--mustard);background-color:#181613}
+.cx-f.bad .cx-in{border-color:var(--error-line);box-shadow:0 0 0 1px var(--error-line)}
+.cx-note{margin:8px 0 0;font-weight:600;font-size:15px;color:var(--text-3)}
+.cx-legal{margin:14px 0 0;font-weight:600;font-size:15px;color:var(--text-3)}
+.cx-legal a{color:var(--text-2)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:640px}
+</style>
+<div class="stage"><div class="wrap"><div class="cx-f"><label class="cx-l" for="e1">Email</label><input id="e1" class="cx-in" type="email" placeholder="you@email.com" autocomplete="email"><p class="cx-note">We send the receipt here.</p></div><div class="cx-f bad"><label class="cx-l" for="e2">ZIP code <em id="e2m">Check the ZIP</em></label><input id="e2" class="cx-in" value="7870" inputmode="numeric" aria-invalid="true" aria-describedby="e2m"></div></div></div>

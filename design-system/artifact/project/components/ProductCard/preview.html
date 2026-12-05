@@ -1,0 +1,83 @@
+<!-- @dsCard group="Commerce" height=560 width=700 subtitle="Clean product photo, badge, wishlist heart, name, meta, price" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Ultra&family=Barlow+Condensed:wght@600;700;800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+body{margin:0;background-color:var(--surface);color:var(--text);font-family:var(--font-ui)}
+.stage{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;padding:24px;box-sizing:border-box;background-color:var(--surface);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.cap{margin:10px 0 0;font:600 15px/1.2 var(--font-ui);letter-spacing:.02em;color:var(--text-3)}
+.cap b{font-weight:700;color:var(--text-2)}
+.pr a{color:inherit;text-decoration:none}
+.pc2{position:relative;flex:none;scroll-snap-align:start;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.pc2-img{position:relative;overflow:hidden;background-color:#E7E1D6;isolation:isolate}
+.pc2-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;transition:transform 1s cubic-bezier(.2,.7,.2,1),transform-origin .5s ease-out}
+.pc2-link{position:absolute;inset:0;z-index:1}
+.pc2-link:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
+.pc2-ph{position:absolute;z-index:2;left:10px;top:10px;font:700 9.5px/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);background-color:rgba(244,239,230,.9);border:1px solid rgba(179,36,27,.5);padding:5px 6px 4px;pointer-events:none}
+.pc2-badge{position:absolute;z-index:2;left:10px;bottom:10px;font:700 10.5px/1 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 8px 5px;pointer-events:none;transition:opacity .25s,transform .35s}
+.pc2-badge.tape{background-color:var(--tape);color:var(--ink)}
+.pc2-badge.sale{background-color:var(--crimson);color:#F6EEDC}
+.pc2-badge.mustard{background-color:var(--mustard);color:var(--ink)}
+.pr:not(.m) .pc2:hover .pc2-badge,.pc2.qa-open .pc2-badge,.pc2.added .pc2-badge{opacity:0;transform:translateY(8px)}
+.pc2-wish{position:absolute;z-index:3;top:6px;right:6px;width:40px;height:40px;border:0;padding:0;background-color:transparent;color:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background-color .2s}
+.pc2-wish:hover{background-color:rgba(255,255,255,.6)}
+.pc2-wish:focus-visible{outline:2px solid var(--crimson);outline-offset:-2px}
+.pc2-wish svg{position:relative;overflow:visible;transition:transform .2s}
+.pc2-wish:active svg{transform:scale(.82)}
+.pc2-wish .hf{fill:#C42A20;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.pc2-wish .ho{transition:stroke .2s}
+.pc2-wish.on .hf{transform:scale(1)}
+.pc2-wish.on .ho{stroke:#C42A20}
+.pc2-wish.on svg{animation:hpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hpop{0%{transform:scale(.7)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+.pc2-burst{position:absolute;left:50%;top:50%;width:0;height:0}
+.pc2-burst i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background-color:#C42A20;opacity:0}
+.pc2-burst i:nth-child(2n){background-color:var(--mustard);width:3px;height:3px}
+.pc2-burst i:nth-child(1){--r:0deg}
+.pc2-burst i:nth-child(2){--r:51deg}
+.pc2-burst i:nth-child(3){--r:103deg}
+.pc2-burst i:nth-child(4){--r:154deg}
+.pc2-burst i:nth-child(5){--r:206deg}
+.pc2-burst i:nth-child(6){--r:257deg}
+.pc2-burst i:nth-child(7){--r:309deg}
+.pc2-wish.on .pc2-burst i{animation:hburst .6s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes hburst{0%{opacity:1;transform:rotate(var(--r)) translateY(-6px) scale(1)}100%{opacity:0;transform:rotate(var(--r)) translateY(-21px) scale(.3)}}
+.pc2-qa{position:absolute;z-index:4;left:8px;right:8px;bottom:8px;box-sizing:border-box;padding:12px;background-color:rgba(14,12,11,.88);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);color:var(--text);transform:translateY(calc(100% + 14px));transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.pr:not(.m) .pc2:hover .pc2-qa,.pr:not(.m) .pc2-img:has(:focus-visible) .pc2-qa,.pc2.qa-open .pc2-qa,.pc2.added .pc2-qa{transform:none}
+.pc2-qa p{margin:0 0 10px;display:flex;justify-content:space-between;font:700 12.5px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+.pc2-qa p span:last-child{color:#6F685D}
+.pc2-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pc2-size{height:38px;border:1px solid color-mix(in srgb,var(--text) 30%,transparent);background-color:transparent;color:var(--text);font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
+.pc2-size:not(:disabled):hover{background-color:var(--text);border-color:var(--text);color:var(--surface)}
+.pc2-size:not(:disabled):active{transform:scale(.93)}
+.pc2-size:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.pc2-size:disabled{opacity:.28;cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:1.5px}
+.pc2-done{display:flex;align-items:center;gap:10px;height:38px;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.pc2-done svg{flex:none;color:var(--mustard)}
+.pc2-done b{margin-left:auto;font:800 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:var(--mustard)}
+.pc2-timer{display:block;height:2px;margin-top:10px;background-color:var(--mustard);transform-origin:left;animation:qtimer 1.9s linear forwards}
+.pc2-plus{display:none}
+.pc2-info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:baseline;margin-top:14px}
+.pc2-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--text);transition:color .2s}
+.pc2-rate{font:700 14px/1 'Barlow Condensed',sans-serif;color:var(--text-2);white-space:nowrap}
+.pc2-rate b{color:var(--mustard);font-weight:400;margin-right:3px}
+.pc2-meta{grid-column:1 / -1;margin:5px 0 0;font:600 15px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc2-price{grid-column:1 / -1;margin:12px 0 0;display:flex;gap:10px;align-items:baseline;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.pc2-price .sale{color:var(--mustard)}
+.pc2-price s{color:#7D7568;font-weight:700;text-decoration-color:#C42A20;text-decoration-thickness:2px}
+.pc2{opacity:1!important;transform:none!important}
+.pc2-img:hover img{transform:scale(1.04)}
+</style>
+<div class="stage"><article class="pc2" style="width: 300px">
+<div class="pc2-img" style="height: 375px"><img src="/_blob/f83058ddd96541db4dd5ace822e5bf6d" alt="Signature Tee, flat lay" draggable="false"><a class="pc2-link" href="#" aria-label="Signature Tee"></a>
+<span class="pc2-badge tape">Drop 01</span>
+<button class="pc2-wish" type="button" aria-pressed="false" aria-label="Save Signature Tee"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M12 20.4C6.6 16.5 2.8 13.1 2.8 8.8c0-2.8 2.1-4.9 4.7-4.9 1.8 0 3.4 1 4.5 2.6 1.1-1.6 2.7-2.6 4.5-2.6 2.6 0 4.7 2.1 4.7 4.9 0 4.3-3.8 7.7-9.2 11.6Z"></path><path class="ho" d="M12 20.4C6.6 16.5 2.8 13.1 2.8 8.8c0-2.8 2.1-4.9 4.7-4.9 1.8 0 3.4 1 4.5 2.6 1.1-1.6 2.7-2.6 4.5-2.6 2.6 0 4.7 2.1 4.7 4.9 0 4.3-3.8 7.7-9.2 11.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="pc2-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></div>
+<div class="pc2-info"><a class="pc2-name" href="#" style="font-size: 18px">Signature Tee</a><p class="pc2-meta">Oversized fit · 4 colours</p><p class="pc2-price" style="font-size: 19px"><span>$26.00</span></p></div>
+</article><article class="pc2" style="width: 300px">
+<div class="pc2-img" style="height: 375px"><img src="/_blob/1c2537ad5d62e10f4882806c9c55e081" alt="Signature Cutoff, flat lay" draggable="false"><a class="pc2-link" href="#" aria-label="Signature Cutoff"></a>
+<span class="pc2-badge mustard">New in</span>
+<button class="pc2-wish" type="button" aria-pressed="false" aria-label="Save Signature Cutoff"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M12 20.4C6.6 16.5 2.8 13.1 2.8 8.8c0-2.8 2.1-4.9 4.7-4.9 1.8 0 3.4 1 4.5 2.6 1.1-1.6 2.7-2.6 4.5-2.6 2.6 0 4.7 2.1 4.7 4.9 0 4.3-3.8 7.7-9.2 11.6Z"></path><path class="ho" d="M12 20.4C6.6 16.5 2.8 13.1 2.8 8.8c0-2.8 2.1-4.9 4.7-4.9 1.8 0 3.4 1 4.5 2.6 1.1-1.6 2.7-2.6 4.5-2.6 2.6 0 4.7 2.1 4.7 4.9 0 4.3-3.8 7.7-9.2 11.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="pc2-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></div>
+<div class="pc2-info"><a class="pc2-name" href="#" style="font-size: 18px">Signature Cutoff</a><p class="pc2-meta">Regular fit · 5 colours</p><p class="pc2-price" style="font-size: 19px"><span>$24.00</span></p></div>
+</article></div>
+<script>
+FilthyCasual.toggle(document.querySelectorAll('.pc2-wish'));
+</script>

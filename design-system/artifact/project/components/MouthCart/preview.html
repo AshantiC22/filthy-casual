@@ -1,0 +1,78 @@
+<!-- @dsCard group="Signature" height=140 subtitle="The bag button in the navbar" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Ultra&family=Barlow+Condensed:wght@600;700;800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+body{margin:0;background-color:var(--surface);color:var(--text);font-family:var(--font-ui)}
+.stage{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;padding:24px;box-sizing:border-box;background-color:var(--surface);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.cap{margin:10px 0 0;font:600 15px/1.2 var(--font-ui);letter-spacing:.02em;color:var(--text-3)}
+.cap b{font-weight:700;color:var(--text-2)}
+.ic{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.ic:hover{color:var(--crimson-deep)}
+.mouth .m-svg{filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.35));transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.mouth .m-jaw,.mouth .m-up,.mouth .m-tng,.mouth .m-spit,.mouth .m-ring,.mouth .m-drop{transform-box:view-box}
+.mouth .m-jaw{transition:transform .38s cubic-bezier(.3,1.5,.5,1);animation:mchat 6.5s infinite}
+.mouth .m-up{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.mouth .m-tng{transform-origin:40px 46px;transition:transform .38s cubic-bezier(.3,1.5,.5,1)}
+.mouth .m-spit{transform-origin:0 33px;transform:scaleY(.08);opacity:0;transition:transform .38s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.mouth .m-ring{transform-origin:54px 44px}
+.mouth .m-spark{transform-box:view-box;transform-origin:26.6px 28.8px;animation:mspark 3.4s ease-in-out infinite}
+@keyframes mspark{0%,62%,100%{transform:scale(0) rotate(0)}74%{transform:scale(1.25) rotate(45deg)}86%{transform:scale(0) rotate(90deg)}}
+.mouth .m-drop{transform-origin:9px 41px;animation:mdrop 5.8s cubic-bezier(.45,0,1,.55) infinite}
+@keyframes mchat{0%,86%,100%{transform:translateY(0)}88%{transform:translateY(2.2px)}90%{transform:translateY(0)}92%{transform:translateY(2.2px)}94%{transform:translateY(0)}}
+@keyframes mdrop{0%,60%{transform:translateY(0) scale(.6);opacity:1}70%{transform:translateY(1.5px) scale(1,1.3)}99%{transform:translateY(120px) scale(.9,1.2);opacity:1}100%{transform:translateY(120px);opacity:0}}
+@keyframes mlick{from{transform:translateY(3.8px) rotate(-9deg)}to{transform:translateY(1.6px) rotate(9deg)}}
+@keyframes mswing{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+.mouth:hover .m-jaw,.mouth:focus-visible .m-jaw{animation:none;transform:translateY(7px)}
+.mouth:hover .m-up,.mouth:focus-visible .m-up{transform:translateY(-1.4px)}
+.mouth:hover .m-tng,.mouth:focus-visible .m-tng{transform:translateY(4.5px)}
+.mouth:hover .m-tng,.mouth:focus-visible .m-tng{animation:mlick .42s ease-in-out .3s infinite alternate}
+.mouth:hover .m-spit,.mouth:focus-visible .m-spit{transform:scaleY(1);opacity:.85}
+.mouth:hover .m-ring,.mouth:focus-visible .m-ring{animation:mswing .7s ease-in-out infinite alternate}
+.mouth:active .m-jaw{transform:translateY(0);transition-duration:.06s}
+.mouth:active .m-svg{transform:scale(.92)}
+.mouth:focus-visible{outline:2px solid var(--crimson-deep);outline-offset:2px}
+.strip{display:flex;align-items:center;gap:28px;padding:22px 28px;background:var(--parchment) url(/_blob/5bad4ed594b4d47fa539f3a57c49bfa0);box-shadow:var(--shadow-paper)}
+.strip .ic{display:inline-flex;align-items:center;justify-content:center}
+.strip .cap{margin:0;color:#3A322A}
+</style>
+<div class="stage"><div class="strip"><a class="ic mouth" href="#" aria-label="Cart, 1 item" style="width: 64px">
+<svg class="m-svg" width="64" height="51" viewBox="0 0 80 64" aria-hidden="true" style="overflow: visible">
+<defs>
+<linearGradient id="mT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EA"></stop><stop offset=".55" stop-color="#EDE0BE"></stop><stop offset="1" stop-color="#C9B488"></stop></linearGradient>
+<linearGradient id="mG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"></stop><stop offset=".45" stop-color="#E9B62E"></stop><stop offset="1" stop-color="#8E5E05"></stop></linearGradient>
+<linearGradient id="mLu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5493E"></stop><stop offset=".6" stop-color="#C02920"></stop><stop offset="1" stop-color="#861510"></stop></linearGradient>
+<linearGradient id="mLl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8F1711"></stop><stop offset=".3" stop-color="#D3362C"></stop><stop offset=".75" stop-color="#B9251D"></stop><stop offset="1" stop-color="#6E0D09"></stop></linearGradient>
+<radialGradient id="mC" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#020000"></stop><stop offset=".6" stop-color="#1C0403"></stop><stop offset="1" stop-color="#4E0E0A"></stop></radialGradient>
+<linearGradient id="mTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F07A6C"></stop><stop offset="1" stop-color="#A82B23"></stop></linearGradient>
+<linearGradient id="mR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".5" stop-color="#9C9A97"></stop><stop offset="1" stop-color="#4A4846"></stop></linearGradient>
+</defs>
+<path d="M6 30C14 25.5 27 24.8 40 25.2C53 24.8 66 25.5 74 30L73 38.5C66 46 54 50 40 50C26 50 14 46 7 38.5Z" fill="url(#mC)"></path>
+<path d="M11 29.6C20 26.4 30 25.6 40 26C50 25.6 60 26.4 69 29.6L68.6 31.2C60 28.4 50 27.7 40 27.9C30 27.7 20 28.4 11.4 31.2Z" fill="#B4433B"></path>
+<g class="m-tng"><path d="M27 36C27 32 33 30.4 40 30.4C47 30.4 53 32 53 36C53 42 47.5 46 40 46C32.5 46 27 42 27 36Z" fill="url(#mTg)" stroke="#0B0A09" stroke-width="1"></path><path d="M40 32C39.6 36 40.4 39.5 40 43" stroke="#8E1E18" stroke-width=".9" fill="none" stroke-linecap="round"></path><ellipse cx="34.6" cy="33.6" rx="3.4" ry="1.2" fill="#FFFFFF" opacity=".4"></ellipse></g>
+<g class="m-jaw">
+<g stroke="#0B0A09" stroke-width=".85"><path d="M24.2 40L24.2 33.9Q24.2 32.6 25.5 32.6L26.9 32.6Q28.2 32.6 28.2 33.9L28.2 40Z" fill="url(#mT)"></path><path d="M28.4 40L28.4 33.6Q30.3 30.0 32.2 33.6L32.2 40Z" fill="url(#mT)"></path><path d="M32.4 40L32.4 33.2Q32.4 31.9 33.7 31.9L34.7 31.9Q36.0 31.9 36.0 33.2L36.0 40Z" fill="url(#mT)"></path><path d="M36.2 40L36.2 32.9Q36.2 31.6 37.5 31.6L38.5 31.6Q39.8 31.6 39.8 32.9L39.8 40Z" fill="url(#mT)"></path><path d="M40.2 40L40.2 32.9Q40.2 31.6 41.5 31.6L42.5 31.6Q43.8 31.6 43.8 32.9L43.8 40Z" fill="url(#mT)"></path><path d="M44.0 40L44.0 33.2Q44.0 31.9 45.3 31.9L46.3 31.9Q47.6 31.9 47.6 33.2L47.6 40Z" fill="url(#mT)"></path><path d="M47.8 40L47.8 33.6Q49.7 30.0 51.6 33.6L51.6 40Z" fill="url(#mT)"></path><path d="M51.8 40L51.8 33.9Q51.8 32.6 53.1 32.6L54.5 32.6Q55.8 32.6 55.8 33.9L55.8 40Z" fill="url(#mT)"></path></g>
+<path d="M7.5 31C16 33.4 28 34.6 40 34.4C52 34.6 64 33.4 72.5 31C68 41.5 56 46.8 40 46.8C24 46.8 12 41.5 7.5 31Z" fill="url(#mLl)" stroke="#0B0A09" stroke-width="1.6" stroke-linejoin="round"></path>
+<path d="M28.5 37.6l.4 2.2M34.5 38.6l.2 2.4M45.4 38.6l-.2 2.4M51.4 37.6l-.4 2.2" stroke="#5E0B08" stroke-width=".55" stroke-linecap="round" opacity=".7"></path>
+<ellipse cx="33.5" cy="41.4" rx="7.5" ry="1.5" fill="#FFFFFF" opacity=".32"></ellipse>
+<circle cx="29" cy="40.6" r=".8" fill="#FFFFFF" opacity=".7"></circle>
+<g class="m-ring">
+<path d="M50.6 44.3A3.4 3.4 0 0 0 57.4 44.3" fill="none" stroke="#0B0A09" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M50.6 44.3A3.4 3.4 0 0 0 57.4 44.3" fill="none" stroke="url(#mR)" stroke-width="1.5" stroke-linecap="round"></path>
+<path d="M54 47.6V49.4" stroke="#6B6966" stroke-width="1.1"></path>
+<g transform="rotate(7 54 49)"><rect x="48.6" y="49.2" width="10.8" height="10.4" rx="1.4" fill="#E3A51C" stroke="#0B0A09" stroke-width="1.2"></rect><circle cx="54" cy="50.9" r=".7" fill="#0B0A09"></circle><text x="54" y="58.7" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-weight="400" font-size="7.4" fill="#0B0A09">1</text></g>
+</g>
+</g>
+<g class="m-spit" stroke="#FFF2EA" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".85"><path d="M31.4 33C30.9 35 31.9 37 31.3 39.4" vector-effect="non-scaling-stroke"></path><path d="M44.6 33.8C45.2 35.6 44.3 37.4 44.8 39.6" vector-effect="non-scaling-stroke"></path></g>
+<g class="m-up">
+<g stroke="#0B0A09" stroke-width=".85"><path d="M15.2 23.5L15.2 29.9Q15.2 31.4 16.7 31.4L17.9 31.4Q19.4 31.4 19.4 29.9L19.4 23.5Z" fill="url(#mT)"></path><path d="M19.6 23.5L19.6 30.4Q19.6 31.9 21.1 31.9L22.3 31.9Q23.8 31.9 23.8 30.4L23.8 23.5Z" fill="url(#mT)"></path><path d="M24.0 23.5L24.0 30.6Q26.3 34.6 28.6 30.6L28.6 23.5Z" fill="url(#mG)"></path><path d="M29.0 23.5L29.0 31.5Q29.0 33.0 30.5 33.0L32.3 33.0Q33.8 33.0 33.8 31.5L33.8 23.5Z" fill="url(#mT)"></path><path d="M34.2 23.5L34.2 32.4Q34.2 33.8 35.6 33.8L37.3 33.8L38.5 32.2L39.8 32.7L39.8 23.5Z" fill="url(#mT)"></path><path d="M40.2 23.5L40.2 32.3Q40.2 33.8 41.7 33.8L44.3 33.8Q45.8 33.8 45.8 32.3L45.8 23.5Z" fill="url(#mT)"></path><path d="M51.4 23.5L51.4 30.6Q53.6 34.6 55.8 30.6L55.8 23.5Z" fill="url(#mG)"></path><path d="M56.2 23.5L56.2 30.4Q56.2 31.9 57.7 31.9L58.9 31.9Q60.4 31.9 60.4 30.4L60.4 23.5Z" fill="url(#mT)"></path><path d="M60.6 23.5L60.6 29.9Q60.6 31.4 62.1 31.4L63.3 31.4Q64.8 31.4 64.8 29.9L64.8 23.5Z" fill="url(#mT)"></path></g>
+<path d="M46.2 26.6h4.8v4.6c0 .9-.7 1.3-1.4 1.3h-2c-.8 0-1.4-.5-1.4-1.3z" fill="#120302"></path>
+<path d="M25.2 25.4v5.2M52.6 25.4v5.2" stroke="#FFFFFF" stroke-width=".9" stroke-linecap="round" opacity=".85"></path>
+<path d="M11 29.2C20 26.6 30 26 40 26.4C50 26 60 26.6 69 29.2" stroke="#5A0A07" stroke-width="1.2" fill="none" opacity=".55"></path>
+<path d="M6 30C10 22 19 14.5 29 15.5C33 15.9 36.5 18.2 40 18.6C43.5 18.2 47 15.9 51 15.5C61 14.5 70 22 74 30C66 27.2 54 25.4 40 26.4C26 25.4 14 27.2 6 30Z" fill="url(#mLu)" stroke="#0B0A09" stroke-width="1.6" stroke-linejoin="round"></path>
+<path d="M16.5 20.6C21.5 17.4 27.5 16.8 32 18.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".5"></path>
+<path d="M50 18.6C54 17.4 58.5 17.8 62 19.6" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" fill="none" opacity=".3"></path>
+</g>
+<path class="m-spark" d="M26.6 26.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#FFFFFF"></path>
+<g class="m-drool"><path d="M8.4 31.4C9.6 33.6 10.6 36.6 10.2 40.2C10 41.6 8.4 41.6 8.4 40.2C8.6 37.2 8 34.6 7.2 32.2Z" fill="#B3241B" stroke="#0B0A09" stroke-width=".7"></path><circle class="m-drop" cx="9.3" cy="41.4" r="1.7" fill="#B3241B" stroke="#0B0A09" stroke-width=".6"></circle><circle cx="9.9" cy="36" r=".5" fill="#FFFFFF" opacity=".7"></circle></g>
+</svg>
+</a><p class="cap"><b style="color:var(--ink)">Bag count</b> hangs on the lip ring. Hover: the jaw drops and the ring swings. Add to bag: it chomps.</p></div></div>

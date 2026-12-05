@@ -1,0 +1,17 @@
+{
+  "note": "Canvas asset ids (from) and their copies in the Design System artifact (id). Same bytes; copied with copy_asset.",
+  "design_system": "0c157db2-66e1-4fe7-b06a-3cf9d1e793a7",
+  "canvas": "1f7b592b-bc59-4a38-a4a5-c6e1a10813de",
+  "assets": [
+    { "from": "779f18fb7fa68f8cac575eb21e5b6f13", "id": "eb61942a1b8e62484c8f3ea034518469", "size": 61464, "type": "image/webp" },
+    { "from": "efc3fc7402b92a4ff5ca1d65d00517f6", "id": "5bad4ed594b4d47fa539f3a57c49bfa0", "size": 52875, "type": "image/jpeg" },
+    { "from": "6814b11300f1c491beda6b9c5fb7cf1b", "id": "113dcc837893ed69cf13ab9dd8611a32", "size": 22018, "type": "image/png" },
+    { "from": "9870706837a97aa218bac3c6917546ad", "id": "69ee89dded729bbae9ba72d54dc839f4", "size": 14830, "type": "image/png" },
+    { "from": "7e97e77ddad74a4be3618df3bd626b5c", "id": "0ce6f777b21dc8d242d4e2dd664b11d5", "size": 36260, "type": "image/webp" },
+    { "from": "3fe6172dbff58c26381f5945b9c512c1", "id": "64e635125a6fddc76b1fb185e22e8f4f", "size": 57096, "type": "image/png" },
+    { "from": "b6aa63a9f9692ffe0f8484174ed1c1dd", "id": "8679f68cfa8235c18ea813ce310f5f82", "size": 24985, "type": "image/png" },
+    { "from": "00b2d5ed9d3dc69e78a87fd5b6e5eb9b", "id": "f83058ddd96541db4dd5ace822e5bf6d", "size": 94498, "type": "image/webp" },
+    { "from": "0f8b7155f405c3e6dbbb0e21839d2f01", "id": "1c2537ad5d62e10f4882806c9c55e081", "size": 58508, "type": "image/webp" },
+    { "from": "a05433edacfde1c339fdb07b39dc679c", "id": "f03c8f4e1661f254ffaca9ed33b3b379", "size": 117323, "type": "image/png" }
+  ]
+}

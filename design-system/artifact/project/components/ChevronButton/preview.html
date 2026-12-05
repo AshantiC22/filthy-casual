@@ -1,0 +1,24 @@
+<!-- @dsCard group="Actions" height=150 subtitle="Rail arrows: simple chevrons in a thin ring" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Ultra&family=Barlow+Condensed:wght@600;700;800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+body{margin:0;background-color:var(--surface);color:var(--text);font-family:var(--font-ui)}
+.stage{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;padding:24px;box-sizing:border-box;background-color:var(--surface);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.cap{margin:10px 0 0;font:600 15px/1.2 var(--font-ui);letter-spacing:.02em;color:var(--text-3)}
+.cap b{font-weight:700;color:var(--text-2)}
+.pr-count{font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#6F685D;margin-right:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-count b{color:var(--text);font-weight:700}
+.pr-arr{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;background:transparent;color:var(--text);cursor:pointer;border-radius:50%;transition:color .2s,opacity .3s}
+.pr-arr::before{content:"";position:absolute;inset:0;border-radius:50%;background-color:var(--text);transform:scale(.35);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.3,1.25),opacity .25s}
+.pr-arr::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 28%,transparent);transition:opacity .25s}
+.pr-arr svg{position:relative;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.pr-arr:not(:disabled):hover{color:var(--surface)}
+.pr-arr:not(:disabled):hover::before{transform:scale(1);opacity:1}
+.pr-arr:not(:disabled):hover::after{opacity:0}
+.pr-arr.nx:not(:disabled):hover svg{transform:translateX(2px)}
+.pr-arr.pv:not(:disabled):hover svg{transform:translateX(-2px)}
+.pr-arr:not(:disabled):active::before{transform:scale(.86)}
+.pr-arr:disabled{opacity:.22;cursor:default}
+.pr-arr:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+</style>
+<div class="stage" style="align-items:center;gap:6px"><span class="pr-count" aria-hidden="true"><b>1</b> / 3</span><button class="pr-arr pv" type="button" aria-label="Previous products" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.4 8 12l6.6 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="pr-arr nx" type="button" aria-label="Next products"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4 16 12l-6.6 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><p class="cap" style="flex-basis:100%">Disabled at the start of the rail. <b>Hover</b>: the ring fills and the chevron nudges.</p></div>

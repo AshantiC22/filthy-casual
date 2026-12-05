@@ -1,0 +1,88 @@
+/* FILTHY CASUAL — generated from tokens.json by build_tokens.py. Do not edit by hand. */
+:root, [data-theme="ink"] {
+  --surface: #0b0a09;
+  --surface-raised: #141210;
+  --text: #e6d7b8;
+  --text-2: #cfc3a8;
+  --text-3: #8f8676;
+  --line: rgba(230,215,184,0.24);
+  --line-strong: rgba(230,215,184,0.42);
+  --focus: #e3a51c;
+  --link-hover: #e3a51c;
+  --ink: #0b0a09;
+  --parchment: #e6d7b8;
+  --mustard: #e3a51c;
+  --crimson: #b3241b;
+  --crimson-deep: #9e1f19;
+  --bone: #cfc3a8;
+  --muted: #8f8676;
+  --signal: #e0392e;
+  --error: #e0574d;
+  --error-line: #c42e25;
+  --tag-paper: #e2d3b1;
+  --tape: #f2ebdd;
+  --scrap-cream: #e9dcbe;
+  --scrap-stone: #cfc5ae;
+  --scrap-black: #15120f;
+  --scrap-red: #8e1c14;
+  --scrap-paper-text: #efe3c8;
+  --blood: #6b120b;
+  --blood-wet: #7a1a0e;
+  --pink-eye: #c42a42;
+  --shadow-paper: inset 0 0 90px rgba(96,62,22,0.28);
+  --shadow-tag: inset 0 0 22px rgba(96,62,22,0.38), inset 0 -6px 10px rgba(70,44,14,0.18);
+  --shadow-hard: 4px 4px 0 #0b0a09;
+  --shadow-tape: 0 1px 2px rgba(0,0,0,0.25);
+}
+[data-theme="parchment"] {
+  --surface: #e6d7b8;
+  --surface-raised: #d6c49d;
+  --text: #0b0a09;
+  --text-2: #3a322a;
+  --text-3: #4e453b;
+  --line: rgba(11,10,9,0.3);
+  --line-strong: #0b0a09;
+  --focus: #9e1f19;
+  --link-hover: #9e1f19;
+}
+:root {
+  --space-3: 3px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-30: 30px;
+  --space-40: 40px;
+  --space-60: 60px;
+  --space-120: 120px;
+  --radius-none: 0;
+  --radius-round: 50%;
+  --ease-out: cubic-bezier(.2,.9,.25,1);
+  --ease-spring: cubic-bezier(.3,1.5,.5,1);
+  --font-display: Anton, Impact, sans-serif;
+  --font-ui: "Barlow Condensed", sans-serif;
+  --font-tag: "Courier Prime", monospace;
+  --font-ransom: Ultra, serif;
+}
+.display-xl { font-family: var(--font-display); font-size: 104px; line-height: 0.9; font-weight: 400; letter-spacing: 0.005em; }
+.hero { font-family: var(--font-display); font-size: 68px; line-height: 0.96; font-weight: 400; letter-spacing: 0.01em; }
+.display-l { font-family: var(--font-display); font-size: 64px; line-height: 0.95; font-weight: 400; letter-spacing: 0.01em; }
+.display-m { font-family: var(--font-display); font-size: 54px; line-height: 0.95; font-weight: 400; letter-spacing: 0.01em; }
+.display-s { font-family: var(--font-display); font-size: 34px; line-height: 1.05; font-weight: 400; }
+.button-l { font-family: var(--font-ui); font-size: 22px; line-height: 1; font-weight: 800; letter-spacing: 0.09em; }
+.button { font-family: var(--font-ui); font-size: 19px; line-height: 1; font-weight: 800; letter-spacing: 0.08em; }
+.price-l { font-family: var(--font-ui); font-size: 28px; line-height: 1; font-weight: 800; letter-spacing: 0.02em; }
+.price { font-family: var(--font-ui); font-size: 19px; line-height: 1; font-weight: 800; letter-spacing: 0.02em; }
+.name { font-family: var(--font-ui); font-size: 18px; line-height: 1.1; font-weight: 700; letter-spacing: 0.02em; }
+.link { font-family: var(--font-ui); font-size: 17px; line-height: 1; font-weight: 800; letter-spacing: 0.07em; }
+.input { font-family: var(--font-ui); font-size: 19px; line-height: 1; font-weight: 600; letter-spacing: 0.02em; }
+.label-l { font-family: var(--font-ui); font-size: 15px; line-height: 1; font-weight: 700; letter-spacing: 0.1em; }
+.label { font-family: var(--font-ui); font-size: 13px; line-height: 1; font-weight: 700; letter-spacing: 0.12em; }
+.body-l { font-family: var(--font-ui); font-size: 16px; line-height: 1.35; font-weight: 600; }
+.body { font-family: var(--font-ui); font-size: 15px; line-height: 1.2; font-weight: 600; letter-spacing: 0.02em; }
+.stamp { font-family: var(--font-tag); font-size: 19px; line-height: 1; font-weight: 700; letter-spacing: 0.14em; }
+.tag { font-family: var(--font-tag); font-size: 10.5px; line-height: 1; font-weight: 700; letter-spacing: 0.12em; }
+.ransom { font-family: var(--font-ransom); font-size: 20.5px; line-height: 0.95; font-weight: 400; }

@@ -1,0 +1,124 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-05T14:17:26Z"
+  },
+  "title": "FILTHY CASUAL",
+  "namespace": "FilthyCasual",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Logo",
+    "Textures",
+    "Product"
+  ],
+  "assetGroups": {
+    "Logo": {
+      "name": "Logo",
+      "tile": "m",
+      "order": [
+        "logo.webp"
+      ],
+      "files": {
+        "logo.webp": {
+          "name": "logo.webp",
+          "blob": "eb61942a1b8e62484c8f3ea034518469",
+          "size": 61464,
+          "type": "image/webp"
+        }
+      }
+    },
+    "Textures": {
+      "name": "Textures",
+      "tile": "s",
+      "order": [
+        "paper.jpg",
+        "torn-edge.png",
+        "grime.png",
+        "worn-mask.png",
+        "moldy-wall.webp",
+        "eye-ring.png",
+        "eye-veins.png"
+      ],
+      "files": {
+        "paper.jpg": {
+          "name": "paper.jpg",
+          "blob": "5bad4ed594b4d47fa539f3a57c49bfa0",
+          "size": 52875,
+          "type": "image/jpeg"
+        },
+        "torn-edge.png": {
+          "name": "torn-edge.png",
+          "blob": "113dcc837893ed69cf13ab9dd8611a32",
+          "size": 22018,
+          "type": "image/png"
+        },
+        "grime.png": {
+          "name": "grime.png",
+          "blob": "69ee89dded729bbae9ba72d54dc839f4",
+          "size": 14830,
+          "type": "image/png"
+        },
+        "worn-mask.png": {
+          "name": "worn-mask.png",
+          "blob": "f03c8f4e1661f254ffaca9ed33b3b379",
+          "size": 117323,
+          "type": "image/png"
+        },
+        "moldy-wall.webp": {
+          "name": "moldy-wall.webp",
+          "blob": "0ce6f777b21dc8d242d4e2dd664b11d5",
+          "size": 36260,
+          "type": "image/webp"
+        },
+        "eye-ring.png": {
+          "name": "eye-ring.png",
+          "blob": "64e635125a6fddc76b1fb185e22e8f4f",
+          "size": 57096,
+          "type": "image/png"
+        },
+        "eye-veins.png": {
+          "name": "eye-veins.png",
+          "blob": "8679f68cfa8235c18ea813ce310f5f82",
+          "size": 24985,
+          "type": "image/png"
+        }
+      }
+    },
+    "Product": {
+      "name": "Product",
+      "tile": "l",
+      "order": [
+        "signature-tee-black-back.webp",
+        "signature-cutoff-black-front.webp"
+      ],
+      "files": {
+        "signature-tee-black-back.webp": {
+          "name": "signature-tee-black-back.webp",
+          "blob": "f83058ddd96541db4dd5ace822e5bf6d",
+          "size": 94498,
+          "type": "image/webp"
+        },
+        "signature-cutoff-black-front.webp": {
+          "name": "signature-cutoff-black-front.webp",
+          "blob": "1c2537ad5d62e10f4882806c9c55e081",
+          "size": 58508,
+          "type": "image/webp"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Ashanti",
+    "at": "2026-12-05T14:21:58Z",
+    "via": "Claude (chat)",
+    "note": "Previews: shared behaviours bundle, ground fills the card, cards lay out side by side."
+  }
+}
