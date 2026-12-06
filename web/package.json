@@ -1,12 +1,27 @@
 {
   "name": "filthy-casual-web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "FILTHY CASUAL storefront: shared logic (bag, checkout, catalog, rail, orders) with unit tests. The React app is built on top of this in Phase 2.",
+  "description": "FILTHY CASUAL storefront (React). Pages are compiled from the design canvas; shared logic lives in src/lib with unit tests.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "dc": "python3 ../tools/web/dc2react.py",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
     "test": "node --test",
     "coverage": "node --test --experimental-test-coverage"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^7.9.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^7.1.12"
   }
 }

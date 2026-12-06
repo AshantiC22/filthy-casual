@@ -1,0 +1,200 @@
+{
+  "pages": [
+    {
+      "route": "/",
+      "desktop": "Home",
+      "mobile": "HomeMobile",
+      "desktopSize": [
+        1440,
+        3081
+      ],
+      "mobileSize": [
+        390,
+        3570
+      ]
+    },
+    {
+      "route": "/shop",
+      "desktop": "ShopPage",
+      "mobile": "ShopPageMobile",
+      "desktopSize": [
+        1440,
+        1780
+      ],
+      "mobileSize": [
+        390,
+        2210
+      ]
+    },
+    {
+      "route": "/products/signature-tee",
+      "desktop": "ProductPage",
+      "mobile": "ProductPageMobile",
+      "desktopSize": [
+        1440,
+        2620
+      ],
+      "mobileSize": [
+        390,
+        3734
+      ]
+    },
+    {
+      "route": "/products/signature-cutoff",
+      "desktop": "ProductPageCutoff",
+      "mobile": "ProductPageCutoffMobile",
+      "desktopSize": [
+        1440,
+        2620
+      ],
+      "mobileSize": [
+        390,
+        3734
+      ]
+    },
+    {
+      "route": "/checkout",
+      "desktop": "Checkout",
+      "mobile": "CheckoutMobile",
+      "desktopSize": [
+        1440,
+        2250
+      ],
+      "mobileSize": [
+        390,
+        2410
+      ]
+    },
+    {
+      "route": "/order/confirmed",
+      "desktop": "OrderConfirmed",
+      "mobile": "OrderConfirmedMobile",
+      "desktopSize": [
+        1440,
+        1200
+      ],
+      "mobileSize": [
+        390,
+        2040
+      ]
+    },
+    {
+      "route": "/about",
+      "desktop": "AboutPage",
+      "mobile": "AboutPageMobile",
+      "desktopSize": [
+        1440,
+        3520
+      ],
+      "mobileSize": [
+        390,
+        5500
+      ]
+    },
+    {
+      "route": "/size-guide",
+      "desktop": "SizeGuidePage",
+      "mobile": "SizeGuidePageMobile",
+      "desktopSize": [
+        1440,
+        2100
+      ],
+      "mobileSize": [
+        390,
+        3200
+      ]
+    },
+    {
+      "route": "/help",
+      "desktop": "HelpPage",
+      "mobile": "HelpPageMobile",
+      "desktopSize": [
+        1440,
+        3080
+      ],
+      "mobileSize": [
+        390,
+        4170
+      ]
+    },
+    {
+      "route": "/contact",
+      "desktop": "ContactPage",
+      "mobile": "ContactPageMobile",
+      "desktopSize": [
+        1440,
+        1820
+      ],
+      "mobileSize": [
+        390,
+        3110
+      ]
+    },
+    {
+      "route": "/track",
+      "desktop": "TrackOrderPage",
+      "mobile": "TrackOrderPageMobile",
+      "desktopSize": [
+        1440,
+        2160
+      ],
+      "mobileSize": [
+        390,
+        3360
+      ]
+    },
+    {
+      "route": "*",
+      "desktop": "NotFoundPage",
+      "mobile": "NotFoundPageMobile",
+      "desktopSize": [
+        1440,
+        1540
+      ],
+      "mobileSize": [
+        390,
+        2190
+      ]
+    }
+  ],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Courier+Prime:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Anton&family=Ultra&family=Barlow+Condensed:wght@600;700;800&family=Courier+Prime:wght@400;700&display=swap"
+  ],
+  "components": [
+    "About",
+    "AboutPage",
+    "AboutPageMobile",
+    "Checkout",
+    "CheckoutMobile",
+    "Contact",
+    "ContactPage",
+    "ContactPageMobile",
+    "Help",
+    "HelpPage",
+    "HelpPageMobile",
+    "Home",
+    "HomeMobile",
+    "NotFound",
+    "NotFoundPage",
+    "NotFoundPageMobile",
+    "OrderConfirmed",
+    "OrderConfirmedMobile",
+    "ProductDetail",
+    "ProductPage",
+    "ProductPageCutoff",
+    "ProductPageCutoffMobile",
+    "ProductPageMobile",
+    "ProductRail",
+    "ShopGrid",
+    "ShopPage",
+    "ShopPageMobile",
+    "SiteFooter",
+    "SizeGuide",
+    "SizeGuidePage",
+    "SizeGuidePageMobile",
+    "TrackOrder",
+    "TrackOrderPage",
+    "TrackOrderPageMobile"
+  ]
+}
