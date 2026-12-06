@@ -132,3 +132,22 @@ Short architecture decision records. Each one says what was decided, why, and wh
 - **Decision:** Eight JSON endpoints written as plain Django views, with no Django REST Framework.
 - **Why:** The API is small and every endpoint has custom rules (pricing, throttling, Stripe), so a framework would add a dependency and indirection without saving code.
 - **Cost:** Request validation is written by hand. The tests cover each endpoint's bad inputs.
+
+### 19. Host on AWS, built as code
+- **Decision:** The store runs on AWS:
+  - CloudFront in front of S3 (storefront) and an Application Load Balancer (API);
+  - Django on ECS Fargate;
+  - RDS PostgreSQL;
+  - Secrets Manager;
+  - CloudWatch.
+  It is all defined in Terraform and deployed by GitHub Actions through OIDC. Vercel and Railway are out.
+- **Why:**
+  - The founder is aiming for cloud and DevOps roles, and AWS, containers, Terraform and CI/CD are what those jobs ask for.
+  - Building the store's real hosting is the portfolio project.
+  - Vercel's free plan doesn't allow commercial use anyway.
+  - AWS closed App Runner to new customers in April 2026, so ECS is the container path.
+- **Cost:**
+  - More moving parts to learn and run than a platform host.
+  - Real money once the Free Tier credits run out.
+- **Guardrails:** budget alerts, tagged resources, no NAT gateway while learning, labs torn down the same day, and no long-lived keys anywhere.
+- **Plan:** `docs/learning/aws-course.md` teaches it module by module, from an empty account to production.

@@ -49,6 +49,7 @@ FILTHY CASUAL sells oversized tees and cutoffs that go from the gym to the stree
 - **Payments:** Stripe Checkout Sessions (`ui_mode: "elements"`), Payment Element, Stripe Tax (when enabled).
 - **Design pipeline:** Python 3.13 + numpy. Design tokens → CSS variables + Tailwind preset.
 - **CI:** GitHub Actions (web, API and design jobs).
+- **Hosting (next):** AWS: CloudFront + S3, ECS Fargate, RDS Postgres, Secrets Manager, CloudWatch, all in Terraform and deployed by GitHub Actions through OIDC. Built as a course: [aws-course.md](docs/learning/aws-course.md).
 
 ## Run it
 ```bash
@@ -74,6 +75,7 @@ Start at [docs/README.md](docs/README.md):
 - [Decisions and why](docs/engineering/decisions.md)
 - [What I learned](docs/engineering/learning-notes.md)
 - [Running and deploying](docs/engineering/deploy.md)
+- [AWS from scratch to pro](docs/learning/aws-course.md)
 
 ## How it was built
 Designed and directed by the founder, with Claude (Anthropic) as an AI pair: it wrote code to the founder's direction, and every change was checked in a real browser before it was kept. Decisions, failures and fixes are logged in `docs/`, so the reasoning is visible, not just the result.

@@ -22,7 +22,7 @@ Order of work. Product shots and photos come last, by the founder's choice. Plac
   - React + Tailwind (design tokens → Tailwind config);
   - Django + PostgreSQL (the schema is in `architecture.md`);
   - Stripe Checkout Sessions in "elements" mode (our own checkout page, Stripe's payment fields) + Stripe Tax;
-  - AWS or similar hosting.
+  - AWS hosting: CloudFront + S3, ECS Fargate, RDS Postgres, all in Terraform, deployed by GitHub Actions. No Vercel or Railway.
 - **Build order:**
   1. ✅ Repo and tokens. Everything lives in the GitHub repo `AshantiC22/filthy-casual`: canvas source, generators, Design System build, docs, CI. Tokens → CSS variables + a Tailwind preset.
   2. ✅ Storefront. Every canvas page is compiled into React (`tools/web/dc2react.py`): 34 components, 12 routes, pixel-identical to the approved design. Desktop and mobile designs are zoomed to fit the screen; fluid in-between layouts come in version 2.
@@ -30,8 +30,22 @@ Order of work. Product shots and photos come last, by the founder's choice. Plac
   4. ✅ Bag store logic. `web/src/lib/cart.js` + `web/src/store.js`, unit tested. The checkout, catalog, rail and order rules are ported and tested too (31 tests).
   5. Stripe checkout: built. The server prices the bag and creates a Checkout Session; Stripe's Payment Element sits in our checkout page; a signature-verified webhook marks orders paid exactly once. It works end to end in demo mode. **Next:** one run with Stripe test keys. Order emails: Stripe receipts first, branded emails later.
      - Track your order, contact and newsletter now use the API (Track looks orders up by number + email).
-  6. Newsletter
-  7. Analytics
+  6. Run it on your computer + the Stripe test-mode payment (needs the Claude desktop app linked).
+  7. **AWS, from scratch to pro.** Host the store on AWS, learned as a course with a lesson per piece (`docs/learning/aws-course.md`). Each module builds part of the real hosting:
+     1. account safety;
+     2. IAM;
+     3. networking;
+     4. the storefront live;
+     5. the API on containers;
+     6. the database;
+     7. Terraform;
+     8. CI/CD;
+     9. monitoring;
+     10. security;
+     11. multi-account.
+     The certification path: Solutions Architect Associate → CloudOps Associate → DevOps Engineer Professional.
+  8. Newsletter
+  9. Analytics
 - **Trade-off to accept:** a custom site means owning payments, tax, inventory and order emails. Stripe covers most of that.
 
 ## Phase 3 — Business backbone (can run in parallel)

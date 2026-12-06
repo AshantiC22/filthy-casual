@@ -44,7 +44,7 @@ Notes for future me, and for anyone reading the repo. Each one is something this
 - **The server sets the price.** Anything the browser sends can be edited, so totals are recomputed from the database. The test literally sends a one-cent price.
 - **Webhooks are the source of truth, and they repeat.** A shopper can close the tab before the return page loads, and Stripe retries deliveries. So "paid" is decided by a signature-verified webhook, and marking paid is idempotent (a row lock plus a flag).
 - **Config lives in the environment.** Secrets, the database URL and Stripe keys come from environment variables (the twelve-factor app idea). The repo has `.env.example` files and never the values.
-- **Plan terms are requirements too.** Vercel's free plan is non-commercial only, which matters for a store. Read the terms before choosing a host.
+- **Plan terms are requirements too.** Vercel's free plan is non-commercial only, which matters for a store. Read the terms before choosing a host. (The store is going on AWS anyway: decision 19.)
 - **StrictMode double-mounts on purpose.** It surfaced code that wasn't safe to run twice (two Stripe sessions); a sequence number fixed it.
 
 ## Business

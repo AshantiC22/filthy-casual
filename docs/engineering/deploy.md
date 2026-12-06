@@ -31,16 +31,20 @@ Open http://localhost:5173. The admin is at http://localhost:8000/admin.
 
 **What still needs a test-mode run:** the code follows Stripe's current Checkout Sessions + Payment Element docs (API version `2026-11-18.endive`). The server side is covered by tests with Stripe mocked. The browser side (Payment Element, shipping option switch, confirm) can only be proven against a real Stripe test account. Do steps 1–5 once and note anything that differs.
 
-## Deploy
+## Deploy (AWS)
 
-The two halves deploy separately.
+The store will run on AWS (decision 19). It's built step by step in [the AWS course](../learning/aws-course.md), which also has the diagram.
 
-| Part | What it is | Where it can go |
+| Part | What it is | Where it runs on AWS |
 |---|---|---|
-| `web/` | Static files after `npm run build` (`dist/`) | Any static host with an SPA fallback. `web/vercel.json` is ready for Vercel. |
-| `api/` | Django + gunicorn + Postgres | Any container host. `api/Dockerfile` runs migrations, seeds the catalog and starts gunicorn. |
+| `web/` | Static files after `npm run build` (`dist/`) | S3 bucket behind CloudFront. Unknown paths fall back to `index.html` so React Router can handle them. |
+| `api/` | Django + gunicorn (`api/Dockerfile`) | Image in ECR, run by ECS Fargate behind an Application Load Balancer. The container runs migrations and seeds the catalog on start. |
+| Database | PostgreSQL | RDS, with automated backups |
+| Secrets | Django key, Stripe keys, database password | Secrets Manager, injected into the task; never in the repo or the image |
+| Domain + HTTPS | `filthycasual.com` (or the final domain) | Route 53 + an ACM certificate on CloudFront |
+| Deploys | Push to `main` | GitHub Actions assumes an AWS role through OIDC: build, push the image, update the service, sync S3, invalidate CloudFront |
 
-**Plan terms matter for a store.** Vercel's free Hobby plan is for non-commercial personal use only, so a shop that takes payments needs Vercel Pro (or a host whose plan allows commercial use). Check the plan terms of whichever host you pick before launch.
+**Same origin, no CORS.** CloudFront's default behaviour serves the storefront from S3. The `/api/*`, `/admin/*` and `/static/*` paths go to the load balancer.
 
 ### API environment (production)
 
@@ -48,18 +52,19 @@ The two halves deploy separately.
 |---|---|
 | `DJANGO_DEBUG` | `0` |
 | `DJANGO_SECRET_KEY` | a long random string (never commit it) |
-| `DJANGO_ALLOWED_HOSTS` | the API's hostname, e.g. `api.filthycasual.com` |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://api.filthycasual.com` (for the admin) |
+| `DJANGO_ALLOWED_HOSTS` | the store's domain plus the load balancer's hostname, e.g. `filthycasual.com,<alb-dns-name>` |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://filthycasual.com` (for the admin) |
 | `DATABASE_URL` | `postgres://user:pass@host:5432/filthy` |
 | `SITE_URL` | the storefront URL, e.g. `https://filthycasual.com` (Stripe returns shoppers here) |
 | `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | live keys, only at launch |
 | `STRIPE_AUTOMATIC_TAX` | `1` once Stripe Tax registrations are set up |
 
-The storefront and the API should share a domain through a path proxy (`/api` → API), so the browser makes same-origin calls and needs no CORS. On Vercel that is a rewrite from `/api/:path*` to the API's URL.
+On AWS these come from Secrets Manager (secrets) and the ECS task definition (the rest).
 
 ## Launch checklist
+- [ ] AWS: budget alerts on, everything in Terraform, a database restore tested once
 - [ ] Real prices and stock in the admin (the seed sets 20 per variant as a placeholder)
-- [ ] Stripe account verified; live keys in place; webhook endpoint `https://<api>/api/stripe/webhook` subscribed to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`
+- [ ] Stripe account verified; live keys in place; webhook endpoint `https://filthycasual.com/api/stripe/webhook` subscribed to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`
 - [ ] Stripe Tax registrations for the states you must collect in, then `STRIPE_AUTOMATIC_TAX=1`
 - [ ] One real end-to-end test order in live mode, refunded afterwards
 - [ ] Order emails (Stripe receipts can be switched on in the Dashboard as a first step)
