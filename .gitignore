@@ -10,3 +10,13 @@ work/
 .DS_Store
 .vscode/
 .idea/
+# Web build output
+web/dist/
+web/dist-*/
+# API: local env, database, virtualenv, collected static
+api/.venv/
+api/db.sqlite3
+api/staticfiles/
+.env
+api/.env
+web/.env.local

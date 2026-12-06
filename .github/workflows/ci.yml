@@ -6,7 +6,7 @@ on:
 
 jobs:
   web:
-    name: Unit tests (bag, checkout, catalog, rail, orders)
+    name: Web — unit tests, compiled pages in sync, production build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -16,10 +16,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: npm ci
       - run: npm test
+      - name: Recompile the canvas into React and fail if the committed output differs
+        run: |
+          python3 ../tools/web/dc2react.py
+          git diff --exit-code -- src/dc
+      - run: npm run build
+
+  api:
+    name: API — Django tests (Stripe mocked)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: api/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py test shop
+      - name: Production settings pass Django's deploy checks
+        run: DJANGO_DEBUG=0 DJANGO_SECRET_KEY=ci-only-0123456789-abcdefghijklmnopqrstuvwxyz-0123456789 DJANGO_ALLOWED_HOSTS=example.com python manage.py check --deploy --fail-level WARNING
 
   design:
-    name: Tokens + reproducible canvas build
+    name: Tokens, catalog and reproducible canvas build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +59,8 @@ jobs:
       - run: pip install numpy==2.5.3
       - name: Tokens build and WCAG contrast check
         run: python3 design-system/build_tokens.py
-      - name: Rebuild the canvas from source and fail if anything differs
+      - name: Rebuild the canvas and the catalog from source and fail if anything differs
         run: |
           cd tools/canvas && python3 hero_model.py && cd ../..
-          git diff --exit-code -- design/canvas design-system/dist
+          python3 tools/web/export_catalog.py
+          git diff --exit-code -- design/canvas design-system/dist api/shop/fixtures
