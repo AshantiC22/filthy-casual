@@ -351,6 +351,21 @@ The founder's call: show only the shirts we actually have. That means two men's 
   - **Reproducible:** rebuilding the canvas from the repo gives byte-identical files.
   - **CI:** runs the tests, the contrast check and the rebuild on every push.
 
+## 19. The real store: React storefront, Django API, Stripe checkout
+- **Storefront:** the canvas pages are *compiled* into React by `tools/web/dc2react.py`, so the site looks exactly like the approved canvas: every page, both widths, the navbar eyes, the mouth cart and the ransom tags.
+  - **Layout:** 1100 px and wider shows the desktop design zoomed to fit; narrower screens show the mobile design.
+  - **Navigation:** canvas links become real URLs (`/shop`, `/products/signature-cutoff`, `/checkout`, `/track`, …).
+- **API:** Django + Postgres. Products and a variant per colour and size with stock, orders, newsletter signups and contact messages, plus an admin to change stock and mark orders shipped. The server always sets the price.
+- **Checkout:**
+  - **Card:** with a Stripe key, Stripe's Payment Element replaces our card fields, so card numbers only go to Stripe, and the Apple Pay / Google Pay / PayPal buttons give way to Stripe's own.
+  - **Paid:** after paying, the confirmation page only shows once the API confirms with Stripe. A webhook also marks the order paid, exactly once.
+  - **No key:** the API runs a clearly labelled demo mode (no money moves), or says "Checkout isn't open yet".
+- **On the canvas:** it now has small hooks so the same pages talk to the API on the live site. The canvas itself behaves and looks the same as before.
+- **Checked:**
+  - a scripted shopper bought a Blue cutoff in size M; the server created and priced order FC-42986;
+  - the confirmation showed it;
+  - Track your order found it by number + email.
+
 ## Placeholders still to fill
 [DROP DATE] · [YOUR PRICE] · [$XX] free-shipping threshold · female model photo · $100 free-shipping threshold · checkout link · **FILTHY CASUAL product photos for the Women's/Men's Wear tiles and both gift rails (currently Gymshark placeholders), plus real product names, prices and ratings for the rails**
 

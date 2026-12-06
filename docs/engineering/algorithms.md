@@ -35,6 +35,13 @@ Every entry here is real code in this repo, with the file it lives in. The JavaS
 | Ransom-note letters | Seeded PRNG + rejection sampling | O(letters), about 1.7 draws each | O(letters) | `tools/canvas/gifting.py` |
 | Acid-wash texture | Multi-scale blurred noise, upsampled | O(W·H) | O(W·H) | `tools/imaging/flatlay.py` |
 | Soft noise fields | FFT low-pass filter | O(N log N) | O(N) | `tools/imaging/fx.py` |
+| Canvas → React compiler | Regex tokenizer + stack-based tree build, then a tree walk that emits JSX | O(template size) | O(depth + nodes) | `tools/web/dc2react.py` |
+| CSS scoping | Brace-depth rule split; prefix every selector | O(stylesheet size) | O(rules) | `tools/web/dc2react.py` |
+| Canvas link → route | One regex match + hash-map lookup | O(1) | O(routes) | `web/src/dc/routes.js` |
+| Server pricing | Merge duplicate lines in a dict keyed by variant id | O(n) | O(n) | `api/shop/pricing.py` |
+| Rate limiting | Fixed-window counter per IP in the cache | O(1) | O(clients) | `api/shop/views.py` |
+| Pay exactly once | Row lock (`SELECT … FOR UPDATE`) + `stock_applied` flag | O(items) | O(1) | `api/shop/views.py` |
+| Latest-wins async | Monotonic sequence number | O(1) | O(1) | `web/src/commerce/bridge.js` |
 
 ---
 
@@ -123,3 +130,29 @@ Orders are indexed by `"FC-48213|you@email.com"` in a hash map, so lookup is O(1
 - **Backdrop extension.** For the odd-sized photo, I widened the grey backdrop. I fitted a smooth gradient to the edge pixels, using only low-saturation pixels so skin tones didn't streak it, then filled the new margins with the fit: O(sampled pixels + new pixels). This was a one-off script during the photo swap and is not in the repo.
 - **Acid-wash texture.** Random noise blurred at three scales and blended. The coarse layers are made at 1/6 resolution and upscaled, so blurring them costs 1/36 of full size. Total O(W·H).
 - **Soft noise via FFT.** `pnoise()` low-pass filters white noise in the frequency domain: FFT, multiply by a Gaussian, inverse FFT. That is O(N log N) whatever the blur radius, where a direct convolution would be O(N·r²).
+
+## 14. The canvas → React compiler (`tools/web/dc2react.py`)
+**Problem.** Turn 34 machine-generated HTML templates with `{{holes}}`, `<sc-for>` loops and `<sc-if>` conditions into React components that render the same DOM.
+
+**Approach: a small compiler.**
+1. **Tokenize.** One regex finds tags and comments; whatever lies between them is text. This works because the templates are machine-generated: attributes are always double-quoted and every tag is closed. Case is preserved, which matters for SVG (`viewBox`, `feTurbulence`) and for React event names (`onPointerMove`).
+2. **Build the tree with a stack.** An opening tag is pushed, and a closing tag pops back to its match. Void tags (`img`, `input`) are never pushed. That is O(n) for n characters, the same idea as matching brackets.
+3. **Emit JSX by walking the tree.**
+   - Holes become expressions: `{{name}}` → `v.name`, and `{{it.ref}}` stays `it?.ref` inside a loop over `it`.
+   - Attributes are mapped to React names: `class` → `className`, `stroke-width` → `strokeWidth`, `style` text → an object.
+   - `sc-for` becomes `.map()` with index keys, and `sc-if` becomes a ternary, exactly as the canvas runtime does.
+   - Each emission is O(1) per node, so the whole pass is O(n).
+4. **Scope the CSS.** Each component's styles are prefixed with `[data-dc="Name"]`, so two components that both define `.btn1` can't clash. The rules are split with the same brace-depth scan as section 12, O(stylesheet).
+
+**Why not a real HTML parser?** HTML parsers lowercase attribute names (`viewBox` → `viewbox`, `onPointerMove` → `onpointermove`). That breaks SVG and React. The input is known and regular, so a case-preserving tokenizer is simpler and exact.
+
+**Verification:** every page is rendered in a real browser at both widths with no console errors, and a scripted shopper buys a product end to end.
+
+## 15. Server-side money and safety
+- **Pricing never trusts the browser.** `quote()` looks up every variant and merges duplicate lines in a dict keyed by variant id: O(n) for n lines. It then applies the same order of operations as the client (section 4), in integer cents. A test sends `price: 0.01` and checks it's ignored.
+- **Rate limiting.** A fixed-window counter per IP in the cache (`add` sets it to 1 if missing; `incr` counts), O(1) per request.
+  - Order lookups are limited to 20 an hour, so order numbers can't be brute-forced against emails.
+  - Checkout, signup and contact have their own limits.
+  - *Trade-off:* fixed windows allow a burst at a window edge. A sliding window or token bucket would smooth that, at more cost per request.
+- **Paying exactly once.** Stripe retries webhooks, and the return page also asks. `mark_paid()` locks the order row (`SELECT … FOR UPDATE`) and checks a `stock_applied` flag inside one transaction. However many times it runs, stock is taken once. That's *idempotency*: same input, same effect, no matter how often it runs. The test fires the webhook three times and checks stock dropped by one.
+- **Latest wins in the browser.** Changing the promo code re-creates the Stripe session. If two requests overlap, a sequence number makes the older response a no-op when it arrives, so the page never shows a stale session. O(1).

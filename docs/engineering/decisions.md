@@ -87,3 +87,48 @@ Short architecture decision records. Each one says what was decided, why, and wh
 - **Decision:** Tests use Node's built-in runner (`node --test`), with no Jest or Vitest.
 - **Why:** `npm test` works on a fresh clone with no install, and CI is fast.
 - **Cost:** Fewer conveniences (no snapshot testing, simpler mocking). Revisit when React components get tests.
+
+### 14. Compile the canvas into React instead of rebuilding it by hand
+- **Decision:** `tools/web/dc2react.py` turns every canvas component (`.dc.html`) into a React component. The component's logic class is kept as it is; a small runtime (`web/src/dc/runtime.jsx`) gives it the same `props`, `state`, `setState` and lifecycle it had on the canvas.
+- **Why:**
+  - **The canvas runtime is React underneath.** Reading it showed templates become React elements, lists key by index and conditions use plain truthiness. A compiler can match that exactly.
+  - **It keeps the approved look.** The founder approved what the canvas shows, so the site matches it pixel for pixel.
+  - **One source.** A change goes into a generator, then the canvas is rebuilt, then the site is recompiled. CI fails if the committed output drifts.
+  - **Scale.** 34 components and 12 routes were converted in one build instead of weeks of hand-porting.
+- **Cost:** The pages are drawn at two fixed widths (decision 15), and the generated JSX isn't meant to be edited by hand.
+
+### 15. Two fixed designs, zoomed to fit, for version 1
+- **Decision:** At 1100 px and wider the site shows the 1440 desktop design, zoomed to fit. Narrower screens get the 390 mobile design, zoomed up to 1.6×.
+- **Why:**
+  - These are the two designs that exist and were approved.
+  - CSS `zoom` (not `transform: scale`) keeps layout, scrolling and click targets correct. It also doesn't trap fixed-position elements inside the page, which `transform` would.
+- **Cost:**
+  - Text doesn't reflow at in-between widths.
+  - Browser zoom works in steps: zooming shrinks the CSS width, which switches to the mobile design scaled up.
+  - Fluid layouts per section are the version 2 job.
+
+### 16. A "commerce bridge" seam, so the canvas stays a design tool
+- **Decision:** The live site sets `window.FC_COMMERCE` before any page mounts. The canvas generators check for it:
+  - checkout calls `pay()` and mounts Stripe into a slot;
+  - the newsletter calls `subscribe()`;
+  - contact calls `contact()`;
+  - tracking calls `lookup()`.
+  On the canvas the bridge doesn't exist, so the pages keep their demo behaviour.
+- **Why:** One source of truth for both the design canvas and the store, with no "canvas version" and "site version" of the same page to keep in sync.
+- **Cost:** Generator code has two paths. Each one is small and is used by exactly one environment.
+
+### 17. Stripe Checkout Sessions in "elements" mode, server-priced
+- **Decision:** The API creates a Checkout Session (`ui_mode: "elements"`) from the bag. Prices come from the database, never from the request. The browser mounts Stripe's Payment Element where our card fields were.
+- **Why:**
+  - It keeps decision 8 (our own checkout page).
+  - Card numbers only ever go to Stripe.
+  - Stripe handles tax, shipping options and promo coupons.
+  - Stripe recommends this API over raw Payment Intents for new integrations.
+- **Safety nets:**
+  - The webhook (signature-verified) is the source of truth for "paid". The return page asks the API, which asks Stripe.
+  - Marking an order paid takes a row lock and sets a flag, so stock is taken exactly once however many times Stripe retries.
+
+### 18. Plain Django views, not a REST framework
+- **Decision:** Eight JSON endpoints written as plain Django views, with no Django REST Framework.
+- **Why:** The API is small and every endpoint has custom rules (pricing, throttling, Stripe), so a framework would add a dependency and indirection without saving code.
+- **Cost:** Request validation is written by hand. The tests cover each endpoint's bad inputs.

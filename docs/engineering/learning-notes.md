@@ -37,6 +37,16 @@ Notes for future me, and for anyone reading the repo. Each one is something this
 - **Fail loudly.** Scripted edits assert their anchor exists. A crash I see beats a silent skip.
 - **A visual definition of done.** A change isn't done until I've looked at a screenshot in the real viewer, on desktop and mobile.
 
+## Phase 2: the real store
+- **A compiler is just tokens → tree → output.** Turning the canvas into React needed a tokenizer, a stack to build the tree, and a walk to emit JSX. Knowing that pattern made a "port 50 pages" job into one ~420-line tool.
+- **Read the runtime you're replacing.** The canvas runtime turned out to be React itself. Reading its source gave the exact rules for whitespace, list keys and conditions, so the port matches instead of approximating.
+- **PCI scope is a design choice.** If card numbers never touch our server (Stripe's Payment Element sends them straight to Stripe), we stay out of most of PCI's rules. That's why the card fields are Stripe's, not ours.
+- **The server sets the price.** Anything the browser sends can be edited, so totals are recomputed from the database. The test literally sends a one-cent price.
+- **Webhooks are the source of truth, and they repeat.** A shopper can close the tab before the return page loads, and Stripe retries deliveries. So "paid" is decided by a signature-verified webhook, and marking paid is idempotent (a row lock plus a flag).
+- **Config lives in the environment.** Secrets, the database URL and Stripe keys come from environment variables (the twelve-factor app idea). The repo has `.env.example` files and never the values.
+- **Plan terms are requirements too.** Vercel's free plan is non-commercial only, which matters for a store. Read the terms before choosing a host.
+- **StrictMode double-mounts on purpose.** It surfaced code that wasn't safe to run twice (two Stripe sessions); a sequence number fixed it.
+
 ## Business
 - **The blank decides the copy.** Fit notes ("runs a little small, go up one" for the tee; "true to size" for the cutoff) come from the actual supplier listings, not from what sounds good.
 - **Test the physical product before selling it.** Order samples and wash-test the DTF prints for cracking, peeling and fading. It takes weeks, so it runs alongside the build.

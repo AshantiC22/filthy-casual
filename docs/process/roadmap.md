@@ -25,10 +25,11 @@ Order of work. Product shots and photos come last, by the founder's choice. Plac
   - AWS or similar hosting.
 - **Build order:**
   1. ✅ Repo and tokens. Everything lives in the GitHub repo `AshantiC22/filthy-casual`: canvas source, generators, Design System build, docs, CI. Tokens → CSS variables + a Tailwind preset.
-  2. Components from the component map (`design-rules.md`)
-  3. Product catalog + admin
+  2. ✅ Storefront. Every canvas page is compiled into React (`tools/web/dc2react.py`): 34 components, 12 routes, pixel-identical to the approved design. Desktop and mobile designs are zoomed to fit the screen; fluid in-between layouts come in version 2.
+  3. ✅ Product catalog + admin. Django + Postgres with products, a variant per colour and size (SKU + stock), orders, newsletter signups and contact messages. The catalog comes from the same product data as the canvas.
   4. ✅ Bag store logic. `web/src/lib/cart.js` + `web/src/store.js`, unit tested. The checkout, catalog, rail and order rules are ported and tested too (31 tests).
-  5. Stripe checkout + order emails. The totals, promo and validation rules are done and tested; the Stripe wiring is next.
+  5. Stripe checkout: built. The server prices the bag and creates a Checkout Session; Stripe's Payment Element sits in our checkout page; a signature-verified webhook marks orders paid exactly once. It works end to end in demo mode. **Next:** one run with Stripe test keys. Order emails: Stripe receipts first, branded emails later.
+     - Track your order, contact and newsletter now use the API (Track looks orders up by number + email).
   6. Newsletter
   7. Analytics
 - **Trade-off to accept:** a custom site means owning payments, tax, inventory and order emails. Stripe covers most of that.

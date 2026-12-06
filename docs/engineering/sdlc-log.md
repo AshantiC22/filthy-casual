@@ -159,3 +159,39 @@ Every change ended with a full-page screenshot in the real viewer, desktop and m
 | Pale halo around garments placed on new backgrounds | The renderer baked in its own background, so edges carried it | `render()` can return RGBA, giving clean alpha edges |
 | Streaks in the widened photo backdrop | Skin pixels got into the edge colour samples | Sample only low-saturation pixels before fitting the gradient |
 | Blue cutoff render looked cyan | Base colour too light before the wash | Darker base, RGB (34, 64, 134) |
+
+---
+
+## 7. Phase 2: building the real store
+
+### 7.1 The Stripe library changed shape (caught by tests before any real payment)
+- **Broke:** The webhook handler crashed with `'get' is a dict method, but a Session is not a dict`.
+- **Cause:** Stripe's Python library v17 no longer lets its objects be read like dictionaries; older examples (and my first version) used `session.get("metadata")`.
+- **Fix:** One `plain()` helper turns Stripe objects into ordinary dicts before any field is read (`api/shop/views.py`).
+- **Lesson:** Tests with realistic payloads found an API change that reading docs didn't. Without them, the first real customer's payment would have been taken but never marked paid.
+
+### 7.2 Whitespace that the browser and the canvas treat differently
+- **Risk:** Converting HTML to JSX changes how whitespace between tags renders, which can shift inline buttons by a few pixels.
+- **Cause:** JSX drops whitespace with newlines; HTML collapses it to one space. The canvas runtime has its own rule: whitespace-only text is dropped unless it contains a space character.
+- **Fix:** The compiler copies the canvas rule exactly, found by reading the canvas runtime's text-node function.
+- **Lesson:** When porting, match the old system's actual behaviour, not what you assume it is. Read the source.
+
+### 7.3 Scaling the page without breaking fixed elements
+- **Risk:** The first idea, `transform: scale()`, makes any `position: fixed` element inside the page position against the page instead of the window. Drawers and toasts would scroll away.
+- **Fix:** CSS `zoom` instead. It scales layout without creating a containing block, and it's supported in every current browser.
+- **Lesson:** Two CSS properties can look the same and behave differently in exactly the case that matters.
+
+### 7.4 Quick add sent a product id without a colour
+- **Broke:** Bag items added from a rail or the shop grid carried `sig-tee` (no colour); items from the product page carried `sig-tee-black`.
+- **Fix:** The server resolves both: a bare product id means its first colour, the same one the card shows. Matching uses the longest product slug first, so a future `sig-tee-long` can't be misread as `sig-tee` + colour `long`.
+- **Lesson:** Find every caller of an API before deciding its input format.
+
+### 7.5 A contact form that could fail silently
+- **Risk:** Once the form posts to the API, a network or server error would leave the button looking idle with no message.
+- **Fix:** On failure the button reads "Couldn't send. Try again" and the draft stays.
+- **Lesson:** Every remote call needs a visible failure state; the canvas never needed one because nothing could fail.
+
+### 7.6 Two sessions from one page in development
+- **Broke:** In development, React's StrictMode mounts components twice on purpose, so the checkout created two Stripe sessions (two pending orders).
+- **Fix:** A sequence number in the bridge: only the newest session start is kept, and older ones are discarded when they resolve. Abandoned pending orders are cancelled when Stripe's `checkout.session.expired` webhook arrives.
+- **Lesson:** StrictMode's double mount is a feature. It surfaces code that isn't safe to run twice.
