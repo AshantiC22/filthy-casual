@@ -1,0 +1,96 @@
+{
+  "products": [
+    {
+      "slug": "sig-tee",
+      "name": "Signature Tee",
+      "collection": "street",
+      "signature": true,
+      "fit": "Oversized fit",
+      "description": "Oversized, boxy fit. Runs a little small, so between sizes, go up one.",
+      "price_cents": 2600,
+      "is_new": false,
+      "position": 0,
+      "colours": [
+        {
+          "id": "black",
+          "label": "Black",
+          "image": "/img/ad4f12f815951f63631001f567ae706e.webp"
+        },
+        {
+          "id": "grey",
+          "label": "Grey",
+          "image": "/img/80c75bff7aea0594e44cdf67537d621a.webp"
+        },
+        {
+          "id": "coffee",
+          "label": "Coffee",
+          "image": "/img/aa74228a682898583a35456cc6065b8a.webp"
+        },
+        {
+          "id": "apricot",
+          "label": "Apricot",
+          "image": "/img/bd6865960338f46fa5f0d4a711e50948.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "sold_out": [
+        "3XL"
+      ],
+      "start_stock": 20
+    },
+    {
+      "slug": "sig-cutoff",
+      "name": "Signature Cutoff",
+      "collection": "gym",
+      "signature": true,
+      "fit": "Regular fit",
+      "description": "Regular fit, true to size. Take your usual.",
+      "price_cents": 2400,
+      "is_new": true,
+      "position": 1,
+      "colours": [
+        {
+          "id": "black",
+          "label": "Black",
+          "image": "/img/300a8fb99fe5f6900ec85bd4aa1b342d.webp"
+        },
+        {
+          "id": "washed-black",
+          "label": "Washed Black",
+          "image": "/img/c1c4495b829af5898258a581601405c2.webp"
+        },
+        {
+          "id": "grey",
+          "label": "Grey",
+          "image": "/img/5581ae6df9c3bd3cff4c9e40ff7fcc08.webp"
+        },
+        {
+          "id": "coffee",
+          "label": "Coffee",
+          "image": "/img/1794e2cfa7b72b94b43c6795e057c749.webp"
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "image": "/img/7d28ef1d701c52f7c35cf8f247e2217a.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sold_out": [],
+      "start_stock": 20
+    }
+  ]
+}
