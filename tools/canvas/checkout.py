@@ -257,6 +257,7 @@ CO_CSS = '''.co{--co-out:cubic-bezier(.2,.9,.25,1);--co-spring:cubic-bezier(.3,1
 .cx-legal a{color:#CFC3A8}
 .cx-go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:#E3A51C;text-decoration:none;visibility:hidden}
 .cx-go.on{visibility:visible}
+.cx-stripe{min-height:150px;margin-top:4px}
 .co-side{position:absolute;top:118px;right:0;bottom:0;width:560px;z-index:5;background-color:#E6D7B8;background-image:url(''' + PAPER + ''');box-shadow:inset 0 0 120px rgba(96,62,22,.3);color:#0B0A09;clip-path:''' + store.torn_left(9) + ''';outline:none}
 .cs-in{position:sticky;top:0;padding:52px 80px 48px 64px}
 .cs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
@@ -355,9 +356,11 @@ body{margin:0;background:#0B0A09}
 <form class="cx" novalidate onSubmit="{{submit}}" onKeyDown="{{formKey}}" aria-labelledby="cx-title-{{sx}}">
 <h1 class="cx-t" id="cx-title-{{sx}}">Checkout</h1>
 <p class="cx-flag">&#9888; Placeholder — shipping rates, tax, promo code. Card fields are Stripe&#8217;s, styled to match. Test card 4242 4242 4242 4242</p>
+<sc-if value="{{showWallets}}" hint-placeholder-val="{{ true }}">
 <p class="cx-cap">Express checkout</p>
 <div class="cx-exb"><sc-for list="{{wallets}}" as="wl" hint-placeholder-count="3"><button class="cx-wal {{wl.cls}}" type="button" onClick="{{wl.go}}" aria-label="{{wl.aria}}"><span class="cx-spin"></span>{{wl.label}}</button></sc-for></div>
 <p class="cx-or">or pay below</p>
+</sc-if>
 <section class="cx-sec" aria-labelledby="cx-h1-{{sx}}">
 <h2 class="cx-h" id="cx-h1-{{sx}}"><span>01</span>Contact</h2>
 ''' + field('email', 'Email', 'email', 'email', 'email', 'you@email.com') + '''
@@ -383,6 +386,8 @@ body{margin:0;background:#0B0A09}
 <section class="cx-sec" aria-labelledby="cx-h4-{{sx}}">
 <h2 class="cx-h" id="cx-h4-{{sx}}"><span>04</span>Payment</h2>
 <p class="cx-sec-note">''' + LOCK + '''Card details go straight to Stripe. We never see or store them.</p>
+<sc-if value="{{livePay}}" hint-placeholder-val="{{ false }}"><div class="cx-stripe" ref="{{stripeRef}}"></div></sc-if>
+<sc-if value="{{ownPay}}" hint-placeholder-val="{{ true }}">
 <div class="cx-tabs" role="tablist" aria-label="Payment method" onKeyDown="{{tabKey}}"><sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button class="cx-tab {{tb.cls}}" type="button" role="tab" id="cx-tab-{{tb.id}}-{{sx}}" aria-selected="{{tb.sel}}" aria-controls="cx-pp-{{sx}}" tabIndex="{{tb.ti}}" onClick="{{tb.pick}}" ref="{{tb.ref}}">{{tb.label}}</button></sc-for></div>
 <div class="cx-panel" role="tabpanel" id="cx-pp-{{sx}}" aria-labelledby="{{panelBy}}">
 <sc-if value="{{payCard}}" hint-placeholder-val="{{ true }}">
@@ -392,6 +397,7 @@ body{margin:0;background:#0B0A09}
 <sc-if value="{{payKlarna}}" hint-placeholder-val="{{ false }}"><div class="cx-alt"><b>4 payments of {{split}}</b><p>Interest-free. Klarna opens after you tap pay to finish up, no card needed here.</p></div></sc-if>
 <sc-if value="{{payAfter}}" hint-placeholder-val="{{ false }}"><div class="cx-alt"><b>4 payments of {{split}}</b><p>Interest-free, every two weeks. Afterpay opens after you tap pay to finish up.</p></div></sc-if>
 </div>
+</sc-if>
 </section>
 <p class="cx-alert {{alertCls}}" role="status">{{alert}}</p>
 <button class="cx-pay {{payCls}}" type="button" onClick="{{submit}}" aria-busy="{{busy}}"><span class="cx-spin"></span><span>{{payLabel}}</span></button>
@@ -430,6 +436,9 @@ CO_JS = r'''class Component extends DCLogic {
   sample() { return __SAMPLE__; }
   isMobile() { return (this.props.layout ?? 'desktop') === 'mobile'; }
   st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  bridge() { try { return window.FC_COMMERCE || null; } catch (err) { return null; } }   // the live site's API + Stripe; absent on the canvas
+  live() { const b = this.bridge(); return !!(b && b.card); }   // Stripe's Payment Element replaces our card fields
+  syncBridge(p) { const b = this.bridge(); if (b && b.update) b.update(p); }
   // ---- lifecycle: load -> render -> mutate -> persist -> sync
   componentDidMount() {
     this._alive = true; this._timers = this._timers || new Set();
@@ -484,7 +493,7 @@ CO_JS = r'''class Component extends DCLogic {
     if (g('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g('email'))) e.email = 'Enter a valid email';
     if (g('zip') && !/^\d{5}(-\d{4})?$/.test(g('zip'))) e.zip = '5 digits';
     if (g('phone') && g('phone').replace(/\D/g, '').length < 10) e.phone = 'Enter the full number';
-    if (this.st('pay', 'card') === 'card') {
+    if (this.st('pay', 'card') === 'card' && !this.live()) {
       const d = g('card').replace(/\D/g, ''), amex = /^3[47]/.test(d);
       if (!d) e.card = 'Required'; else if (d.length !== (amex ? 15 : 16) || !this.luhn(d)) e.card = 'Check the number';
       const m = g('exp').match(/^(\d{2}) \/ (\d{2})$/);
@@ -500,11 +509,33 @@ CO_JS = r'''class Component extends DCLogic {
     const disc = promo ? Math.round(sub * promo.pct) / 100 : 0, net = sub - disc, FREE = 100, freeStd = net >= FREE;
     const shipId = this.st('ship', 'std'), ship = shipId === 'exp' ? 15 : (freeStd ? 0 : 6);
     const st = this.val('state'), zp = this.val('zip'), addrOk = !!st && /^\d{5}(-\d{4})?$/.test(zp);
-    const tax = addrOk ? Math.round(net * 8.25) / 100 : null;   // stand-in rate; Stripe Tax returns the real amount for the address
+    let tax = addrOk ? Math.round(net * 8.25) / 100 : null;   // stand-in rate; Stripe Tax returns the real amount for the address
+    const ext = this.st('ext', null);   // live site: Stripe's own tax once the session knows the address
+    if (ext && ext.tax !== undefined) tax = ext.tax;
     return { sub, disc, net, ship, shipId, freeStd, tax, total: net + ship + (tax || 0), left: Math.max(0, FREE - net) };
   }
   // ---- placing the order (stand-in for confirming the Stripe Checkout Session)
+  checkoutPayload() {
+    const { items } = this.cart(), g = (k) => this.val(k), t = this.totals(items);
+    return { items: items.map((b) => ({ id: b.id, size: b.size, qty: b.qty, name: b.name, meta: b.meta || '', img: b.img, price: b.price })),
+      email: g('email'), address: { first: g('first'), last: g('last'), line1: g('addr'), line2: g('apt'), city: g('city'), state: g('state'), zip: g('zip'), phone: g('phone') },
+      ship: t.shipId, promo: (this.st('promo', null) || {}).code || '', news: !!this.st('news', false) };
+  }
+  // ---- live site: the bridge creates the order on the server and confirms the Stripe session
+  placeLive() {
+    const b = this.bridge();
+    this.setState({ status: 'busy', busyBy: 'pay', payErr: '' });
+    Promise.resolve(b.pay(this.checkoutPayload())).then((r) => {
+      if (!this._alive || !r || !r.order) return;   // no order back = Stripe is redirecting to the return page
+      try { window.localStorage.setItem('fc.order.v1', JSON.stringify(Object.assign({ v: 1, sample: false }, r.order))); } catch (err) {}
+      const d = this.readStore() || {};
+      try { window.localStorage.setItem('fc.store.v1', JSON.stringify({ v: 1, bag: [], wish: d.wish || {}, sub: d.sub || '' })); } catch (err) {}
+      this.setState({ status: 'done' });
+      this.later(() => { if (this._go) this._go.click(); }, 650);
+    }).catch((err) => { if (this._alive) this.setState({ status: 'idle', busyBy: '', payErr: (err && err.message) || 'Payment didn\u2019t go through. Try again.' }); });
+  }
   place(paid, wallet) {
+    if (this.bridge()) return this.placeLive();
     const { items, sample } = this.cart(), t = this.totals(items), g = (k) => this.val(k);
     this.setState({ status: 'busy', busyBy: wallet || 'pay' });
     this.later(() => {
@@ -551,7 +582,7 @@ CO_JS = r'''class Component extends DCLogic {
     this.PAYS = [{ id: 'card', label: 'Card' }, { id: 'klarna', label: 'Klarna' }, { id: 'afterpay', label: 'Afterpay' }];
     this.PAYS.forEach((p) => { p.pick = () => this.setState({ pay: p.id }); p.ref = (el) => { if (el) this._tabs[p.id] = el; }; });
     this.SHIPS = [{ id: 'std', label: 'Standard', days: '5–8 business days' }, { id: 'exp', label: 'Express', days: '2–3 business days' }];
-    this.SHIPS.forEach((r) => { r.pick = () => this.setState({ ship: r.id }); });
+    this.SHIPS.forEach((r) => { r.pick = () => { this.setState({ ship: r.id }); this.syncBridge({ ship: r.id }); }; });
     this.WALLETS = ['Apple Pay', 'Google Pay', 'PayPal'].map((label) => ({ label, go: () => { if (this.st('status', 'idle') === 'idle') this.place(label, label); } }));
     this._h = Object.assign(h, {
       submit: (e) => this.pay(e),
@@ -563,10 +594,10 @@ CO_JS = r'''class Component extends DCLogic {
         if (e && e.preventDefault) e.preventDefault();
         const c = this.st('promoIn', '').trim();
         if (!c) { this.setState({ promoErr: 'Enter a code first.' }); return; }
-        if (c === 'DROP01') this.setState({ promo: { code: c, pct: 10 }, promoIn: '', promoErr: '' });
+        if (c === 'DROP01') { this.setState({ promo: { code: c, pct: 10 }, promoIn: '', promoErr: '' }); this.syncBridge({ promo: c }); }
         else this.setState({ promoErr: 'That code doesn’t work.' });
       },
-      removePromo: () => this.setState({ promo: null }),
+      removePromo: () => { this.setState({ promo: null }); this.syncBridge({ promo: '' }); },
       toggleSum: () => this.setState({ sumOpen: !this.st('sumOpen', false) }),
       closeSum: () => this.setState({ sumOpen: false }),
       sumKey: (e) => { if (e.key === 'Escape' && this.st('sumOpen', false)) { e.preventDefault(); this.setState({ sumOpen: false }); } },
@@ -577,6 +608,7 @@ CO_JS = r'''class Component extends DCLogic {
         e.preventDefault(); this.setState({ pay: ids[j] });
         const el = this._tabs[ids[j]]; if (el) el.focus();
       },
+      stripeRef: (el) => { const b = this.bridge(); if (el && b && b.mount) b.mount(el, { getCheckout: () => this.checkoutPayload(), onTotals: (x) => { if (this._alive) this.setState({ ext: x }); }, onError: (m) => { if (this._alive) this.setState({ payErr: m }); } }); },
       sumRef: (el) => { this._sum = el; }, sumBtnRef: (el) => { this._sumBtn = el; }, goRef: (el) => { this._go = el; }
     });
     return this._h;
@@ -613,7 +645,8 @@ CO_JS = r'''class Component extends DCLogic {
       payCard: pay === 'card', payKlarna: pay === 'klarna', payAfter: pay === 'afterpay',
       split: this.money(Math.ceil(t.total * 100 / 4) / 100), brand: this.brand(d), brandCls: this.brand(d) ? '' : 'off',
       wallets: this.WALLETS.map((w) => ({ label: w.label, go: w.go, aria: 'Pay with ' + w.label, cls: status === 'busy' && busyBy === w.label ? 'busy' : '' })),
-      alert: subm && nBad ? (nBad === 1 ? 'Fix 1 field above.' : 'Fix ' + nBad + ' fields above.') : '', alertCls: subm && nBad ? 'on' : '',
+      alert: this.st('payErr', '') || (subm && nBad ? (nBad === 1 ? 'Fix 1 field above.' : 'Fix ' + nBad + ' fields above.') : ''), alertCls: this.st('payErr', '') || (subm && nBad) ? 'on' : '',
+      livePay: this.live(), ownPay: !this.live(), showWallets: !this.live(),
       payCls: [status === 'busy' && busyBy === 'pay' ? 'busy' : status === 'done' ? 'done' : '', sh ? (sh % 2 ? 'shA' : 'shB') : ''].join(' '),
       payLabel: status === 'busy' && busyBy === 'pay' ? 'Processing' : status === 'done' ? 'Paid' : 'Pay ' + this.money(t.total),
       busy: status === 'busy' ? 'true' : 'false', goCls: status === 'done' ? 'on' : '', goTab: status === 'done' ? '0' : '-1',

@@ -617,6 +617,13 @@ __FORM__
     const err = this.errors(), F = this.F;
     if (F.some((k) => err[k])) { this.setState({ submitted: true }); this.firstBad(F, err); return; }
     this.setState({ status: 'busy' });
+    const b = (() => { try { return window.FC_COMMERCE || null; } catch (err) { return null; } })();
+    if (b && b.contact) {   // live site: POST /api/contact
+      b.contact({ name: this.val('name'), email: this.val('email'), order: this.val('order'), topic: this.val('topic'), message: this.val('msg') })
+        .then(() => { if (this._alive === false) return; this.write('fc.contact.v1', null); this.setState({ status: 'done', sentName: this.val('name').split(' ')[0], sentEmail: this.val('email') }); })
+        .catch(() => { if (this._alive !== false) this.setState({ status: 'idle', sendErr: true }); });
+      return;
+    }
     this.later(() => {   // stand-in for POST /api/contact
       this.write('fc.contact.v1', null);
       this.setState({ status: 'done', sentName: this.val('name').split(' ')[0], sentEmail: this.val('email') });
@@ -642,7 +649,7 @@ __FORM__
       recentOn: !!recent && this.val('order') !== recent, recentNum: recent,
       count: len + ' / 1000', countCls: len >= 1000 ? 'max' : '',
       alert: subm && nBad ? (nBad === 1 ? 'Fix 1 field above.' : 'Fix ' + nBad + ' fields above.') : '', alertCls: subm && nBad ? 'on' : '',
-      sendCls: status === 'busy' ? 'busy' : '', busy: status === 'busy' ? 'true' : 'false', sendLabel: status === 'busy' ? 'Sending' : 'Send message',
+      sendCls: status === 'busy' ? 'busy' : '', busy: status === 'busy' ? 'true' : 'false', sendLabel: status === 'busy' ? 'Sending' : (this.st('sendErr', false) ? 'Couldn\u2019t send. Try again' : 'Send message'),
       saved: this.st('savedAt', ''),
       doneMsg: 'Thanks' + (this.st('sentName', '') ? ', ' + this.st('sentName', '') : '') + '. We’ll reply to ' + this.st('sentEmail', 'your email') + ' within [X] business days.'
     });
@@ -809,6 +816,17 @@ __FORM__
     const err = this.errors(), F = this.F;
     if (F.some((k) => err[k])) { this.setState({ submitted: true, miss: '' }); this.firstBad(F, err); return; }
     this.setState({ status: 'busy', miss: '' });
+    const b = (() => { try { return window.FC_COMMERCE || null; } catch (err) { return null; } })();
+    const local = this.lookup();
+    if (b && b.lookup && !(local && !local.sample)) {   // live site: GET /api/orders/lookup (number + email must both match)
+      const miss = 'We can\u2019t find an order with that number and email. Check your receipt email, or contact us.';
+      b.lookup(this.val('num'), this.val('email')).then((o) => {
+        if (this._alive === false) return;
+        if (o) { this.write('fc.track.v1', { num: this.val('num'), email: this.val('email') }); this.setState({ status: 'idle', order: o }); }
+        else this.setState({ status: 'idle', miss });
+      }).catch(() => { if (this._alive !== false) this.setState({ status: 'idle', miss: 'Tracking is having a moment. Try again shortly.' }); });
+      return;
+    }
     this.later(() => {
       const o = this.lookup();
       if (o) { this.write('fc.track.v1', { num: this.val('num'), email: this.val('email') }); this.setState({ status: 'idle', order: o }); }

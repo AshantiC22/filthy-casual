@@ -60,7 +60,7 @@ STORE_JS = r'''
         if (on) wish[id] = true; else delete wish[id];
         this.setState({ wish });
       },
-      storeSub: (email) => this.setState({ sub: email }),
+      storeSub: (email) => { this.setState({ sub: email }); try { const b = window.FC_COMMERCE; if (b && b.subscribe) b.subscribe(email); } catch (err) {} },
       openBag: (e) => { if (e) e.preventDefault(); this.setState({ bagOpen: true }); },
       closeBag: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ bagOpen: false }); },
       bagKey: (e) => { if (e.key === 'Escape') { e.preventDefault(); this.setState({ bagOpen: false }); } },
