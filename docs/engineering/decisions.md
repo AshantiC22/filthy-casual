@@ -106,7 +106,12 @@ Short architecture decision records. Each one says what was decided, why, and wh
   - Text doesn't reflow at in-between widths.
   - Browser zoom works in steps: zooming shrinks the CSS width, which switches to the mobile design scaled up.
   - Fluid layouts per section are the version 2 job.
-- **Update (Dec 2026), "75% view":** at 1.25 the page looked zoomed in on a 1920 px screen. New rules (`web/src/lib/stage.js`, tested in `web/test/stage.test.js`): phones fill the width; tablets get the mobile design capped at 1.33×; from 1024 px the desktop design shrinks to fit and never goes above true size (75% of a 1920 screen); monitors wider than 1920 keep a 75% fill. The breakpoint moved from 1100 to 1024 so landscape iPads get the desktop design.
+- **Update (Dec 2026), approved size:** at 1.25× the page looked zoomed in on a 1920 px screen. The founder approved the look of the old site at 67% browser zoom (about a 1230 px wide page on 1920). That is now the default at 100% zoom. The rules live in `web/src/lib/stage.js`, tested in `web/test/stage.test.js`:
+  - phones fill the width;
+  - tablets get the mobile design at up to 1.33×, or 60% of the width;
+  - from 1024 px the desktop design shrinks to fit, capped at 0.85×;
+  - from 1440 px up it fills 64% of the width, centred.
+  The breakpoint moved from 1100 to 1024, so landscape iPads get the desktop design.
 
 ### 16. A "commerce bridge" seam, so the canvas stays a design tool
 - **Decision:** The live site sets `window.FC_COMMERCE` before any page mounts. The canvas generators check for it:

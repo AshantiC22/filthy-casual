@@ -16,17 +16,21 @@ test("tablets portrait: mobile design is capped, never ballooned", () => {
   for (const w of [600, 768, 820, 1000]) {
     const s = stageFor(w);
     assert.equal(s.desktop, false);
-    assert.ok(s.zoom <= 1.33, `${w}px zoom ${s.zoom}`);
+    const f = fill(w); assert.ok(f >= 0.59 && f <= 0.87, `${w}px fill ${f}`);
   }
 });
 
-test("laptops: desktop design never goes above true size", () => {
+test("laptops: desktop design is never blown up", () => {
   assert.equal(stageFor(1024).desktop, true);
-  for (const w of [1024, 1280, 1366, 1440, 1536, 1680]) assert.ok(stageFor(w).zoom <= 1);
-  assert.equal(stageFor(1920).zoom, 1);
-  assert.ok(Math.abs(fill(1920) - 0.75) < 0.001);
+  for (const w of [1024, 1280, 1366, 1440]) assert.ok(stageFor(w).zoom <= 0.85, `${w}px`);
 });
 
-test("big monitors keep a 75% view instead of shrinking to a strip", () => {
-  for (const w of [2560, 3440, 3840]) assert.ok(Math.abs(fill(w) - 0.75) < 0.01, `${w}px`);
+test("1920 screen matches the approved 67%-zoom look (~1230px page, 64% fill)", () => {
+  const s = stageFor(1920);
+  assert.ok(Math.abs(s.design * s.zoom - 1229) < 5);
+  assert.ok(Math.abs(fill(1920) - 0.64) < 0.005);
+});
+
+test("big monitors keep the same 64% view instead of shrinking to a strip", () => {
+  for (const w of [2560, 3440, 3840]) assert.ok(Math.abs(fill(w) - 0.64) < 0.01, `${w}px`);
 });
