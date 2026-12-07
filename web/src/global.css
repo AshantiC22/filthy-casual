@@ -40,7 +40,6 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 130px, #000 calc(100% - 60px), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 130px, #000 calc(100% - 60px), transparent 100%);
 }
-.stage.bleed [data-dc="Home"] .hero { z-index: 1; }
 .stage.bleed [data-dc="Home"] .hero > img:first-child {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 130px), linear-gradient(to right, transparent 0, #000 260px, #000 calc(100% - 260px), transparent 100%) !important;
   -webkit-mask-composite: source-in !important;
