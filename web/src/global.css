@@ -39,8 +39,8 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
    Left-hand content moves in by B/2 and right-hand content by 3B/2, so both keep a B/2
    margin from the screen edge and the extra width goes into the space between them. */
 .stage.bleed .grime > div:has(> .paper) { left: calc(-10px - var(--bleed)) !important; right: calc(-10px - var(--bleed)) !important; }
+.stage.bleed .grime > div:has(> .paper) > nav { padding: 0 calc(44px + var(--bleed) / 2) !important; }
 .stage.bleed .grime > div:has(> [data-dc="SiteFooter"]),
-.stage.bleed .grime > div:has(> [data-dc="ProductRail"]),
 .stage.bleed [data-dc="Home"] .grime > div:has(> .hero),
 .stage.bleed [data-dc="Home"] .grime > div:has(> .gifting) { left: calc(-1 * var(--bleed)) !important; width: calc(1440px + 2 * var(--bleed)) !important; }
 
@@ -48,8 +48,10 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
 .stage.bleed .ft { width: 100% !important; overflow: visible !important; }
 .stage.bleed .ft > div.fc-rv:not(.d1) { left: calc(64px + var(--bleed) / 2) !important; }
 .stage.bleed .ft > div.fc-rv.d1 { left: calc(816px + var(--bleed) * 1.5) !important; }
+.stage.bleed .ft > div[style*="right: 64px"] { left: calc(64px + var(--bleed) / 2) !important; right: calc(64px + var(--bleed) / 2) !important; }
 
-/* Product rails: the track widens, so more cards show; heading and arrows ride the edges. */
+/* Product rails: widen by B/2 a side (same margin as the other sections), so more cards show. */
+.stage.bleed .grime > div:has(> [data-dc="ProductRail"]) { left: calc(-1 * var(--bleed) / 2) !important; width: calc(1440px + var(--bleed)) !important; }
 .stage.bleed .pr { width: 100% !important; }
 
 /* Home hero: wall photo covers the full width; copy left, models right. */
