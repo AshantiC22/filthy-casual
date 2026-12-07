@@ -6,17 +6,17 @@ const fill = (w) => { const s = stageFor(w); return (s.design * s.zoom) / w; };
 // Bands stretched by `bleed` must reach both screen edges.
 const reachesEdges = (w) => { const s = stageFor(w); return (s.design + 2 * s.bleed) * s.zoom >= w && Math.abs((s.design + 2 * s.off) * s.zoom - w) < 1; };
 
-test("phones: mobile design fills the screen", () => {
+test("phones: mobile design at 85% of the screen", () => {
   for (const w of [360, 375, 390, 414, 430]) {
     assert.equal(stageFor(w).desktop, false);
-    assert.ok(Math.abs(fill(w) - 1) < 0.01, `${w}px should fill`);
+    assert.ok(Math.abs(fill(w) - 0.85) < 0.01, `${w}px`);
   }
 });
 
 test("tablets portrait: mobile design is capped, never ballooned", () => {
   for (const w of [600, 768, 820, 1000]) {
     assert.equal(stageFor(w).desktop, false);
-    const f = fill(w); assert.ok(f >= 0.59 && f <= 0.87, `${w}px fill ${f}`);
+    const f = fill(w); assert.ok(f >= 0.5 && f <= 0.75, `${w}px fill ${f}`);
   }
 });
 

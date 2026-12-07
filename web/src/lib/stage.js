@@ -3,7 +3,8 @@
 //
 // Target (founder feedback, Dec 2026): the site should look like the original at about 50%
 // browser zoom (then bumped 5% up), with the navbar, hero and footer running edge to edge.
-//   - Phones (up to ~520px): mobile design fills the width.
+//   - Phones (up to ~520px): mobile design at 85% of the width (same smaller look as
+//     desktop), with the navbar, hero, rails and footer running edge to edge.
 //   - Tablets portrait (521-1023px): mobile design at up to MOBILE_MAX_ZOOM, or TABLET_FILL
 //     of the width, centred.
 //   - Desktop (1024px+): desktop design at DESKTOP_ZOOM (0.69), growing to WIDE_FILL (67%) of
@@ -18,8 +19,9 @@
 export const DESKTOP_W = 1440;
 export const MOBILE_W = 390;
 export const BREAKPOINT = 1024;
-export const MOBILE_MAX_ZOOM = 1.33;
-export const TABLET_FILL = 0.6;
+export const MOBILE_MAX_ZOOM = 1.13;
+export const PHONE_FILL = 0.85;
+export const TABLET_FILL = 0.51;
 export const DESKTOP_ZOOM = 0.69;
 export const WIDE_FILL = 0.67;
 
@@ -32,7 +34,7 @@ export function stageFor(width) {
   const zoom = round3(
     desktop
       ? Math.min(w / DESKTOP_W, Math.max(DESKTOP_ZOOM, (w * WIDE_FILL) / DESKTOP_W))
-      : Math.min(w / MOBILE_W, Math.max(MOBILE_MAX_ZOOM, (w * TABLET_FILL) / MOBILE_W)),
+      : Math.min((w * PHONE_FILL) / MOBILE_W, Math.max(MOBILE_MAX_ZOOM, (w * TABLET_FILL) / MOBILE_W)),
   );
   // off: exact distance (design px) from the screen's left edge to the page's left edge.
   const off = Math.max(0, (w / zoom - design) / 2);

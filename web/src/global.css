@@ -50,37 +50,52 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
 /* The bag drawer opens over whatever part of the page you're on, full screen height. */
 .stage .grime > .bag { position: fixed !important; height: calc(100vh / var(--z, 1)) !important; }
 
-/* ---- Wide sections: stretch to the screen edges and spread their contents. ----
+/* ---- Wide sections (desktop design): stretch to the screen edges and spread their contents. ----
    --B is the bleed. A stretched section starts B before the page and ends B after it.
    Left-hand content moves in by B/2 and right-hand content by 3B/2, so both keep a B/2
    margin from the screen edge and the extra width goes into the space between them. */
-.stage.bleed .grime > div:has(> .paper) > nav { padding: 0 calc(44px + var(--bleed) / 2) !important; }
-.stage.bleed .grime > div:has(> [data-dc="SiteFooter"]),
-.stage.bleed [data-dc="Home"] .grime > div:has(> .hero),
-.stage.bleed [data-dc="Home"] .grime > div:has(> .gifting) { left: calc(-1 * var(--bleed)) !important; width: calc(1440px + 2 * var(--bleed)) !important; }
+.stage.d.bleed .grime > div:has(> .paper) > nav { padding: 0 calc(44px + var(--bleed) / 2) !important; }
+.stage.d.bleed .grime > div:has(> [data-dc="SiteFooter"]),
+.stage.d.bleed [data-dc="Home"] .grime > div:has(> .hero),
+.stage.d.bleed [data-dc="Home"] .grime > div:has(> .gifting) { left: calc(-1 * var(--bleed)) !important; width: calc(1440px + 2 * var(--bleed)) !important; }
 
 /* Footer: link columns left, "more about" tiles right. */
-.stage.bleed .ft { width: 100% !important; overflow: visible !important; }
-.stage.bleed .ft > div.fc-rv:not(.d1) { left: calc(64px + var(--bleed) / 2) !important; }
-.stage.bleed .ft > div.fc-rv.d1 { left: calc(816px + var(--bleed) * 1.5) !important; }
-.stage.bleed .ft > div[style*="right: 64px"] { left: calc(64px + var(--bleed) / 2) !important; right: calc(64px + var(--bleed) / 2) !important; }
+.stage.d.bleed .ft { width: 100% !important; overflow: visible !important; }
+.stage.d.bleed .ft > div.fc-rv:not(.d1) { left: calc(64px + var(--bleed) / 2) !important; }
+.stage.d.bleed .ft > div.fc-rv.d1 { left: calc(816px + var(--bleed) * 1.5) !important; }
+.stage.d.bleed .ft > div[style*="right: 64px"] { left: calc(64px + var(--bleed) / 2) !important; right: calc(64px + var(--bleed) / 2) !important; }
 
 /* Product rails: widen by B/2 a side (same margin as the other sections), so more cards show. */
-.stage.bleed .grime > div:has(> [data-dc="ProductRail"]) { left: calc(-1 * var(--bleed) / 2) !important; width: calc(1440px + var(--bleed)) !important; }
-.stage.bleed .pr { width: 100% !important; }
+.stage.d.bleed .grime > div:has(> [data-dc="ProductRail"]) { left: calc(-1 * var(--bleed) / 2) !important; width: calc(1440px + var(--bleed)) !important; }
+.stage.d.bleed .pr { width: 100% !important; }
 
 /* Home hero: wall photo covers the full width; copy left, models right. */
-.stage.bleed [data-dc="Home"] .hero > img:first-child { width: 100% !important; object-fit: cover; }
-.stage.bleed [data-dc="Home"] .hero > div:has(> h1) { left: calc(72px + var(--bleed) / 2) !important; }
-.stage.bleed [data-dc="Home"] .hero > img.fc-par:not(.slow) { left: calc(500px + var(--bleed) * 1.5) !important; }
-.stage.bleed [data-dc="Home"] .hero > img.fc-par.slow { left: calc(852px + var(--bleed) * 1.5) !important; }
-.stage.bleed [data-dc="Home"] .hero > div[aria-hidden="true"]:nth-child(2),
-.stage.bleed [data-dc="Home"] .hero > div[aria-hidden="true"][style*="z-index: 3"] { margin-left: calc(var(--bleed) * 1.5); }
+.stage.d.bleed [data-dc="Home"] .hero > img:first-child { width: 100% !important; object-fit: cover; }
+.stage.d.bleed [data-dc="Home"] .hero > div:has(> h1) { left: calc(72px + var(--bleed) / 2) !important; }
+.stage.d.bleed [data-dc="Home"] .hero > img.fc-par:not(.slow) { left: calc(500px + var(--bleed) * 1.5) !important; }
+.stage.d.bleed [data-dc="Home"] .hero > img.fc-par.slow { left: calc(852px + var(--bleed) * 1.5) !important; }
+.stage.d.bleed [data-dc="Home"] .hero > div[aria-hidden="true"]:nth-child(2),
+.stage.d.bleed [data-dc="Home"] .hero > div[aria-hidden="true"][style*="z-index: 3"] { margin-left: calc(var(--bleed) * 1.5); }
 
 /* Home gifting: the two big tiles split the full width. */
-.stage.bleed [data-dc="Home"] .gifting > .fc-rv:not(.gtile) { left: calc(16px + var(--bleed) / 2) !important; }
-.stage.bleed [data-dc="Home"] .gifting > .gall { right: calc(16px + var(--bleed) / 2) !important; }
-.stage.bleed [data-dc="Home"] .gifting > .ph-flag { left: calc(470px + var(--bleed) / 2) !important; }
-.stage.bleed [data-dc="Home"] .gifting > .gtile { width: calc((100% - var(--bleed) - 44px) / 2) !important; }
-.stage.bleed [data-dc="Home"] .gifting > .gtile:not(.d1) { left: calc(16px + var(--bleed) / 2) !important; }
-.stage.bleed [data-dc="Home"] .gifting > .gtile.d1 { left: calc(50% + 6px) !important; }
+.stage.d.bleed [data-dc="Home"] .gifting > .fc-rv:not(.gtile) { left: calc(16px + var(--bleed) / 2) !important; }
+.stage.d.bleed [data-dc="Home"] .gifting > .gall { right: calc(16px + var(--bleed) / 2) !important; }
+.stage.d.bleed [data-dc="Home"] .gifting > .ph-flag { left: calc(470px + var(--bleed) / 2) !important; }
+.stage.d.bleed [data-dc="Home"] .gifting > .gtile { width: calc((100% - var(--bleed) - 44px) / 2) !important; }
+.stage.d.bleed [data-dc="Home"] .gifting > .gtile:not(.d1) { left: calc(16px + var(--bleed) / 2) !important; }
+.stage.d.bleed [data-dc="Home"] .gifting > .gtile.d1 { left: calc(50% + 6px) !important; }
+
+/* ---- Wide sections (mobile design, phones and tablets). ----
+   Same idea, but the phone layout stays centred: bands stretch by B on both sides and the
+   content inside them moves in by B, keeping the design's own side margins. */
+.stage.m.bleed .grime > div:has(> .paper) > nav { padding: 0 calc(14px + var(--bleed)) !important; }
+.stage.m.bleed .grime > div:has(> [data-dc="SiteFooter"]),
+.stage.m.bleed .grime > div:has(> [data-dc="ProductRail"]),
+.stage.m.bleed [data-dc="HomeMobile"] .grime > div:has(> .hero) { left: calc(-1 * var(--bleed)) !important; width: calc(390px + 2 * var(--bleed)) !important; }
+.stage.m.bleed .ft { width: 100% !important; overflow: visible !important; }
+.stage.m.bleed .ft > .fc-rv { left: calc(20px + var(--bleed)) !important; right: calc(20px + var(--bleed)) !important; }
+/* Rails run edge to edge on phones (cards scroll off the screen edge, as on most shop apps). */
+.stage.m.bleed .pr { width: 100% !important; }
+/* Home hero: the wall photo is already wider than the phone; shift the layers by B. */
+.stage.m.bleed [data-dc="HomeMobile"] .hero > :not([style*="inset: 0"]):not(:has(h1)) { translate: var(--bleed) 0; }
+.stage.m.bleed [data-dc="HomeMobile"] .hero > div:has(h1) { left: calc(20px + var(--bleed)) !important; right: calc(20px + var(--bleed)) !important; }
