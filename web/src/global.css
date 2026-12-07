@@ -1,5 +1,7 @@
 /* Site-wide base. Component styles are compiled from the canvas (src/dc/*.css). */
 html, body { margin: 0; background-color: #0B0A09; }
+/* No rubber-band overscroll (it showed empty background past the page) and no sideways scroll. */
+html, body { overscroll-behavior: none; overflow-x: clip; }
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; text-decoration: none; }
 #root { min-height: 100vh; }
@@ -33,12 +35,15 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
 
 /* Navbar sits 8 screen px higher than the canvas design (founder feedback: up 3px, then 5px more). */
 .stage .grime > div:has(> .paper) { margin-top: calc(-8px / var(--z, 1)); }
+/* The navbar stays pinned to the top while the page scrolls. Fixed elements are positioned
+   against the viewport (CSS zoom, unlike transform, doesn't trap them), so the design's own
+   left/right/top values now span the whole screen at every width. */
+.stage .grime > div:has(> .paper) { position: fixed !important; z-index: 50 !important; }
 
 /* ---- Wide sections: stretch to the screen edges and spread their contents. ----
    --B is the bleed. A stretched section starts B before the page and ends B after it.
    Left-hand content moves in by B/2 and right-hand content by 3B/2, so both keep a B/2
    margin from the screen edge and the extra width goes into the space between them. */
-.stage.bleed .grime > div:has(> .paper) { left: calc(-10px - var(--bleed)) !important; right: calc(-10px - var(--bleed)) !important; }
 .stage.bleed .grime > div:has(> .paper) > nav { padding: 0 calc(44px + var(--bleed) / 2) !important; }
 .stage.bleed .grime > div:has(> [data-dc="SiteFooter"]),
 .stage.bleed [data-dc="Home"] .grime > div:has(> .hero),
