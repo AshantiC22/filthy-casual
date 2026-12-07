@@ -23,30 +23,47 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
 
 /* Full-bleed bands. On screens wider than the zoomed page, Stage adds .bleed and sets --bleed
    (design px from page edge to screen edge). The page's own clip is relaxed sideways only, and
-   the paper bands and the home hero backdrop stretch out to the screen edges. Content stays put.
+   full-width sections stretch out to the screen edges (rules below).
    .stage-outer still clips at the viewport, so this never adds sideways scrolling. */
 .stage.bleed > [data-dc] > * { overflow-x: visible !important; overflow-y: clip !important; }
 /* One continuous background: the page root goes transparent and the texture comes from
    .stage-outer, so there's no visible panel edge where the 1440 page ends. */
 .stage.bleed > [data-dc] > .grime { background-color: transparent !important; background-image: none !important; }
-/* Navbar sits 3 screen px higher than the canvas design (founder feedback). */
-.stage .grime > div:has(> .paper) { margin-top: calc(-3px / var(--z, 1)); }
-.stage.bleed .paper,
-.stage.bleed .ft-paper,
 .stage.bleed .ch-strip { left: calc(-1 * var(--bleed)) !important; right: calc(-1 * var(--bleed)) !important; }
-.stage.bleed .ft { overflow: visible !important; }
-/* Home hero: the sides show the shared grime texture with a soft warm glow (not a copy of the
-   wall photo, which repeated its LET US OUT scribble); the photo's side edges fade into it. */
-.stage.bleed [data-dc="Home"] .grime > div:has(> .hero)::before {
-  content: ""; position: absolute; top: 0; bottom: 0; z-index: 0; pointer-events: none;
-  left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed));
-  background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(120, 104, 60, .12), rgba(0, 0, 0, 0) 70%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 130px, #000 calc(100% - 60px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 130px, #000 calc(100% - 60px), transparent 100%);
-}
-.stage.bleed [data-dc="Home"] .hero > img:first-child {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 130px), linear-gradient(to right, transparent 0, #000 260px, #000 calc(100% - 260px), transparent 100%) !important;
-  -webkit-mask-composite: source-in !important;
-  mask-image: linear-gradient(to bottom, transparent 0, #000 130px), linear-gradient(to right, transparent 0, #000 260px, #000 calc(100% - 260px), transparent 100%) !important;
-  mask-composite: intersect !important;
-}
+
+/* Navbar sits 8 screen px higher than the canvas design (founder feedback: up 3px, then 5px more). */
+.stage .grime > div:has(> .paper) { margin-top: calc(-8px / var(--z, 1)); }
+
+/* ---- Wide sections: stretch to the screen edges and spread their contents. ----
+   --B is the bleed. A stretched section starts B before the page and ends B after it.
+   Left-hand content moves in by B/2 and right-hand content by 3B/2, so both keep a B/2
+   margin from the screen edge and the extra width goes into the space between them. */
+.stage.bleed .grime > div:has(> .paper) { left: calc(-10px - var(--bleed)) !important; right: calc(-10px - var(--bleed)) !important; }
+.stage.bleed .grime > div:has(> [data-dc="SiteFooter"]),
+.stage.bleed .grime > div:has(> [data-dc="ProductRail"]),
+.stage.bleed [data-dc="Home"] .grime > div:has(> .hero),
+.stage.bleed [data-dc="Home"] .grime > div:has(> .gifting) { left: calc(-1 * var(--bleed)) !important; width: calc(1440px + 2 * var(--bleed)) !important; }
+
+/* Footer: link columns left, "more about" tiles right. */
+.stage.bleed .ft { width: 100% !important; overflow: visible !important; }
+.stage.bleed .ft > div.fc-rv:not(.d1) { left: calc(64px + var(--bleed) / 2) !important; }
+.stage.bleed .ft > div.fc-rv.d1 { left: calc(816px + var(--bleed) * 1.5) !important; }
+
+/* Product rails: the track widens, so more cards show; heading and arrows ride the edges. */
+.stage.bleed .pr { width: 100% !important; }
+
+/* Home hero: wall photo covers the full width; copy left, models right. */
+.stage.bleed [data-dc="Home"] .hero > img:first-child { width: 100% !important; object-fit: cover; }
+.stage.bleed [data-dc="Home"] .hero > div:has(> h1) { left: calc(72px + var(--bleed) / 2) !important; }
+.stage.bleed [data-dc="Home"] .hero > img.fc-par:not(.slow) { left: calc(500px + var(--bleed) * 1.5) !important; }
+.stage.bleed [data-dc="Home"] .hero > img.fc-par.slow { left: calc(852px + var(--bleed) * 1.5) !important; }
+.stage.bleed [data-dc="Home"] .hero > div[aria-hidden="true"]:nth-child(2),
+.stage.bleed [data-dc="Home"] .hero > div[aria-hidden="true"][style*="z-index: 3"] { margin-left: calc(var(--bleed) * 1.5); }
+
+/* Home gifting: the two big tiles split the full width. */
+.stage.bleed [data-dc="Home"] .gifting > .fc-rv:not(.gtile) { left: calc(16px + var(--bleed) / 2) !important; }
+.stage.bleed [data-dc="Home"] .gifting > .gall { right: calc(16px + var(--bleed) / 2) !important; }
+.stage.bleed [data-dc="Home"] .gifting > .ph-flag { left: calc(470px + var(--bleed) / 2) !important; }
+.stage.bleed [data-dc="Home"] .gifting > .gtile { width: calc((100% - var(--bleed) - 44px) / 2) !important; }
+.stage.bleed [data-dc="Home"] .gifting > .gtile:not(.d1) { left: calc(16px + var(--bleed) / 2) !important; }
+.stage.bleed [data-dc="Home"] .gifting > .gtile.d1 { left: calc(50% + 6px) !important; }
