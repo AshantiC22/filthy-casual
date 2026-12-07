@@ -3,34 +3,36 @@ import assert from "node:assert/strict";
 import { stageFor } from "../src/lib/stage.js";
 
 const fill = (w) => { const s = stageFor(w); return (s.design * s.zoom) / w; };
+// Bands stretched by `bleed` must reach both screen edges.
+const reachesEdges = (w) => { const s = stageFor(w); return (s.design + 2 * s.bleed) * s.zoom >= w; };
 
 test("phones: mobile design fills the screen", () => {
   for (const w of [360, 375, 390, 414, 430]) {
-    const s = stageFor(w);
-    assert.equal(s.desktop, false);
+    assert.equal(stageFor(w).desktop, false);
     assert.ok(Math.abs(fill(w) - 1) < 0.01, `${w}px should fill`);
   }
 });
 
 test("tablets portrait: mobile design is capped, never ballooned", () => {
   for (const w of [600, 768, 820, 1000]) {
-    const s = stageFor(w);
-    assert.equal(s.desktop, false);
+    assert.equal(stageFor(w).desktop, false);
     const f = fill(w); assert.ok(f >= 0.59 && f <= 0.87, `${w}px fill ${f}`);
   }
 });
 
-test("laptops: desktop design is never blown up", () => {
+test("desktop: about a 50% browser-zoom look, never wider than the screen", () => {
   assert.equal(stageFor(1024).desktop, true);
-  for (const w of [1024, 1280, 1366, 1440]) assert.ok(stageFor(w).zoom <= 0.85, `${w}px`);
+  for (const w of [1024, 1280, 1366, 1440, 1509, 1536]) {
+    const s = stageFor(w);
+    assert.ok(s.zoom <= 0.67, `${w}px zoom ${s.zoom}`);
+    assert.ok(fill(w) <= 1, `${w}px overflows`);
+  }
 });
 
-test("1920 screen matches the approved 67%-zoom look (~1230px page, 64% fill)", () => {
-  const s = stageFor(1920);
-  assert.ok(Math.abs(s.design * s.zoom - 1229) < 5);
-  assert.ok(Math.abs(fill(1920) - 0.64) < 0.005);
+test("big monitors keep the same proportion instead of shrinking to a strip", () => {
+  for (const w of [1920, 2560, 3840]) assert.ok(Math.abs(fill(w) - 0.62) < 0.01, `${w}px`);
 });
 
-test("big monitors keep the same 64% view instead of shrinking to a strip", () => {
-  for (const w of [2560, 3440, 3840]) assert.ok(Math.abs(fill(w) - 0.64) < 0.01, `${w}px`);
+test("full-width bands always reach both screen edges", () => {
+  for (const w of [360, 390, 768, 1023, 1024, 1366, 1509, 1920, 2560, 3840]) assert.ok(reachesEdges(w), `${w}px`);
 });

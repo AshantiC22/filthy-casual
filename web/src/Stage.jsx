@@ -25,11 +25,11 @@ export function useViewportWidth() {
 
 export default function Stage({ desktop: Desktop, mobile: Mobile }) {
   const width = useViewportWidth();
-  const { desktop, design, zoom } = stageFor(width);
+  const { desktop, design, zoom, bleed } = stageFor(width);
   const Page = desktop ? Desktop : Mobile;
   return (
     <div className="stage-outer">
-      <main id="main" className="stage" style={{ width: design, zoom }}>
+      <main id="main" className={bleed > 2 ? "stage bleed" : "stage"} style={{ width: design, zoom, "--bleed": `${bleed}px` }}>
         <Page />
       </main>
     </div>

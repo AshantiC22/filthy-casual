@@ -18,3 +18,30 @@ a { color: inherit; text-decoration: none; }
   text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body:has(.demo-stamp) #root { padding-bottom: 28px; }
 @media (max-width: 480px) { .demo-stamp { font-size: 9px; letter-spacing: .06em; } }
+
+/* Full-bleed bands. On screens wider than the zoomed page, Stage adds .bleed and sets --bleed
+   (design px from page edge to screen edge). The page's own clip is relaxed sideways only, and
+   the paper bands and the home hero backdrop stretch out to the screen edges. Content stays put.
+   .stage-outer still clips at the viewport, so this never adds sideways scrolling. */
+.stage.bleed > [data-dc] > * { overflow-x: visible !important; overflow-y: clip !important; }
+.stage.bleed .paper,
+.stage.bleed .ft-paper,
+.stage.bleed .ch-strip { left: calc(-1 * var(--bleed)) !important; right: calc(-1 * var(--bleed)) !important; }
+.stage.bleed .ft { overflow: visible !important; }
+/* Home hero: a blurred, enlarged copy of the wall photo fills the sides; the sharp photo's
+   side edges fade into it so there's no seam. */
+.stage.bleed [data-dc="Home"] .grime > div:has(> .hero)::before {
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: 0; pointer-events: none;
+  left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed));
+  background: url(/img/7e97e77ddad74a4be3618df3bd626b5c.webp) center top / cover no-repeat;
+  filter: blur(6px) brightness(.85);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 130px, #000 calc(100% - 60px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 130px, #000 calc(100% - 60px), transparent 100%);
+}
+.stage.bleed [data-dc="Home"] .hero { z-index: 1; }
+.stage.bleed [data-dc="Home"] .hero > img:first-child {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 130px), linear-gradient(to right, transparent 0, #000 180px, #000 calc(100% - 180px), transparent 100%) !important;
+  -webkit-mask-composite: source-in !important;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 130px), linear-gradient(to right, transparent 0, #000 180px, #000 calc(100% - 180px), transparent 100%) !important;
+  mask-composite: intersect !important;
+}
