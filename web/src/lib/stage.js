@@ -8,6 +8,8 @@
 //     of the width, centred.
 //   - Desktop (1024px+): desktop design at DESKTOP_ZOOM (0.69), growing to WIDE_FILL (67%) of
 //     the width on big monitors. It never goes past the screen width.
+//   - `off` is how far (design px) the page's left edge sits from the screen's left edge;
+//     fixed elements (navbar decorations, bag) shift by it.
 //   - `bleed` is how far (in design px) each side of the page sits from the screen edge.
 //     Full-width bands (navbar paper, hero backdrop, footer paper) stretch by that much,
 //     so they reach the screen edges while the content stays centred.
@@ -32,6 +34,8 @@ export function stageFor(width) {
       ? Math.min(w / DESKTOP_W, Math.max(DESKTOP_ZOOM, (w * WIDE_FILL) / DESKTOP_W))
       : Math.min(w / MOBILE_W, Math.max(MOBILE_MAX_ZOOM, (w * TABLET_FILL) / MOBILE_W)),
   );
-  const bleed = Math.max(0, Math.ceil((w / zoom - design) / 2) + 2);
-  return { desktop, design, zoom, bleed };
+  // off: exact distance (design px) from the screen's left edge to the page's left edge.
+  const off = Math.max(0, (w / zoom - design) / 2);
+  const bleed = Math.ceil(off) + 2;
+  return { desktop, design, zoom, bleed, off: round3(off) };
 }

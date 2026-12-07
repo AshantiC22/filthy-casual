@@ -4,7 +4,7 @@ import { stageFor } from "../src/lib/stage.js";
 
 const fill = (w) => { const s = stageFor(w); return (s.design * s.zoom) / w; };
 // Bands stretched by `bleed` must reach both screen edges.
-const reachesEdges = (w) => { const s = stageFor(w); return (s.design + 2 * s.bleed) * s.zoom >= w; };
+const reachesEdges = (w) => { const s = stageFor(w); return (s.design + 2 * s.bleed) * s.zoom >= w && Math.abs((s.design + 2 * s.off) * s.zoom - w) < 1; };
 
 test("phones: mobile design fills the screen", () => {
   for (const w of [360, 375, 390, 414, 430]) {

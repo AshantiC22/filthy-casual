@@ -39,6 +39,16 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
    against the viewport (CSS zoom, unlike transform, doesn't trap them), so the design's own
    left/right/top values now span the whole screen at every width. */
 .stage .grime > div:has(> .paper) { position: fixed !important; z-index: 50 !important; }
+/* The logo (left: 50%, so it centres on the screen by itself), its drip and the two tape
+   strips are siblings of the navbar, so they get pinned too. The drip and tapes are placed
+   in page px, so they shift by --off to line up with the centred page. */
+.stage .grime > div:has(> .paper) ~ a,
+.stage .grime > div:has(> .paper) ~ svg,
+.stage .grime > div:has(> .paper) ~ .sc-m { position: fixed !important; z-index: 51 !important; margin-top: calc(-8px / var(--z, 1)); }
+.stage .grime > div:has(> .paper) ~ svg,
+.stage .grime > div:has(> .paper) ~ .sc-m { translate: var(--off, 0px) 0; }
+/* The bag drawer opens over whatever part of the page you're on, full screen height. */
+.stage .grime > .bag { position: fixed !important; height: calc(100vh / var(--z, 1)) !important; }
 
 /* ---- Wide sections: stretch to the screen edges and spread their contents. ----
    --B is the bleed. A stretched section starts B before the page and ends B after it.
