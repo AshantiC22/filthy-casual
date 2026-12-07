@@ -2,7 +2,22 @@
 
 ## Run everything locally
 
-You need Node 20+ and Python 3.13.
+You need Git, Node 20.19+ and Python 3.10+ (3.13 is what CI uses).
+
+**The quick way (VS Code):**
+1. Open the repo folder in VS Code and install the recommended extensions when asked.
+2. Terminal → Run Task → **Setup (first time)**. It runs `scripts/setup.ps1` on Windows and `scripts/setup.sh` elsewhere:
+   - checks the tools;
+   - creates `api/.venv` and installs the packages;
+   - copies `api/.env.example` to `api/.env`;
+   - creates the SQLite database and loads the catalog;
+   - runs `npm ci`.
+3. **Ctrl+Shift+B** (the "Start store" task) runs the API and the storefront side by side and opens http://localhost:5173.
+4. Tests: Terminal → Run Task → **Tests: all**.
+
+`api/.env` is read automatically, so switching on Stripe test mode is a matter of editing that file. Real environment variables always win over it.
+
+**By hand:**
 
 ```bash
 # 1. API (Django) on :8000, in demo mode (orders are marked paid, no money moves)
@@ -24,9 +39,9 @@ Open http://localhost:5173. The admin is at http://localhost:8000/admin.
 ## Test card payments with Stripe (test mode)
 
 1. Create a Stripe account. Copy the **test** keys from Dashboard → Developers → API keys.
-2. API: set `STRIPE_SECRET_KEY=sk_test_...` and unset `DEMO_CHECKOUT`.
+2. API: in `api/.env`, set `STRIPE_SECRET_KEY=sk_test_...` and `DEMO_CHECKOUT=0`.
 3. Web: put `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...` in `web/.env.local`.
-4. Forward webhooks locally with the Stripe CLI: `stripe listen --forward-to localhost:8000/api/stripe/webhook`. Put the `whsec_...` it prints in `STRIPE_WEBHOOK_SECRET`.
+4. Forward webhooks locally with the Stripe CLI: `stripe listen --forward-to localhost:8000/api/stripe/webhook`. Put the `whsec_...` it prints in `STRIPE_WEBHOOK_SECRET` in `api/.env`. Then restart the API.
 5. Pay with test card `4242 4242 4242 4242`, any future expiry, any CVC. The order should land in the admin as **Paid**, with stock reduced by one.
 
 **What still needs a test-mode run:** the code follows Stripe's current Checkout Sessions + Payment Element docs (API version `2026-11-18.endive`). The server side is covered by tests with Stripe mocked. The browser side (Payment Element, shipping option switch, confirm) can only be proven against a real Stripe test account. Do steps 1–5 once and note anything that differs.

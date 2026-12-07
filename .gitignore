@@ -8,7 +8,10 @@ coverage/
 work/
 # OS / editor
 .DS_Store
-.vscode/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+!.vscode/launch.json
 .idea/
 # Web build output
 web/dist/

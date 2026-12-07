@@ -1,0 +1,76 @@
+{
+  // Terminal > Run Task. "Start store" is the default build task (Ctrl+Shift+B).
+  "version": "2.0.0",
+  "windows": {
+    "options": {
+      "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"] }
+    }
+  },
+  "tasks": [
+    {
+      "label": "Setup (first time)",
+      "detail": "Check tools, create api/.venv, install packages, create the database, load the catalog",
+      "type": "shell",
+      "command": "bash scripts/setup.sh",
+      "windows": { "command": "& scripts\\setup.ps1" },
+      "problemMatcher": []
+    },
+    {
+      "label": "API",
+      "detail": "Django on http://127.0.0.1:8000 (reads api/.env)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/api" },
+      "command": ".venv/bin/python manage.py runserver",
+      "windows": { "command": ".venv\\Scripts\\python.exe manage.py runserver" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "django",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegins": true, "beginsPattern": "Watching for file changes|Performing system checks", "endsPattern": "Quit the server with" }
+      }
+    },
+    {
+      "label": "Storefront",
+      "detail": "Vite on http://localhost:5173, opens the browser",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/web" },
+      "command": "npm run dev -- --open",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegins": true, "beginsPattern": "VITE v", "endsPattern": "Local:" }
+      }
+    },
+    {
+      "label": "Start store",
+      "detail": "API + storefront together",
+      "dependsOn": ["API", "Storefront"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests: storefront",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/web" },
+      "command": "npm test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests: API",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/api" },
+      "command": ".venv/bin/python manage.py test shop",
+      "windows": { "command": ".venv\\Scripts\\python.exe manage.py test shop" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests: all",
+      "dependsOn": ["Tests: storefront", "Tests: API"],
+      "dependsOrder": "sequence",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

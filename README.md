@@ -52,6 +52,9 @@ FILTHY CASUAL sells oversized tees and cutoffs that go from the gym to the stree
 - **Hosting (next):** AWS: CloudFront + S3, ECS Fargate, RDS Postgres, Secrets Manager, CloudWatch, all in Terraform and deployed by GitHub Actions through OIDC. Built as a course: [aws-course.md](docs/learning/aws-course.md).
 
 ## Run it
+**In VS Code (Windows, macOS or Linux):** open the folder, then run the task **Setup (first time)** (Terminal → Run Task). After that, **Ctrl+Shift+B** starts the API and the storefront together and opens the browser. **Run and Debug → Debug API** stops on breakpoints in the Django code.
+
+**By hand:**
 ```bash
 # API on :8000 (demo mode: orders are marked paid, no money moves)
 cd api && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt

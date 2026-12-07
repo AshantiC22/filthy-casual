@@ -133,7 +133,7 @@ class CheckoutTests(Base):
             s = self.client.get("/api/checkout/status", {"session_id": "cs_test_123"})
         self.assertFalse(s.json()["paid"])
 
-    @override_settings(STRIPE_SECRET_KEY="")
+    @override_settings(STRIPE_SECRET_KEY="", DEMO_CHECKOUT=False)
     def test_no_keys_means_checkout_is_closed(self):
         r = post(self.client, "/api/checkout/session", {"items": [TEE_L], "email": "you@email.com", "address": ADDR})
         self.assertEqual(r.status_code, 503)

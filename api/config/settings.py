@@ -1,13 +1,38 @@
 """Django settings for the FILTHY CASUAL API.
 
-Every secret and deployment choice comes from environment variables (see api/.env.example).
+Every secret and deployment choice comes from environment variables (see api/.env.example).\nFor local work, api/.env is read automatically; real environment variables take priority.
 Nothing secret is committed. Defaults are safe for local development only.
 """
 import os
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def load_dotenv(path):
+    """Read KEY=VALUE lines from a local .env file into the environment.
+
+    Real environment variables always win, so production (where values come
+    from Secrets Manager and the task definition) is unaffected. Skipped for
+    `manage.py test`, so a developer's .env can't change test results.
+    """
+    if sys.argv[1:2] == ["test"]:
+        return
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+    except FileNotFoundError:
+        pass
+
+
+load_dotenv(BASE_DIR / ".env")
 
 
 def env(name, default=None):

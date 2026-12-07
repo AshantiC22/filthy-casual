@@ -5,7 +5,7 @@
   "description": "FILTHY CASUAL storefront (React). Pages are compiled from the design canvas; shared logic lives in src/lib with unit tests.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "scripts": {
     "dc": "python3 ../tools/web/dc2react.py",

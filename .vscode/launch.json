@@ -1,0 +1,16 @@
+{
+  // Run and Debug: set breakpoints in api/ (views, pricing, webhooks) and step through a request.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API (Django)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/api/manage.py",
+      "args": ["runserver", "--noreload"],
+      "cwd": "${workspaceFolder}/api",
+      "django": true,
+      "justMyCode": true
+    }
+  ]
+}
