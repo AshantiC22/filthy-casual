@@ -3,7 +3,7 @@
 //
 // Target (founder feedback, Dec 2026): the site should look like the original at about 50%
 // browser zoom (then bumped 5% up), with the navbar, hero and footer running edge to edge.
-//   - Phones (up to ~520px): mobile design at 85% of the width (same smaller look as
+//   - Phones (up to ~520px): mobile design at 75% of the width (same smaller look as
 //     desktop), with the navbar, hero, rails and footer running edge to edge.
 //   - Tablets portrait (521-1023px): mobile design at up to MOBILE_MAX_ZOOM, or TABLET_FILL
 //     of the width, centred.
@@ -19,9 +19,9 @@
 export const DESKTOP_W = 1440;
 export const MOBILE_W = 390;
 export const BREAKPOINT = 1024;
-export const MOBILE_MAX_ZOOM = 1.13;
-export const PHONE_FILL = 0.85;
-export const TABLET_FILL = 0.51;
+export const MOBILE_MAX_ZOOM = 1.0;
+export const PHONE_FILL = 0.75;
+export const TABLET_FILL = 0.45;
 export const DESKTOP_ZOOM = 0.69;
 export const WIDE_FILL = 0.67;
 
