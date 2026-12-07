@@ -2,11 +2,11 @@
 // Pure function so it can be unit-tested; Stage.jsx applies the result as CSS zoom.
 //
 // Target (founder feedback, Dec 2026): the site should look like the original at about 50%
-// browser zoom, with the navbar, hero and footer running edge to edge.
+// browser zoom (then bumped 5% up), with the navbar, hero and footer running edge to edge.
 //   - Phones (up to ~520px): mobile design fills the width.
 //   - Tablets portrait (521-1023px): mobile design at up to MOBILE_MAX_ZOOM, or TABLET_FILL
 //     of the width, centred.
-//   - Desktop (1024px+): desktop design at DESKTOP_ZOOM (0.64), growing to WIDE_FILL (62%) of
+//   - Desktop (1024px+): desktop design at DESKTOP_ZOOM (0.69), growing to WIDE_FILL (67%) of
 //     the width on big monitors. It never goes past the screen width.
 //   - `bleed` is how far (in design px) each side of the page sits from the screen edge.
 //     Full-width bands (navbar paper, hero backdrop, footer paper) stretch by that much,
@@ -18,8 +18,8 @@ export const MOBILE_W = 390;
 export const BREAKPOINT = 1024;
 export const MOBILE_MAX_ZOOM = 1.33;
 export const TABLET_FILL = 0.6;
-export const DESKTOP_ZOOM = 0.64;
-export const WIDE_FILL = 0.62;
+export const DESKTOP_ZOOM = 0.69;
+export const WIDE_FILL = 0.67;
 
 const round3 = (n) => Math.round(n * 1000) / 1000;
 

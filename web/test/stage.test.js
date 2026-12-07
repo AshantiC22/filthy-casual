@@ -20,17 +20,17 @@ test("tablets portrait: mobile design is capped, never ballooned", () => {
   }
 });
 
-test("desktop: about a 50% browser-zoom look, never wider than the screen", () => {
+test("desktop: about a 55% browser-zoom look, never wider than the screen", () => {
   assert.equal(stageFor(1024).desktop, true);
   for (const w of [1024, 1280, 1366, 1440, 1509, 1536]) {
     const s = stageFor(w);
-    assert.ok(s.zoom <= 0.67, `${w}px zoom ${s.zoom}`);
+    assert.ok(s.zoom <= 0.72, `${w}px zoom ${s.zoom}`);
     assert.ok(fill(w) <= 1, `${w}px overflows`);
   }
 });
 
 test("big monitors keep the same proportion instead of shrinking to a strip", () => {
-  for (const w of [1920, 2560, 3840]) assert.ok(Math.abs(fill(w) - 0.62) < 0.01, `${w}px`);
+  for (const w of [1920, 2560, 3840]) assert.ok(Math.abs(fill(w) - 0.67) < 0.01, `${w}px`);
 });
 
 test("full-width bands always reach both screen edges", () => {

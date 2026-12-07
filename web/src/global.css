@@ -3,7 +3,9 @@ html, body { margin: 0; background-color: #0B0A09; }
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; text-decoration: none; }
 #root { min-height: 100vh; }
-.stage-outer { display: flex; justify-content: center; background-color: #0B0A09; overflow-x: clip; }
+.stage-outer { display: flex; justify-content: center; overflow-x: clip;
+  /* Same grime texture as the pages, at the page's zoomed grain size, so the sides match. */
+  background: #0B0A09 url(/img/9870706837a97aa218bac3c6917546ad.png) center top / calc(320px * var(--z, 1)); }
 .stage { flex: none; }
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; background: #E3A51C; color: #0B0A09;
   font: 800 15px/1 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
@@ -24,19 +26,21 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
    the paper bands and the home hero backdrop stretch out to the screen edges. Content stays put.
    .stage-outer still clips at the viewport, so this never adds sideways scrolling. */
 .stage.bleed > [data-dc] > * { overflow-x: visible !important; overflow-y: clip !important; }
+/* One continuous background: the page root goes transparent and the texture comes from
+   .stage-outer, so there's no visible panel edge where the 1440 page ends. */
+.stage.bleed > [data-dc] > .grime { background-color: transparent !important; background-image: none !important; }
+/* Navbar sits 3 screen px higher than the canvas design (founder feedback). */
+.stage .grime > div:has(> .paper) { margin-top: calc(-3px / var(--z, 1)); }
 .stage.bleed .paper,
 .stage.bleed .ft-paper,
 .stage.bleed .ch-strip { left: calc(-1 * var(--bleed)) !important; right: calc(-1 * var(--bleed)) !important; }
 .stage.bleed .ft { overflow: visible !important; }
-/* Home hero: the sides get the site's grime texture with a soft warm glow (not a copy of the
+/* Home hero: the sides show the shared grime texture with a soft warm glow (not a copy of the
    wall photo, which repeated its LET US OUT scribble); the photo's side edges fade into it. */
 .stage.bleed [data-dc="Home"] .grime > div:has(> .hero)::before {
   content: ""; position: absolute; top: 0; bottom: 0; z-index: 0; pointer-events: none;
   left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed));
-  background:
-    radial-gradient(ellipse 60% 70% at 50% 45%, rgba(120, 104, 60, .14), rgba(0, 0, 0, 0) 70%),
-    url(/img/9870706837a97aa218bac3c6917546ad.png),
-    linear-gradient(#141210, #0B0A09);
+  background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(120, 104, 60, .12), rgba(0, 0, 0, 0) 70%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 130px, #000 calc(100% - 60px), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 130px, #000 calc(100% - 60px), transparent 100%);
 }

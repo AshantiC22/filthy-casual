@@ -28,8 +28,8 @@ export default function Stage({ desktop: Desktop, mobile: Mobile }) {
   const { desktop, design, zoom, bleed } = stageFor(width);
   const Page = desktop ? Desktop : Mobile;
   return (
-    <div className="stage-outer">
-      <main id="main" className={bleed > 2 ? "stage bleed" : "stage"} style={{ width: design, zoom, "--bleed": `${bleed}px` }}>
+    <div className="stage-outer" style={{ "--bleed": `${bleed}px`, "--z": zoom }}>
+      <main id="main" className={bleed > 2 ? "stage bleed" : "stage"} style={{ width: design, zoom }}>
         <Page />
       </main>
     </div>
