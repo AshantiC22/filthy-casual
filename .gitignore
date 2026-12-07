@@ -23,3 +23,5 @@ api/staticfiles/
 .env
 api/.env
 web/.env.local
+# Local setup log (scripts/setup.ps1)
+setup.log

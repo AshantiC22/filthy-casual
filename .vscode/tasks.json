@@ -20,8 +20,8 @@
       "detail": "Django on http://127.0.0.1:8000 (reads api/.env)",
       "type": "shell",
       "options": { "cwd": "${workspaceFolder}/api" },
-      "command": ".venv/bin/python manage.py runserver",
-      "windows": { "command": ".venv\\Scripts\\python.exe manage.py runserver" },
+      "command": "[ -x .venv/bin/django-admin ] || { echo 'Run the \"Setup (first time)\" task first.'; exit 1; }; .venv/bin/python manage.py runserver",
+      "windows": { "command": "if (-not (Test-Path .venv\\Scripts\\django-admin.exe)) { Write-Host 'Run Terminal > Run Task > Setup (first time) first.' -ForegroundColor Red; exit 1 }; .venv\\Scripts\\python.exe manage.py runserver" },
       "isBackground": true,
       "problemMatcher": {
         "owner": "django",
@@ -34,7 +34,8 @@
       "detail": "Vite on http://localhost:5173, opens the browser",
       "type": "shell",
       "options": { "cwd": "${workspaceFolder}/web" },
-      "command": "npm run dev -- --open",
+      "command": "[ -d node_modules ] || { echo 'Run the \"Setup (first time)\" task first.'; exit 1; }; npm run dev -- --open",
+      "windows": { "command": "if (-not (Test-Path node_modules)) { Write-Host 'Run Terminal > Run Task > Setup (first time) first.' -ForegroundColor Red; exit 1 }; npm run dev -- --open" },
       "isBackground": true,
       "problemMatcher": {
         "owner": "vite",
