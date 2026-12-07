@@ -90,11 +90,11 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
    content inside them moves in by B, keeping the design's own side margins. */
 .stage.m.bleed .grime > div:has(> .paper) > nav { padding: 0 calc(14px + var(--bleed)) !important; }
 .stage.m.bleed .grime > div:has(> [data-dc="SiteFooter"]),
-.stage.m.bleed .grime > div:has(> [data-dc="ProductRail"]),
 .stage.m.bleed [data-dc="HomeMobile"] .grime > div:has(> .hero) { left: calc(-1 * var(--bleed)) !important; width: calc(390px + 2 * var(--bleed)) !important; }
 .stage.m.bleed .ft { width: 100% !important; overflow: visible !important; }
 .stage.m.bleed .ft > .fc-rv { left: calc(20px + var(--bleed)) !important; right: calc(20px + var(--bleed)) !important; }
-/* Rails run edge to edge on phones (cards scroll off the screen edge, as on most shop apps). */
+/* Rails widen by B/2 a side, so more cards show and the heading keeps a margin. */
+.stage.m.bleed .grime > div:has(> [data-dc="ProductRail"]) { left: calc(-1 * var(--bleed) / 2) !important; width: calc(390px + var(--bleed)) !important; }
 .stage.m.bleed .pr { width: 100% !important; }
 /* Home hero: the wall photo is already wider than the phone; shift the layers by B. */
 .stage.m.bleed [data-dc="HomeMobile"] .hero > :not([style*="inset: 0"]):not(:has(h1)) { translate: var(--bleed) 0; }
