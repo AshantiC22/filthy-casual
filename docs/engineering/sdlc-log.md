@@ -195,3 +195,19 @@ Every change ended with a full-page screenshot in the real viewer, desktop and m
 - **Broke:** In development, React's StrictMode mounts components twice on purpose, so the checkout created two Stripe sessions (two pending orders).
 - **Fix:** A sequence number in the bridge: only the newest session start is kept, and older ones are discarded when they resolve. Abandoned pending orders are cancelled when Stripe's `checkout.session.expired` webhook arrives.
 - **Lesson:** StrictMode's double mount is a feature. It surfaces code that isn't safe to run twice.
+
+### 7.7 Sizing for real screens (founder review, Dec 2026)
+- **Broke:** The desktop page was zoomed up to 1.25× on wide screens, so on a 1920 px monitor it looked "zoomed in". Shrinking it left the 1440 px design floating in empty dark space.
+- **Fix:** The sizing rules moved into a pure, tested function (`web/src/lib/stage.js`, 5 tests). Desktop now renders at 0.69×, about the original seen at 55% browser zoom. Phones render at 0.75×. The function also returns `bleed`/`off`, the gap between the page and the screen edge. CSS uses them to stretch the navbar, hero, rails and footer to the edges while the content stays aligned.
+- **Lesson:** "Make it smaller" and "make it fill the screen" pull against each other with a fixed-width design. Full-width bands plus centred content is how to get both without redesigning every page.
+
+### 7.8 A z-index that hid the headline
+- **Broke:** After the hero was stretched, the "DROP 01" headline disappeared on desktop.
+- **Cause:** I added `z-index: 1` to the hero to layer it over a new backdrop. That created a new stacking context, and the headline's `mask-image` (the worn-ink effect) stopped rendering inside it in Chrome.
+- **Fix:** Removed the z-index. The backdrop already sat behind the hero by source order. I found it by toggling one rule at a time in the live page.
+- **Lesson:** When something vanishes after a CSS change, bisect the new rules in the browser before guessing.
+
+### 7.9 Pinning the navbar left the logo behind
+- **Broke:** The navbar was made `position: fixed`, but the logo, its drip and the two tape strips are separate elements next to it, so they scrolled away (founder screenshot). The bag drawer was `absolute` too, so it opened at the top of the page, out of view if you had scrolled.
+- **Fix:** All of the navbar's sibling elements are pinned too, shifted by `--off` so they line up with the centred page. The bag is fixed at full screen height (`100vh / zoom`). Overscroll bounce and sideways scroll are off (`overscroll-behavior: none`, `overflow-x: clip`).
+- **Lesson:** "Pin the header" means pinning every element that looks like the header, not just the one with the header's name.
