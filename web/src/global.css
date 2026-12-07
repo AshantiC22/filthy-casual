@@ -99,3 +99,5 @@ body:has(.demo-stamp) #root { padding-bottom: 28px; }
 /* Home hero: the wall photo is already wider than the phone; shift the layers by B. */
 .stage.m.bleed [data-dc="HomeMobile"] .hero > :not([style*="inset: 0"]):not(:has(h1)) { translate: var(--bleed) 0; }
 .stage.m.bleed [data-dc="HomeMobile"] .hero > div:has(h1) { left: calc(20px + var(--bleed)) !important; right: calc(20px + var(--bleed)) !important; }
+/* Home "Gym to street": drop its solid fill so the shared texture runs behind it (no box edge). */
+.stage.m.bleed [data-dc="HomeMobile"] .gifting { background-color: transparent !important; }
