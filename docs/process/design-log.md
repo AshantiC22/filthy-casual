@@ -366,6 +366,19 @@ The founder's call: show only the shirts we actually have. That means two men's 
   - the confirmation showed it;
   - Track your order found it by number + email.
 
+## 20. Live demo on GitHub Pages
+- **Link:** https://ashantic22.github.io/filthy-casual/. Every push to `main` updates it.
+- **It's a showcase, not a shop.** GitHub Pages doesn't allow e-commerce, so:
+  - a red rubber stamp, in the same style as the PLACEHOLDER stamps, sits bottom-left on every page: "Demo store · Not open for orders · Nothing is charged";
+  - checkout's Payment section becomes a dashed crimson "PAYMENTS ARE OFF" panel. No card fields and no wallet buttons; Pay places a sample order so the confirmation page still shows;
+  - the receipt reads "Paid with: Demo order, nothing charged."
+- **Unchanged:** the canvas and the real build. The demo panel only appears in the showcase build.
+- **Checked:**
+  - desktop and mobile;
+  - deep links;
+  - every image loads under the /filthy-casual/ path;
+  - a scripted shopper went product → size M → bag → checkout → Pay → order confirmed with no console errors.
+
 ## Placeholders still to fill
 [DROP DATE] · [YOUR PRICE] · [$XX] free-shipping threshold · female model photo · $100 free-shipping threshold · checkout link · **FILTHY CASUAL product photos for the Women's/Men's Wear tiles and both gift rails (currently Gymshark placeholders), plus real product names, prices and ratings for the rails**
 

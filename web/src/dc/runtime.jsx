@@ -6,6 +6,7 @@
 //   - undefined value/checked become "" / false, null holes render as ""
 import React from "react";
 import { routeFor } from "./routes.js";
+import { withBase } from "../base.js";
 
 export class DCLogic {
   constructor(props) {
@@ -90,5 +91,5 @@ export function __style(x) {
   return out;
 }
 
-/** Canvas links ("ProductPage.dc.html", "ShopPageMobile.dc.html") -> site routes. */
-export const __href = (x) => routeFor(x);
+/** Canvas links ("ProductPage.dc.html", "ShopPageMobile.dc.html") -> site routes, under the site's base path. */
+export const __href = (x) => withBase(routeFor(x));

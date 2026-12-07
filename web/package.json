@@ -11,6 +11,8 @@
     "dc": "python3 ../tools/web/dc2react.py",
     "dev": "vite",
     "build": "vite build",
+    "build:pages": "vite build --mode pages",
+    "preview:pages": "vite preview --mode pages --port 4174",
     "preview": "vite preview --port 4173",
     "test": "node --test",
     "coverage": "node --test --experimental-test-coverage"

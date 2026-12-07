@@ -10,6 +10,7 @@ class Component extends DCLogic {
   st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
   bridge() { try { return window.FC_COMMERCE || null; } catch (err) { return null; } }   // the live site's API + Stripe; absent on the canvas
   live() { const b = this.bridge(); return !!(b && b.card); }   // Stripe's Payment Element replaces our card fields
+  showcase() { const b = this.bridge(); return !!(b && b.showcase); }   // public demo build: no payments, no card fields
   syncBridge(p) { const b = this.bridge(); if (b && b.update) b.update(p); }
   // ---- lifecycle: load -> render -> mutate -> persist -> sync
   componentDidMount() {
@@ -65,7 +66,7 @@ class Component extends DCLogic {
     if (g('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g('email'))) e.email = 'Enter a valid email';
     if (g('zip') && !/^\d{5}(-\d{4})?$/.test(g('zip'))) e.zip = '5 digits';
     if (g('phone') && g('phone').replace(/\D/g, '').length < 10) e.phone = 'Enter the full number';
-    if (this.st('pay', 'card') === 'card' && !this.live()) {
+    if (this.st('pay', 'card') === 'card' && !this.live() && !this.showcase()) {
       const d = g('card').replace(/\D/g, ''), amex = /^3[47]/.test(d);
       if (!d) e.card = 'Required'; else if (d.length !== (amex ? 15 : 16) || !this.luhn(d)) e.card = 'Check the number';
       const m = g('exp').match(/^(\d{2}) \/ (\d{2})$/);
@@ -107,7 +108,7 @@ class Component extends DCLogic {
     }).catch((err) => { if (this._alive) this.setState({ status: 'idle', busyBy: '', payErr: (err && err.message) || 'Payment didn\u2019t go through. Try again.' }); });
   }
   place(paid, wallet) {
-    if (this.bridge()) return this.placeLive();
+    if (this.bridge() && !this.showcase()) return this.placeLive();
     const { items, sample } = this.cart(), t = this.totals(items), g = (k) => this.val(k);
     this.setState({ status: 'busy', busyBy: wallet || 'pay' });
     this.later(() => {
@@ -138,6 +139,7 @@ class Component extends DCLogic {
       return;
     }
     const pm = this.st('pay', 'card'), d = this.val('card').replace(/\D/g, '');
+    if (this.showcase()) return this.place('Demo order, nothing charged');
     this.place(pm === 'card' ? (this.brand(d) || 'Card') + ' ending ' + d.slice(-4) : pm === 'klarna' ? 'Klarna, 4 payments' : 'Afterpay, 4 payments');
   }
   handlers() {
@@ -218,7 +220,8 @@ class Component extends DCLogic {
       split: this.money(Math.ceil(t.total * 100 / 4) / 100), brand: this.brand(d), brandCls: this.brand(d) ? '' : 'off',
       wallets: this.WALLETS.map((w) => ({ label: w.label, go: w.go, aria: 'Pay with ' + w.label, cls: status === 'busy' && busyBy === w.label ? 'busy' : '' })),
       alert: this.st('payErr', '') || (subm && nBad ? (nBad === 1 ? 'Fix 1 field above.' : 'Fix ' + nBad + ' fields above.') : ''), alertCls: this.st('payErr', '') || (subm && nBad) ? 'on' : '',
-      livePay: this.live(), ownPay: !this.live(), showWallets: !this.live(),
+      livePay: this.live(), ownPay: !this.live() && !this.showcase(), showWallets: !this.live() && !this.showcase(), demoPay: this.showcase(),
+      payNote: this.showcase() ? 'Payments are switched off on this demo store.' : 'Card details go straight to Stripe. We never see or store them.',
       payCls: [status === 'busy' && busyBy === 'pay' ? 'busy' : status === 'done' ? 'done' : '', sh ? (sh % 2 ? 'shA' : 'shB') : ''].join(' '),
       payLabel: status === 'busy' && busyBy === 'pay' ? 'Processing' : status === 'done' ? 'Paid' : 'Pay ' + this.money(t.total),
       busy: status === 'busy' ? 'true' : 'false', goCls: status === 'done' ? 'on' : '', goTab: status === 'done' ? '0' : '-1',
@@ -660,11 +663,23 @@ function render(v) {
                     <rect x={"4.5"} y={"10.5"} width={"15"} height={"10.5"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} />
                     <path d={"M8 10.5V7.5a4 4 0 0 1 8 0v3"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} />
                   </svg>
-                  {"Card details go straight to Stripe. We never see or store them."}
+                  {v.payNote}
                 </p>
                 {v.livePay ? (
                   <>
                     <div className={"cx-stripe"} ref={v.stripeRef}></div>
+                  </>
+                ) : null}
+                {v.demoPay ? (
+                  <>
+                    <div className={"cx-alt cx-demo"}>
+                      <b>
+                        {"Payments are off"}
+                      </b>
+                      <p>
+                        {"This is a demo store. Pay places a sample order so you can see the confirmation. Nothing is charged and no card is needed."}
+                      </p>
+                    </div>
                   </>
                 ) : null}
                 {v.ownPay ? (

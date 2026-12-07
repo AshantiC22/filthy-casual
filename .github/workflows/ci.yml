@@ -28,6 +28,8 @@ jobs:
           python3 ../tools/web/dc2react.py
           git diff --exit-code -- src/dc
       - run: npm run build
+      - name: GitHub Pages demo build (base path, showcase mode)
+        run: npm run build:pages
 
   api:
     name: API — Django tests (Stripe mocked)

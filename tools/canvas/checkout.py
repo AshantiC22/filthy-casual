@@ -236,6 +236,7 @@ CO_CSS = '''.co{--co-out:cubic-bezier(.2,.9,.25,1);--co-spring:cubic-bezier(.3,1
 .cx-brand{position:absolute;right:12px;bottom:15px;font:700 10px/1 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#0B0A09;background-color:#E6D7B8;padding:5px 6px 4px}
 .cx-brand.off{display:none}
 .cx-alt{display:flex;flex-direction:column;justify-content:center;height:100%}
+.cx-demo{height:auto;padding:22px 24px;border:2px dashed #B3241B}
 .cx-alt b{font:400 30px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
 .cx-alt p{margin:12px 0 0;max-width:460px;font-weight:600;font-size:17px;line-height:1.35;color:#CFC3A8}
 .cx-alert{min-height:24px;margin:30px 0 10px;font-weight:700;font-size:17px;color:#E0574D;visibility:hidden}
@@ -385,8 +386,9 @@ body{margin:0;background:#0B0A09}
 </section>
 <section class="cx-sec" aria-labelledby="cx-h4-{{sx}}">
 <h2 class="cx-h" id="cx-h4-{{sx}}"><span>04</span>Payment</h2>
-<p class="cx-sec-note">''' + LOCK + '''Card details go straight to Stripe. We never see or store them.</p>
+<p class="cx-sec-note">''' + LOCK + '''{{payNote}}</p>
 <sc-if value="{{livePay}}" hint-placeholder-val="{{ false }}"><div class="cx-stripe" ref="{{stripeRef}}"></div></sc-if>
+<sc-if value="{{demoPay}}" hint-placeholder-val="{{ false }}"><div class="cx-alt cx-demo"><b>Payments are off</b><p>This is a demo store. Pay places a sample order so you can see the confirmation. Nothing is charged and no card is needed.</p></div></sc-if>
 <sc-if value="{{ownPay}}" hint-placeholder-val="{{ true }}">
 <div class="cx-tabs" role="tablist" aria-label="Payment method" onKeyDown="{{tabKey}}"><sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button class="cx-tab {{tb.cls}}" type="button" role="tab" id="cx-tab-{{tb.id}}-{{sx}}" aria-selected="{{tb.sel}}" aria-controls="cx-pp-{{sx}}" tabIndex="{{tb.ti}}" onClick="{{tb.pick}}" ref="{{tb.ref}}">{{tb.label}}</button></sc-for></div>
 <div class="cx-panel" role="tabpanel" id="cx-pp-{{sx}}" aria-labelledby="{{panelBy}}">
@@ -438,6 +440,7 @@ CO_JS = r'''class Component extends DCLogic {
   st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
   bridge() { try { return window.FC_COMMERCE || null; } catch (err) { return null; } }   // the live site's API + Stripe; absent on the canvas
   live() { const b = this.bridge(); return !!(b && b.card); }   // Stripe's Payment Element replaces our card fields
+  showcase() { const b = this.bridge(); return !!(b && b.showcase); }   // public demo build: no payments, no card fields
   syncBridge(p) { const b = this.bridge(); if (b && b.update) b.update(p); }
   // ---- lifecycle: load -> render -> mutate -> persist -> sync
   componentDidMount() {
@@ -493,7 +496,7 @@ CO_JS = r'''class Component extends DCLogic {
     if (g('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g('email'))) e.email = 'Enter a valid email';
     if (g('zip') && !/^\d{5}(-\d{4})?$/.test(g('zip'))) e.zip = '5 digits';
     if (g('phone') && g('phone').replace(/\D/g, '').length < 10) e.phone = 'Enter the full number';
-    if (this.st('pay', 'card') === 'card' && !this.live()) {
+    if (this.st('pay', 'card') === 'card' && !this.live() && !this.showcase()) {
       const d = g('card').replace(/\D/g, ''), amex = /^3[47]/.test(d);
       if (!d) e.card = 'Required'; else if (d.length !== (amex ? 15 : 16) || !this.luhn(d)) e.card = 'Check the number';
       const m = g('exp').match(/^(\d{2}) \/ (\d{2})$/);
@@ -535,7 +538,7 @@ CO_JS = r'''class Component extends DCLogic {
     }).catch((err) => { if (this._alive) this.setState({ status: 'idle', busyBy: '', payErr: (err && err.message) || 'Payment didn\u2019t go through. Try again.' }); });
   }
   place(paid, wallet) {
-    if (this.bridge()) return this.placeLive();
+    if (this.bridge() && !this.showcase()) return this.placeLive();
     const { items, sample } = this.cart(), t = this.totals(items), g = (k) => this.val(k);
     this.setState({ status: 'busy', busyBy: wallet || 'pay' });
     this.later(() => {
@@ -566,6 +569,7 @@ CO_JS = r'''class Component extends DCLogic {
       return;
     }
     const pm = this.st('pay', 'card'), d = this.val('card').replace(/\D/g, '');
+    if (this.showcase()) return this.place('Demo order, nothing charged');
     this.place(pm === 'card' ? (this.brand(d) || 'Card') + ' ending ' + d.slice(-4) : pm === 'klarna' ? 'Klarna, 4 payments' : 'Afterpay, 4 payments');
   }
   handlers() {
@@ -646,7 +650,8 @@ CO_JS = r'''class Component extends DCLogic {
       split: this.money(Math.ceil(t.total * 100 / 4) / 100), brand: this.brand(d), brandCls: this.brand(d) ? '' : 'off',
       wallets: this.WALLETS.map((w) => ({ label: w.label, go: w.go, aria: 'Pay with ' + w.label, cls: status === 'busy' && busyBy === w.label ? 'busy' : '' })),
       alert: this.st('payErr', '') || (subm && nBad ? (nBad === 1 ? 'Fix 1 field above.' : 'Fix ' + nBad + ' fields above.') : ''), alertCls: this.st('payErr', '') || (subm && nBad) ? 'on' : '',
-      livePay: this.live(), ownPay: !this.live(), showWallets: !this.live(),
+      livePay: this.live(), ownPay: !this.live() && !this.showcase(), showWallets: !this.live() && !this.showcase(), demoPay: this.showcase(),
+      payNote: this.showcase() ? 'Payments are switched off on this demo store.' : 'Card details go straight to Stripe. We never see or store them.',
       payCls: [status === 'busy' && busyBy === 'pay' ? 'busy' : status === 'done' ? 'done' : '', sh ? (sh % 2 ? 'shA' : 'shB') : ''].join(' '),
       payLabel: status === 'busy' && busyBy === 'pay' ? 'Processing' : status === 'done' ? 'Paid' : 'Pay ' + this.money(t.total),
       busy: status === 'busy' ? 'true' : 'false', goCls: status === 'done' ? 'on' : '', goTab: status === 'done' ? '0' : '-1',

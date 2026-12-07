@@ -151,3 +151,20 @@ Short architecture decision records. Each one says what was decided, why, and wh
   - Real money once the Free Tier credits run out.
 - **Guardrails:** budget alerts, tagged resources, no NAT gateway while learning, labs torn down the same day, and no long-lived keys anywhere.
 - **Plan:** `docs/learning/aws-course.md` teaches it module by module, from an empty account to production.
+
+### 20. A public demo on GitHub Pages; the real store stays on AWS
+- **Decision:** Every push to `main` publishes a showcase build of the storefront to GitHub Pages at https://ashantic22.github.io/filthy-casual/.
+- **What the showcase build does:**
+  - has no API;
+  - checkout shows "Payments are off" instead of card fields, and Pay places a sample order in the browser only;
+  - shows a red "Demo store · Not open for orders" stamp on every page;
+  - is `noindex`, so search engines don't index it as the brand's store.
+- **Why:**
+  - Recruiters and friends get a live link today, long before launch.
+  - GitHub's terms say Pages isn't for running an online business or e-commerce site, and shouldn't be used for card numbers. So the demo takes no payments, and selling happens on AWS (decision 19).
+- **How:**
+  - `npm run build:pages` builds with `--mode pages`, which sets the base path `/filthy-casual/` and `VITE_SHOWCASE=1`.
+  - A small Vite plugin prefixes the compiled pages' `/img/` paths with the base path.
+  - Links carry the base path, and the router strips it.
+  - `404.html` is a copy of `index.html`, so deep links work without a server.
+

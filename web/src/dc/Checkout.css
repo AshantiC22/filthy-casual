@@ -104,6 +104,7 @@ body{margin:0;background:#0B0A09}
 [data-dc="Checkout"] .cx-brand{position:absolute;right:12px;bottom:15px;font:700 10px/1 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:#0B0A09;background-color:#E6D7B8;padding:5px 6px 4px}
 [data-dc="Checkout"] .cx-brand.off{display:none}
 [data-dc="Checkout"] .cx-alt{display:flex;flex-direction:column;justify-content:center;height:100%}
+[data-dc="Checkout"] .cx-demo{height:auto;padding:22px 24px;border:2px dashed #B3241B}
 [data-dc="Checkout"] .cx-alt b{font:400 30px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
 [data-dc="Checkout"] .cx-alt p{margin:12px 0 0;max-width:460px;font-weight:600;font-size:17px;line-height:1.35;color:#CFC3A8}
 [data-dc="Checkout"] .cx-alert{min-height:24px;margin:30px 0 10px;font-weight:700;font-size:17px;color:#E0574D;visibility:hidden}

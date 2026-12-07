@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router";
 import Stage from "./Stage.jsx";
 import OrderReturn from "./commerce/OrderReturn.jsx";
+import DemoStamp from "./DemoStamp.jsx";
+import { ROUTER_BASENAME, SHOWCASE, stripBase } from "./base.js";
 
 // Each route lazy-loads its two compiled designs, so a visitor downloads only the page they open.
 const page = (d, m) => ({ d: lazy(() => import(`./dc/${d}.jsx`)), m: lazy(() => import(`./dc/${m}.jsx`)) });
@@ -34,7 +36,7 @@ function useLinkInterception() {
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || /^[a-z]+:/i.test(href)) return;
       e.preventDefault();
-      navigate(href);
+      navigate(stripBase(href));
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -55,6 +57,7 @@ function Shell() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      {SHOWCASE && <DemoStamp />}
       <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B0A09" }} />}>
         <Routes>
           {PAGES.map((p) => (
@@ -83,7 +86,7 @@ function Shell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={ROUTER_BASENAME}>
       <Shell />
     </BrowserRouter>
   );

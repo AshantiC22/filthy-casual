@@ -2,6 +2,8 @@
 
 **Too Filthy to Be Ordinary.** The storefront for an independent gym-to-street clothing brand: designed, documented and built by its founder.
 
+**Live demo:** https://ashantic22.github.io/filthy-casual/ (a showcase build: browse, add to bag and check out; nothing is charged).
+
 ![Home page: the Watchers navbar and the Drop 01 hero](docs/images/home-hero.webp)
 
 ## What this is

@@ -46,6 +46,17 @@ Open http://localhost:5173. The admin is at http://localhost:8000/admin.
 
 **What still needs a test-mode run:** the code follows Stripe's current Checkout Sessions + Payment Element docs (API version `2026-11-18.endive`). The server side is covered by tests with Stripe mocked. The browser side (Payment Element, shipping option switch, confirm) can only be proven against a real Stripe test account. Do steps 1–5 once and note anything that differs.
 
+## Live demo (GitHub Pages)
+
+https://ashantic22.github.io/filthy-casual/ is rebuilt on every push to `main` by `.github/workflows/pages.yml`. It's a showcase build (decision 20):
+- no API and no payments;
+- checkout ends in a sample order;
+- a "demo store" stamp is on every page.
+
+To try the demo build locally: `cd web && npm run build:pages && npm run preview:pages`, then open http://localhost:4174/filthy-casual/.
+
+**One-time setup:** in the repo's Settings → Pages, set Source to **GitHub Actions**.
+
 ## Deploy (AWS)
 
 The store will run on AWS (decision 19). It's built step by step in [the AWS course](../learning/aws-course.md), which also has the diagram.
