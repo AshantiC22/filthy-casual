@@ -1,0 +1,46 @@
+# Lesson 2: S3 (Simple Storage Service)
+
+**Date:** 2026-12-08 · **Cost:** ~$0.00 · **Lab files:** `infra/s3/lesson-02/`
+
+## Goal
+Build the kind of bucket FILTHY CASUAL will use for product images: private, encrypted and locked
+down with a bucket policy. Prove that the internet can't read it, that a presigned URL can share one
+image for 5 minutes, and that an explicit Deny in a bucket policy blocks even a full-access role.
+
+## Concepts
+- **Bucket:** a container in one region. Its name is globally unique because it is part of a URL.
+- **Object:** a file plus its metadata, up to 5 TB. **Key** = its full name (`products/texture.png`).
+  The `/` is a *prefix*, not a real folder.
+- **S3 URI** `s3://bucket/key` (CLI) vs **URL** `https://bucket.s3.<region>.amazonaws.com/key` (web).
+- **Durability:** 11 nines for Standard, because it keeps copies in at least 3 AZs.
+- **Storage classes:**
+  - Standard (~$0.023/GB-month) for files used often.
+  - Standard-IA and One Zone-IA for files read rarely (cheaper storage, but a fee per read).
+  - Glacier for archives.
+  - Intelligent-Tiering moves objects between tiers automatically.
+  - Lifecycle rules move or delete objects after N days.
+- **Defaults on every new bucket:**
+  - Block Public Access is on.
+  - ACLs are disabled (Bucket owner enforced).
+  - SSE-S3 encryption at rest is on.
+  - SSE-C is blocked (since April 2026).
+- **Access:** an identity policy or a bucket policy must Allow the action, and an explicit Deny in
+  either one wins.
+- **Presigned URL:** a time-limited link signed with my credentials for one action on one object.
+  The bucket stays private.
+- **Versioning:** keeps old versions so overwrites and deletes can be undone. Every version costs
+  storage and must be deleted before the bucket can be.
+
+## Lab
+See `infra/s3/lesson-02/README.md` for the commands.
+- A: create the bucket and read its defaults.
+- B: upload, see a 403 from the public URL, then share with a presigned URL.
+- C: add a bucket policy and get an explicit deny on delete.
+- D: clean up.
+
+Results: _(filled in after running)_
+
+## What broke / how I fixed it
+| Problem | Cause | Fix |
+|---|---|---|
+| _(filled in during the lab)_ | | |
