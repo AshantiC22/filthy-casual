@@ -25,3 +25,6 @@ api/.env
 web/.env.local
 # Local setup log (scripts/setup.ps1)
 setup.log
+
+# generated policy files with account IDs
+infra/**/*.local.json
