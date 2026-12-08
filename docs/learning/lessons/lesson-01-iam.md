@@ -54,7 +54,12 @@ Understand how AWS decides "who can do what", then build a least-privilege role
   from a file. `--tags` labels it for cost and ownership tracking.
 - `aws iam put-role-policy` attaches the permission policy inline, so it lives and dies with this role.
 
-Results: _(filled in after running)_
+**Results (2026-12-08): it worked.**
+- `create-role` returned the role (RoleId prefix `AROA` = role) with the trust policy echoed back. `put-role-policy` printed nothing, which means success.
+- After `assume-role`, `get-caller-identity` showed `assumed-role/fc-lab-readonly/lesson1`.
+- `aws s3 ls` was allowed (empty output, because there are no buckets yet).
+- `aws s3 mb` failed: `AccessDenied ... not authorized to perform: s3:CreateBucket ... because no
+  identity-based policy allows the s3:CreateBucket action`. That is the implicit (default) deny.
 
 ## Interview questions
 - **User vs role?** A user has long-term credentials tied to one person or app. A role has no
@@ -75,7 +80,12 @@ Results: _(filled in after running)_
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
-| _(filled in during the lab)_ | | |
+| `get-caller-identity` failed with InvalidClientTokenId | The `default` profile held dead keys from an old account | `--profile filthy-casual`, then set `AWS_PROFILE` |
+| `$env.AWS_PROFILE = ...` errored with "property cannot be found" | PowerShell env vars use `:`, not `.` | `$env:AWS_PROFILE = "filthy-casual"` |
+| `aws s3 mb` got AccessDenied | On purpose: the role only allows `s3:ListAllMyBuckets` | Nothing to fix. It proved least privilege |
+
+**Reading AccessDenied:** it names who (the assumed-role ARN), what (the action), on what (the resource ARN)
+and why ("no identity-based policy allows" = implicit deny, not an explicit Deny).
 
 ## Resume line
 Defined least-privilege IAM roles as version-controlled JSON policies, using STS temporary
