@@ -29,6 +29,31 @@ Understand how AWS decides "who can do what", then build a least-privilege role
 4. `aws s3 ls` succeeds; `aws s3 mb` fails with AccessDenied (implicit deny).
 5. Cleanup: delete the inline policy, then the role.
 
+### Line by line: what every piece means
+**ARN:** AWS's full address for a thing. `arn:aws:iam::<account>:role/fc-lab-readonly` = the role fc-lab-readonly, in IAM, in my account.
+
+**Trust policy (WHO can become the role)**
+- `Version: 2012-10-17` is the policy language version, the same in every policy. It is not a date to change.
+- `Statement` is the list of rules. `Sid` is a human label for one rule.
+- `Effect: Allow` opens a door.
+- `Principal: arn:aws:iam::<account>:root` means identities in my own account, not the root user.
+- `Action: sts:AssumeRole` is the act of becoming the role. STS hands out the temporary keys.
+
+**Permission policy (WHAT the role can do)**
+- `Action: s3:ListAllMyBuckets` is the only thing allowed. Everything else is denied by default.
+- `Resource: *` is required, because listing buckets isn't about one bucket.
+
+**Commands**
+- `git pull` downloads the new files from GitHub. `cd` moves into the folder.
+- `$acct = aws sts get-caller-identity --query Account --output text --profile filthy-casual`: asks AWS
+  "who am I?", keeps only the account number as plain text, and stores it in a PowerShell variable.
+  `--profile` picks the saved login.
+- `Get-Content … -replace … | Set-Content` copies the template with the real account number filled in.
+  The `.local.json` copy is gitignored, so the number never reaches GitHub.
+- `aws iam create-role` creates the role and attaches the trust policy. `file://` means read the policy
+  from a file. `--tags` labels it for cost and ownership tracking.
+- `aws iam put-role-policy` attaches the permission policy inline, so it lives and dies with this role.
+
 Results: _(filled in after running)_
 
 ## Interview questions
