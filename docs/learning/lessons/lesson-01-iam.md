@@ -60,6 +60,7 @@ Understand how AWS decides "who can do what", then build a least-privilege role
 - `aws s3 ls` was allowed (empty output, because there are no buckets yet).
 - `aws s3 mb` failed: `AccessDenied ... not authorized to perform: s3:CreateBucket ... because no
   identity-based policy allows the s3:CreateBucket action`. That is the implicit (default) deny.
+- Cleanup done: temp keys removed, inline policy deleted (required before the role), role deleted. $0 spent.
 
 ## Interview questions
 - **User vs role?** A user has long-term credentials tied to one person or app. A role has no
