@@ -1,0 +1,36 @@
+# Lesson 3: CloudFront (CDN)
+
+**Date:** 2026-12-10 · **Cost:** ~$0 (don't enable WAF protections) · **Lab files:** `infra/cloudfront/lesson-03/`
+
+## Goal
+Serve the storefront's showcase build from a private S3 bucket through CloudFront over HTTPS.
+
+## Concepts
+- **CDN:** copies of files cached at 600+ edge locations close to users.
+- **Distribution:** the CloudFront setup, with a domain like `dXXXX.cloudfront.net`.
+- **Origin:** where CloudFront fetches from (here, S3).
+- **OAC:** CloudFront signs its requests to S3. The bucket policy allows only the
+  `cloudfront.amazonaws.com` service principal, with `AWS:SourceArn` set to this distribution.
+  The bucket stays private. OAC replaced OAI.
+- **Cache behavior / TTL / Cache-Control:** hashed assets get `max-age=31536000, immutable`, and
+  `index.html` gets `no-cache`.
+- **x-cache:** Hit means the edge answered; Miss means it fetched from the origin.
+- **Invalidation:** drops cached copies early. Only `/index.html` is needed (first 1,000 paths a month free).
+- **SPA routing:** 403 and 404 → `/index.html` with status 200 (with OAC, a missing key returns 403).
+- **Pricing:** pay-as-you-go, or flat-rate plans (Free, Pro, Business, Premium) with no overages.
+  WAF protections cost money on pay-as-you-go.
+
+## Lab
+See `infra/cloudfront/lesson-03/README.md`. Results: _(filled in after running)_
+
+## Interview questions
+- **Host an SPA on AWS?** Private S3, CloudFront with OAC, error responses mapped to index.html, ACM for a custom domain.
+- **Why not a public S3 website?** It's HTTP-only and needs a public bucket. CloudFront adds HTTPS, edge caching and Shield Standard.
+- **OAC vs OAI?** OAC signs with SigV4, supports KMS and all regions, and is scoped with SourceArn.
+- **Deploy without stale files?** Hashed long-cached assets, a no-cache index.html, then invalidate `/index.html`.
+- **Deep link 403?** There's no such S3 key, and OAC returns 403. Fix with a custom error response.
+
+## What broke / how I fixed it
+| Problem | Cause | Fix |
+|---|---|---|
+| _(filled in during the lab)_ | | |
