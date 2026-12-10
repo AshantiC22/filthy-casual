@@ -21,7 +21,7 @@ Serve the storefront's showcase build from a private S3 bucket through CloudFron
   WAF protections cost money on pay-as-you-go.
 
 ## Lab
-See `infra/cloudfront/lesson-03/README.md`. Results: _(filled in after running)_
+See `infra/cloudfront/lesson-03/README.md`. Results: B uploaded 126 objects, 6,588,745 bytes (~6.6 MB). _(more after running)_
 
 ## Interview questions
 - **Host an SPA on AWS?** Private S3, CloudFront with OAC, error responses mapped to index.html, ACM for a custom domain.
@@ -33,4 +33,4 @@ See `infra/cloudfront/lesson-03/README.md`. Results: _(filled in after running)_
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
-| _(filled in during the lab)_ | | |
+| `aws s3 ls"s3://..."` gave "invalid choice lss3://..." | Missing space, so `ls` and the URI merged into one word | Add the space. The error text showed the merged word |
