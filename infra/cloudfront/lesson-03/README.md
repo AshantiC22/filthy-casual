@@ -41,7 +41,8 @@ curl.exe -s -o NUL -w "%{http_code}`n" "https://$site.s3.us-east-2.amazonaws.com
 
 ## E. Deploy a change = sync + invalidate
 ```powershell
-aws cloudfront create-invalidation --distribution-id EXXXXXXXXXXXX --paths "/index.html"
+aws cloudfront create-invalidation --distribution-id EXXXXXXXXXXXX --paths "/" "/index.html"
+# "/" (default root object) is cached separately from "/index.html", so invalidate both
 ```
 
 ## F. Clean up (when done with Lesson 4)

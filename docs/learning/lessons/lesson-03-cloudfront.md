@@ -25,6 +25,11 @@ See `infra/cloudfront/lesson-03/README.md`. Results: B uploaded 126 objects, 6,5
 Error pages 403/404 → /index.html (200), and default root object index.html.
 D: `curl -I` of the CloudFront domain returned 200 with `Cache-Control: no-cache`, first
 `X-Cache: Miss from cloudfront`, then `Hit from cloudfront`. The direct S3 URL returned 403, so the bucket is still private.
+Deep link `/shop` loaded in the browser (the error-response fix works).
+E: `create-invalidation --paths "/index.html"` returned an Id and `Status: InProgress`.
+`CallerReference` is an idempotency token: the same request sent twice won't create two invalidations.
+Lesson learned: the default root object is cached under `/`, separately from `/index.html`, so a real deploy
+invalidates both: `--paths "/" "/index.html"`.
 
 ## Interview questions
 - **Host an SPA on AWS?** Private S3, CloudFront with OAC, error responses mapped to index.html, ACM for a custom domain.
@@ -36,4 +41,5 @@ D: `curl -I` of the CloudFront domain returned 200 with `Cache-Control: no-cache
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
+| Invalidated `/index.html` only | The cached `/` (default root object) is a separate cache key | Invalidate both `/` and `/index.html` |
 | `aws s3 ls"s3://..."` gave "invalid choice lss3://..." | Missing space, so `ls` and the URI merged into one word | Add the space. The error text showed the merged word |
