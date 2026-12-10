@@ -42,5 +42,4 @@ invalidates both: `--paths "/" "/index.html"`.
 | Problem | Cause | Fix |
 |---|---|---|
 | Invalidated `/index.html` only | The cached `/` (default root object) is a separate cache key | Invalidate both `/` and `/index.html` |
-| Invalidated `/index.html` only | The cached `/` (default root object) is a separate cache key | Invalidate both `/` and `/index.html` |
 | `aws s3 ls"s3://..."` gave "invalid choice lss3://..." | Missing space, so `ls` and the URI merged into one word | Add the space. The error text showed the merged word |
