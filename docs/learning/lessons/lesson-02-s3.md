@@ -43,4 +43,4 @@ Results: _(filled in after running)_
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
-| _(filled in during the lab)_ | | |
+| `aws s3 mb` failed: "Unable to locate credentials" | The `aws login` session from 2 days earlier had expired (temporary credentials, 12 h max) | Diagnose with `$env:AWS_PROFILE` and `aws configure list`, then `aws login --profile filthy-casual` |
