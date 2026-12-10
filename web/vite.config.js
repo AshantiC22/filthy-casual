@@ -30,14 +30,24 @@ function githubPages() {
   };
 }
 
+// AWS showcase build (Lesson 3: S3 + CloudFront): same demo as Pages, served from the domain root.
+// CloudFront's custom error responses do the 404 -> index.html job, so only noindex is added here.
+function noindex() {
+  return {
+    name: "fc-noindex",
+    transformIndexHtml: (html) => html.replace("</head>", '  <meta name="robots" content="noindex" />\n  </head>'),
+  };
+}
+
 // The Django API runs on :8000 in development; the dev server forwards /api to it.
 export default defineConfig(({ mode }) => {
   const pages = mode === "pages";
+  const showcase = mode === "showcase";
   return {
     base: pages ? "/filthy-casual/" : "/",
-    plugins: [react(), publicBase(), pages && githubPages()].filter(Boolean),
+    plugins: [react(), publicBase(), pages && githubPages(), showcase && noindex()].filter(Boolean),
     server: { port: 5173, proxy: { "/api": "http://127.0.0.1:8000" } },
     preview: { port: 4173, proxy: { "/api": "http://127.0.0.1:8000" } },
-    build: { outDir: pages ? "dist-pages" : "dist", sourcemap: !pages, chunkSizeWarningLimit: 900 },
+    build: { outDir: pages ? "dist-pages" : showcase ? "dist-showcase" : "dist", sourcemap: !pages && !showcase, chunkSizeWarningLimit: 900 },
   };
 });
