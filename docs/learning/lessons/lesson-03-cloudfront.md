@@ -21,7 +21,10 @@ Serve the storefront's showcase build from a private S3 bucket through CloudFron
   WAF protections cost money on pay-as-you-go.
 
 ## Lab
-See `infra/cloudfront/lesson-03/README.md`. Results: B uploaded 126 objects, 6,588,745 bytes (~6.6 MB). _(more after running)_
+See `infra/cloudfront/lesson-03/README.md`. Results: B uploaded 126 objects, 6,588,745 bytes (~6.6 MB). C: distribution `fc-showcase` created in the console with S3 + OAC, no WAF.
+Error pages 403/404 → /index.html (200), and default root object index.html.
+D: `curl -I` of the CloudFront domain returned 200 with `Cache-Control: no-cache`, first
+`X-Cache: Miss from cloudfront`, then `Hit from cloudfront`. The direct S3 URL returned 403, so the bucket is still private.
 
 ## Interview questions
 - **Host an SPA on AWS?** Private S3, CloudFront with OAC, error responses mapped to index.html, ACM for a custom domain.
