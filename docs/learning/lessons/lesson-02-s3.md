@@ -55,7 +55,12 @@ opened the image in the browser. Its query string shows how it works:
 Compare this with Lesson 1, where the message was "no identity-based policy allows", an implicit deny.
 An explicit Deny beats any Allow, even an admin's.
 
-Results for part D: _(filled in after running)_
+**Part D results:** deleted the bucket policy first (otherwise the Deny blocks the cleanup), then
+`aws s3 rb --force` deleted the object and the bucket. `aws s3 ls` was empty, so nothing is left. $0 spent.
+
+## Resume line
+Built private, encrypted S3 storage with resource-based bucket policies (HTTPS-only, delete protection)
+and time-limited presigned URLs for secure file sharing.
 
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
