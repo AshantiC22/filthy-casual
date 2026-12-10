@@ -43,7 +43,14 @@ See `infra/s3/lesson-02/README.md` for the commands.
 - Ownership: `BucketOwnerEnforced` (ACLs off).
 - Encryption: `AES256` (SSE-S3), with `SSE-C` listed under `BlockedEncryptionTypes`.
 
-Results for parts B to D: _(filled in after running)_
+**Part B results:** uploaded `products/texture.png`. The plain URL is private (403). The presigned URL
+opened the image in the browser. Its query string shows how it works:
+- `X-Amz-Algorithm=AWS4-HMAC-SHA256` is Signature Version 4.
+- `X-Amz-Credential` holds an `ASIA…` key ID (temporary), the date, the region and the service.
+- `X-Amz-Expires` is the lifetime. `X-Amz-Security-Token` is the session token.
+- `X-Amz-Signature` is the HMAC proof that the link wasn't changed.
+
+Results for parts C and D: _(filled in after running)_
 
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
