@@ -30,6 +30,8 @@ E: `create-invalidation --paths "/index.html"` returned an Id and `Status: InPro
 `CallerReference` is an idempotency token: the same request sent twice won't create two invalidations.
 Lesson learned: the default root object is cached under `/`, separately from `/index.html`, so a real deploy
 invalidates both: `--paths "/" "/index.html"`.
+`get-invalidation --query Invalidation.Status` then returned `"Completed"`.
+The distribution and bucket stay up for Lesson 4 (custom domain).
 
 ## Interview questions
 - **Host an SPA on AWS?** Private S3, CloudFront with OAC, error responses mapped to index.html, ACM for a custom domain.
@@ -43,3 +45,7 @@ invalidates both: `--paths "/" "/index.html"`.
 |---|---|---|
 | Invalidated `/index.html` only | The cached `/` (default root object) is a separate cache key | Invalidate both `/` and `/index.html` |
 | `aws s3 ls"s3://..."` gave "invalid choice lss3://..." | Missing space, so `ls` and the URI merged into one word | Add the space. The error text showed the merged word |
+
+## Resume line
+Deployed a React storefront to AWS using a private S3 origin behind CloudFront (Origin Access Control),
+with cache-control strategy for hashed assets, SPA routing via custom error responses, and targeted invalidations.
