@@ -50,7 +50,12 @@ opened the image in the browser. Its query string shows how it works:
 - `X-Amz-Expires` is the lifetime. `X-Amz-Security-Token` is the session token.
 - `X-Amz-Signature` is the HMAC proof that the link wasn't changed.
 
-Results for parts C and D: _(filled in after running)_
+**Part C results:** attached the bucket policy. `aws s3 rm` with my full-access role failed:
+`not authorized to perform: s3:DeleteObject ... with an explicit deny in a resource-based policy`.
+Compare this with Lesson 1, where the message was "no identity-based policy allows", an implicit deny.
+An explicit Deny beats any Allow, even an admin's.
+
+Results for part D: _(filled in after running)_
 
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
