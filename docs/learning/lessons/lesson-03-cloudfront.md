@@ -31,6 +31,7 @@ E: `create-invalidation --paths "/index.html"` returned an Id and `Status: InPro
 Lesson learned: the default root object is cached under `/`, separately from `/index.html`, so a real deploy
 invalidates both: `--paths "/" "/index.html"`.
 `get-invalidation --query Invalidation.Status` then returned `"Completed"`.
+WAF check: `get-distribution-config --query DistributionConfig.WebACLId` returned `""`, so no WAF and no WAF charges.
 The distribution and bucket stay up for Lesson 4 (custom domain).
 
 ## Interview questions
