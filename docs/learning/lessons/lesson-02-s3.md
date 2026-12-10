@@ -38,9 +38,16 @@ See `infra/s3/lesson-02/README.md` for the commands.
 - C: add a bucket policy and get an explicit deny on delete.
 - D: clean up.
 
-Results: _(filled in after running)_
+**Part A results:** bucket created in us-east-2.
+- Public access block: all 4 switches `true`.
+- Ownership: `BucketOwnerEnforced` (ACLs off).
+- Encryption: `AES256` (SSE-S3), with `SSE-C` listed under `BlockedEncryptionTypes`.
+
+Results for parts B to D: _(filled in after running)_
 
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
-| `aws s3 mb` failed: "Unable to locate credentials" | The `aws login` session from 2 days earlier had expired (temporary credentials, 12 h max) | Diagnose with `$env:AWS_PROFILE` and `aws configure list`, then `aws login --profile filthy-casual` |
+| `aws s3 mb` failed: "Unable to locate credentials" | `$env:AWS_PROFILE` was blank in this window, so the CLI looked at the empty default profile. (The login itself was still valid.) | Diagnosed with `$env:AWS_PROFILE` (blank) and `aws configure list`, then set `$env:AWS_PROFILE = "filthy-casual"` |
+| `aws login --profile filthy casual` gave "Unknown options: casual" | A space split the name into two arguments | Names with no spaces, or copy/paste commands |
+| `get-public-ownership-controls` gave "invalid choice" | Typo; the CLI suggested the right name | `get-bucket-ownership-controls`. Read the "Maybe you meant" hint |
