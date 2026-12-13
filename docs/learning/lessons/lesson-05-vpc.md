@@ -23,6 +23,10 @@ See `infra/vpc/lesson-05/README.md`. Results:
 - B: 4 subnets created (public-a/b, private-a/b) across us-east-2a and us-east-2b.
 - C: IGW `fc-igw` attached; `fc-public-rt` has `0.0.0.0/0 → IGW` (`Return: true`) and is associated with both public subnets.
 - D: 3 SGs. The ALB allows 443 from `0.0.0.0/0` (`CidrIpv4`). The app allows 8000 with `ReferencedGroupInfo` = the ALB SG. The DB allows 5432 with `ReferencedGroupInfo` = the app SG. `IsEgress: false` means these are inbound rules.
+- E: `describe-subnets` table showed all 4 subnets with the right CIDRs and AZs (AWS lists them in no set order).
+  `describe-route-tables` on `fc-public-rt` showed `10.20.0.0/16 → local` (Origin CreateRouteTable)
+  and `0.0.0.0/0 → igw-…` (Origin CreateRoute), both active.
+- Everything stays up ($0) for Lessons 7 to 9.
 
 ## Interview questions
 - **Public subnet?** A route to an IGW (plus a public IP on the resource).
@@ -37,3 +41,7 @@ See `infra/vpc/lesson-05/README.md`. Results:
 | `$pubA $pubB $privA $privB` gave "Unexpected token" | PowerShell parses bare variables side by side as code | Wrap them in double quotes: `"$pubA $pubB"` (string interpolation) |
 | `a$vpc = ...` gave "not recognized as the name of a cmdlet" | A stray `a` made PowerShell read it as a command name. The command failed, so no extra VPC was made | Retyped it correctly. A failed line creates nothing |
 | `$pubA` printed nothing | The create-subnet commands hadn't been run yet | Run them; a variable only holds what a command stored in it |
+
+## Resume line
+Designed and built a multi-AZ AWS VPC (public and private subnets, internet gateway, route tables)
+with a 3-tier security-group chain (ALB → app → database) using the AWS CLI.
