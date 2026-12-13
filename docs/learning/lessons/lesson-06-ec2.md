@@ -30,6 +30,10 @@ See `infra/ec2/lesson-06/README.md`. Results:
 - A: role `fc-ec2-ssm` (RoleId `AROA…`) trusts `ec2.amazonaws.com`; attached the AWS-managed `AmazonSSMManagedInstanceCore`.
   The instance profile (`AIPA…`) was created with `"Roles": []`, an empty wrapper, until `add-role-to-instance-profile`.
 - B: `fc-lab-web-sg` allows port 80 from my IP `/32` only. No port 22.
+- C: launched `t3.micro` `fc-lab-web` in `fc-public-a`; `wait instance-running`, then read its public IP.
+- D: `curl http://<ip>` returned the lab page: AZ `us-east-2a`, private IP `10.20.0.30` (inside fc-public-a's 10.20.0.0/24).
+  Session Manager shell: `whoami` = `ssm-user`; Amazon Linux 2023; nginx `active (running)`; root EBS 8 GB, 21% used;
+  cloud-init log ended with `finished ... Up 42.18 seconds`.
 
 ## Interview questions
 - **Stop vs terminate?** Stop keeps the EBS root disk and gets a new public IP on start; terminate deletes the instance (and the root disk by default).
@@ -42,4 +46,6 @@ See `infra/ec2/lesson-06/README.md`. Results:
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
-| _(filled in during the lab)_ | | |
+| `cat/etc/os-release`, `df -h/`, `tail -5/var/...` errors | Linux needs a space between a command, its options and its arguments | `cat /etc/os-release`, `df -h /`, `tail -5 /var/...` |
+| The page showed `Â·` instead of `·` | The HTML had no charset, so the UTF-8 dot was read as Windows-1252 (mojibake) | Added `<meta charset="utf-8">` to the page in user-data.sh |
+| The cloud-init log showed the IMDSv2 token | `set -x` echoes every command, including the token header, into the log | `set +x` around the token lines. Lesson: tracing can leak secrets into logs (this token expired in 5 minutes) |
