@@ -22,6 +22,7 @@ See `infra/vpc/lesson-05/README.md`. Results:
 - A: VPC `fc-vpc` created (10.20.0.0/16), DNS hostnames on.
 - B: 4 subnets created (public-a/b, private-a/b) across us-east-2a and us-east-2b.
 - C: IGW `fc-igw` attached; `fc-public-rt` has `0.0.0.0/0 → IGW` (`Return: true`) and is associated with both public subnets.
+- D: 3 SGs. The ALB allows 443 from `0.0.0.0/0` (`CidrIpv4`). The app allows 8000 with `ReferencedGroupInfo` = the ALB SG. The DB allows 5432 with `ReferencedGroupInfo` = the app SG. `IsEgress: false` means these are inbound rules.
 
 ## Interview questions
 - **Public subnet?** A route to an IGW (plus a public IP on the resource).
