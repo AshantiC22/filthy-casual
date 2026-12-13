@@ -11,7 +11,7 @@ Graduation = rebuild everything from my notes, without help.
 | 3 | CloudFront | Storefront served worldwide over HTTPS from a private bucket | ✅ |
 | 4 | Route 53 + ACM | Own domain and TLS certificate | waiting on a domain |
 | 5 | VPC | Networking: subnets, route tables, security groups | ✅ |
-| 6 | EC2 | Virtual servers, and when not to use them | |
+| 6 | EC2 | Virtual servers, and when not to use them | ✅ |
 | 7 | RDS | Postgres for the Django API | |
 | 8 | Docker + ECR | The API as a container image | |
 | 9 | ECS Fargate | Run the API without managing servers | |

@@ -34,6 +34,9 @@ See `infra/ec2/lesson-06/README.md`. Results:
 - D: `curl http://<ip>` returned the lab page: AZ `us-east-2a`, private IP `10.20.0.30` (inside fc-public-a's 10.20.0.0/24).
   Session Manager shell: `whoami` = `ssm-user`; Amazon Linux 2023; nginx `active (running)`; root EBS 8 GB, 21% used;
   cloud-init log ended with `finished ... Up 42.18 seconds`.
+- D (door test): revoked the port 80 rule; a blocked request times out (SGs drop silently) instead of being refused.
+- E: terminated the instance, deleted the SG, took apart the instance profile and role.
+  Verified: instance `terminated`, SG lookup `[]`, instance profile and role `NoSuchEntity`.
 
 ## Interview questions
 - **Stop vs terminate?** Stop keeps the EBS root disk and gets a new public IP on start; terminate deletes the instance (and the root disk by default).
@@ -49,3 +52,8 @@ See `infra/ec2/lesson-06/README.md`. Results:
 | `cat/etc/os-release`, `df -h/`, `tail -5/var/...` errors | Linux needs a space between a command, its options and its arguments | `cat /etc/os-release`, `df -h /`, `tail -5 /var/...` |
 | The page showed `Â·` instead of `·` | The HTML had no charset, so the UTF-8 dot was read as Windows-1252 (mojibake) | Added `<meta charset="utf-8">` to the page in user-data.sh |
 | The cloud-init log showed the IMDSv2 token | `set -x` echoes every command, including the token header, into the log | `set +x` around the token lines. Lesson: tracing can leak secrets into logs (this token expired in 5 minutes) |
+| `delete-role --role-name fc-ec2-ssmclear` gave NoSuchEntity | Typed `clear` onto the end of the command | Verify by name afterwards: `get-role fc-ec2-ssm` returned NoSuchEntity, so the real delete had already worked |
+
+## Resume line
+Launched EC2 instances with least-privilege instance profiles, IMDSv2 and user-data bootstrapping, and managed
+them through Systems Manager Session Manager with no SSH keys or open admin ports.
