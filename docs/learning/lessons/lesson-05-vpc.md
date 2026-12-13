@@ -18,7 +18,9 @@ an internet gateway, a public route table, and chained security groups (ALB → 
 - **Cost traps:** NAT gateways, public IPv4 (~$3.60/month each), interface endpoints, cross-AZ data.
 
 ## Lab
-See `infra/vpc/lesson-05/README.md`. Results: _(filled in after running)_
+See `infra/vpc/lesson-05/README.md`. Results:
+- A: VPC `fc-vpc` created (10.20.0.0/16), DNS hostnames on.
+- B: 4 subnets created (public-a/b, private-a/b) across us-east-2a and us-east-2b.
 
 ## Interview questions
 - **Public subnet?** A route to an IGW (plus a public IP on the resource).
@@ -30,4 +32,5 @@ See `infra/vpc/lesson-05/README.md`. Results: _(filled in after running)_
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
-| _(filled in during the lab)_ | | |
+| `$pubA $pubB $privA $privB` gave "Unexpected token" | PowerShell parses bare variables side by side as code | Wrap them in double quotes: `"$pubA $pubB"` (string interpolation) |
+| `$pubA` printed nothing | The create-subnet commands hadn't been run yet | Run them; a variable only holds what a command stored in it |
