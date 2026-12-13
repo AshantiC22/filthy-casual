@@ -25,7 +25,11 @@ my IP only, get a shell **without SSH keys** (Session Manager), prove the securi
   runs containers without servers to manage.
 
 ## Lab
-See `infra/ec2/lesson-06/README.md`. Results: _(filled in after running)_
+See `infra/ec2/lesson-06/README.md`. Results:
+- 0: found the VPC and `fc-public-a` again by their Name tags.
+- A: role `fc-ec2-ssm` (RoleId `AROA…`) trusts `ec2.amazonaws.com`; attached the AWS-managed `AmazonSSMManagedInstanceCore`.
+  The instance profile (`AIPA…`) was created with `"Roles": []`, an empty wrapper, until `add-role-to-instance-profile`.
+- B: `fc-lab-web-sg` allows port 80 from my IP `/32` only. No port 22.
 
 ## Interview questions
 - **Stop vs terminate?** Stop keeps the EBS root disk and gets a new public IP on start; terminate deletes the instance (and the root disk by default).
