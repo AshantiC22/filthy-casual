@@ -22,4 +22,9 @@ Graduation = rebuild everything from my notes, without help.
 | 14 | Lambda | Serverless jobs: order emails, image resizing | |
 | 15 | Graduation | Tear down, rebuild from notes alone | |
 
-Certification to pair with it: AWS Solutions Architect – Associate.
+## Add-on after graduation
+| # | Lesson | What it adds | Status |
+|---|---|---|---|
+| 16 | Kubernetes | The API on Kubernetes: locally with kind/minikube (free), then a short EKS lab (control plane ~$73/month, so build and tear down the same day) | |
+
+Certifications to pair with it: AWS Solutions Architect – Associate (cloud roles); CKA later for DevOps/platform roles.
