@@ -27,7 +27,9 @@ from things wearing `fc-app-sg`, with a password nobody ever sees (Secrets Manag
   - Delete with a final snapshot to pause longer.
 
 ## Lab
-See `infra/rds/lesson-07/README.md`. Results: _(filled in after running)_
+See `infra/rds/lesson-07/README.md`. Results:
+- A: subnet group `fc-db-subnets` = fc-private-a (us-east-2a) + fc-private-b (us-east-2b), status Complete.
+- B: `create-db-instance` returned `creating`, `postgres`, `18.3` (AWS's default version when none is given).
 
 ## Interview questions
 - **Multi-AZ vs read replicas?** Availability (a standby with automatic failover) vs read scaling (async readable copies).
