@@ -32,6 +32,8 @@ See `infra/rds/lesson-07/README.md`. Results:
 - B: `create-db-instance` returned `creating`, `postgres`, `18.3` (AWS's default version when none is given).
   About 20 minutes later: `available`, endpoint `fc-db.<id>.us-east-2.rds.amazonaws.com`, port 5432,
   placed in us-east-2a, `PubliclyAccessible: false`, `StorageEncrypted: true`.
+- C: role `fc-db-lab-box` (EC2 trust reused from Lesson 6) + SSM + inline `read-db-secret` (one secret, one DB);
+  instance profile; test box launched in fc-public-a wearing `fc-app-sg`; `wait instance-status-ok` passed.
 
 ## Interview questions
 - **Multi-AZ vs read replicas?** Availability (a standby with automatic failover) vs read scaling (async readable copies).
@@ -43,4 +45,4 @@ See `infra/rds/lesson-07/README.md`. Results:
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
-| _(filled in during the lab)_ | | |
+| Two test boxes were running | The `run-instances` block was pasted twice; `$box` only kept the second ID | Found both by Name tag, terminated the one that wasn't `$box`. `run-instances` isn't idempotent unless you pass `--client-token` |
