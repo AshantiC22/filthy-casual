@@ -30,6 +30,8 @@ from things wearing `fc-app-sg`, with a password nobody ever sees (Secrets Manag
 See `infra/rds/lesson-07/README.md`. Results:
 - A: subnet group `fc-db-subnets` = fc-private-a (us-east-2a) + fc-private-b (us-east-2b), status Complete.
 - B: `create-db-instance` returned `creating`, `postgres`, `18.3` (AWS's default version when none is given).
+  About 20 minutes later: `available`, endpoint `fc-db.<id>.us-east-2.rds.amazonaws.com`, port 5432,
+  placed in us-east-2a, `PubliclyAccessible: false`, `StorageEncrypted: true`.
 
 ## Interview questions
 - **Multi-AZ vs read replicas?** Availability (a standby with automatic failover) vs read scaling (async readable copies).
