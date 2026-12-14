@@ -9,14 +9,8 @@ Full notes: `docs/learning/lessons/lesson-07-rds.md`.
 ## 0. IDs back (new PowerShell window, repo root)
 ```powershell
 git pull
+. .\infra\ids.ps1          # dot-source: loads $vpc, $pubA, $privA, $privB, $sgApp, $sgDb ... into this window
 cd infra\rds\lesson-07
-$vpc   = aws ec2 describe-vpcs --filters "Name=tag:Name,Values=fc-vpc" --query "Vpcs[0].VpcId" --output text
-$pubA  = aws ec2 describe-subnets --filters "Name=tag:Name,Values=fc-public-a"  --query "Subnets[0].SubnetId" --output text
-$privA = aws ec2 describe-subnets --filters "Name=tag:Name,Values=fc-private-a" --query "Subnets[0].SubnetId" --output text
-$privB = aws ec2 describe-subnets --filters "Name=tag:Name,Values=fc-private-b" --query "Subnets[0].SubnetId" --output text
-$sgApp = aws ec2 describe-security-groups --filters "Name=vpc-id,Values=$vpc" "Name=group-name,Values=fc-app-sg" --query "SecurityGroups[0].GroupId" --output text
-$sgDb  = aws ec2 describe-security-groups --filters "Name=vpc-id,Values=$vpc" "Name=group-name,Values=fc-db-sg"  --query "SecurityGroups[0].GroupId" --output text
-"$vpc $pubA $privA $privB $sgApp $sgDb"
 ```
 
 ## A. DB subnet group (where RDS may place the database)
