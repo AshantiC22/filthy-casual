@@ -34,6 +34,14 @@ See `infra/rds/lesson-07/README.md`. Results:
   placed in us-east-2a, `PubliclyAccessible: false`, `StorageEncrypted: true`.
 - C: role `fc-db-lab-box` (EC2 trust reused from Lesson 6) + SSM + inline `read-db-secret` (one secret, one DB);
   instance profile; test box launched in fc-public-a wearing `fc-app-sg`; `wait instance-status-ok` passed.
+- D: Session Manager into the box, pulled the password from Secrets Manager, connected with psql 18.7 → server 18.3.
+  `\conninfo`: host address 10.20.10.51 (inside fc-private-a's 10.20.10.0/24), SSL on with TLSv1.3, Superuser off
+  (the RDS master user is not a true Postgres superuser). Created `products` with `CHECK (price_cents > 0)`,
+  inserted 2 rows, selected them back (26.00 and 24.00; use `round(price_cents/100.0, 2)` to tidy the display).
+- E: from home, `Resolve-DnsName` returned 10.20.10.51 (a public name pointing to a private IP);
+  `Test-NetConnection -Port 5432` timed out, `TcpTestSucceeded: False`. The database is unreachable from the internet.
+- F: both test boxes terminated; instance profile, SSM attachment, inline policy and role deleted (in reverse build order);
+  `stop-db-instance` returned `stopping`. AWS restarts a stopped DB after 7 days, so stop it again if needed.
 
 ## Interview questions
 - **Multi-AZ vs read replicas?** Availability (a standby with automatic failover) vs read scaling (async readable copies).
@@ -46,3 +54,9 @@ See `infra/rds/lesson-07/README.md`. Results:
 | Problem | Cause | Fix |
 |---|---|---|
 | Two test boxes were running | The `run-instances` block was pasted twice; `$box` only kept the second ID | Found both by Name tag, terminated the one that wasn't `$box`. `run-instances` isn't idempotent unless you pass `--client-token` |
+| `SELECT version();` printed nothing | Pasted on the same line as `\conninfo`; psql treated it as an extra argument and ignored it | One psql meta-command per line |
+| Prices showed as `26.0000000000000000` | Numeric division keeps many decimal places | `round(price_cents / 100.0, 2)`; store money as integer cents, format only for display |
+| `$box` would be empty in a new terminal | PowerShell variables only live in the session that set them | Used the literal instance ID for cleanup (or reload with a describe query) |
+
+## Resume line
+Provisioned a private, encrypted PostgreSQL 18 database on Amazon RDS across two private subnets, with the master password managed by Secrets Manager and read through a least-privilege IAM role. Verified it is reachable only from the app security group over TLS, and unreachable from the internet.
