@@ -1,6 +1,8 @@
 # FILTHY CASUAL API: Django + gunicorn. Configure with environment variables (see .env.example).
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# pull in Debian security fixes released since the base image was built (Lesson 8 scan: openssl, glibc)
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 # an unprivileged user to run the app (Lesson 8): a bug in the app can't act as root
 RUN useradd --create-home --uid 10001 app
 WORKDIR /app
