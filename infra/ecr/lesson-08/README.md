@@ -10,10 +10,13 @@ Both a Client and a Server section must print. No Server section = Docker Deskto
 
 ## A. Build the image
 ```powershell
-docker build -t fc-api:dev ./api
+docker build --provenance=false -t fc-api:dev ./api
 docker images fc-api
 docker history fc-api:dev
 ```
+
+`--provenance=false`: Docker Desktop otherwise wraps the image in an index with an attestation, which ECR basic
+scanning can't scan and which leaves untagged pieces in the repository.
 
 ## B. Run it alone (SQLite inside the container)
 ```powershell
