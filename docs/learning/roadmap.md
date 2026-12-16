@@ -13,7 +13,7 @@ Graduation = rebuild everything from my notes, without help.
 | 5 | VPC | Networking: subnets, route tables, security groups | ✅ |
 | 6 | EC2 | Virtual servers, and when not to use them | ✅ |
 | 7 | RDS | Postgres for the Django API | ✅ |
-| 8 | Docker + ECR | The API as a container image | |
+| 8 | Docker + ECR | The API as a container image | ✅ |
 | 9 | ECS Fargate | Run the API without managing servers | |
 | 10 | Secrets Manager | Stripe and Django secrets out of code | |
 | 11 | CloudWatch | Logs, metrics, alarms | |
