@@ -61,9 +61,36 @@ Lost `$repo` in a new terminal:
 $repo = aws ecr describe-repositories --repository-names filthy-casual/api --query "repositories[0].repositoryUri" --output text
 ```
 
-## E. Log in, tag and push
+## E. One-time setup on Windows: the ECR credential helper, then tag and push
+`docker login` to ECR fails on Windows with "The stub received bad data": the ECR token is too long for
+Windows Credential Manager. Use AWS's credential helper instead (once per PC; covers every repo in this account and region).
+
+1. Download `windows-amd64/docker-credential-ecr-login.exe` from
+   https://github.com/awslabs/amazon-ecr-credential-helper/releases
+2. Put it on PATH, then open a new terminal:
 ```powershell
-aws ecr get-login-password | docker login --username AWS --password-stdin $repo.Split('/')[0]
+New-Item -ItemType Directory -Force $HOME\bin
+Move-Item $HOME\Downloads\docker-credential-ecr-login.exe $HOME\bin\
+$u = [Environment]::GetEnvironmentVariable("Path","User")
+[Environment]::SetEnvironmentVariable("Path", "$u;$HOME\bin", "User")
+docker-credential-ecr-login version
+```
+3. Point Docker at it for this registry (writes the file, no typing):
+```powershell
+$repo = aws ecr describe-repositories --repository-names filthy-casual/api --query "repositories[0].repositoryUri" --output text
+$registry = $repo.Split('/')[0]
+$json = @"
+{
+  "auths": {},
+  "currentContext": "desktop-linux",
+  "credHelpers": { "$registry": "ecr-login" }
+}
+"@
+[IO.File]::WriteAllText("$env:USERPROFILE\.docker\config.json", $json)
+```
+4. Every push after that (no `docker login`):
+```powershell
+aws configure export-credentials --format powershell | Invoke-Expression   # helper 0.8.0 can't read `aws login` sessions directly
 $tag = git rev-parse --short HEAD
 docker tag fc-api:dev "${repo}:$tag"
 docker push "${repo}:$tag"
