@@ -1,0 +1,39 @@
+{
+  "family": "fc-api",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "256",
+  "memory": "512",
+  "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/fc-ecs-exec",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "IMAGE_URI",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8000, "protocol": "tcp" }],
+      "environment": [
+        { "name": "DJANGO_DEBUG", "value": "0" },
+        { "name": "DJANGO_ALLOWED_HOSTS", "value": "ALB_DNS" },
+        { "name": "SECURE_SSL_REDIRECT", "value": "0" },
+        { "name": "DEMO_CHECKOUT", "value": "1" },
+        { "name": "DB_HOST", "value": "DB_HOST_NAME" },
+        { "name": "DB_NAME", "value": "filthycasual" },
+        { "name": "DB_SSLMODE", "value": "require" }
+      ],
+      "secrets": [
+        { "name": "DB_USER", "valueFrom": "SECRET_ARN:username::" },
+        { "name": "DB_PASSWORD", "valueFrom": "SECRET_ARN:password::" },
+        { "name": "DJANGO_SECRET_KEY", "valueFrom": "arn:aws:ssm:us-east-2:ACCOUNT_ID:parameter/fc/django-secret-key" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/fc-api",
+          "awslogs-region": "us-east-2",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    }
+  ]
+}

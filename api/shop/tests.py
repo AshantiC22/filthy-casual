@@ -217,3 +217,15 @@ class LookupNewsletterContactTests(Base):
     def test_wrong_methods_are_refused(self):
         self.assertEqual(self.client.get("/api/checkout/session").status_code, 405)
         self.assertEqual(self.client.post("/api/products").status_code, 405)
+
+
+class HealthCheckTests(TestCase):
+    @override_settings(ALLOWED_HOSTS=["api.example.com"], SECURE_SSL_REDIRECT=True)
+    def test_health_answers_a_load_balancer_calling_by_private_ip(self):
+        r = self.client.get("/api/health", HTTP_HOST="10.20.1.37:8000")
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.json()["ok"])
+
+    @override_settings(ALLOWED_HOSTS=["api.example.com"])
+    def test_other_paths_still_check_the_host(self):
+        self.assertEqual(self.client.get("/api/products", HTTP_HOST="10.20.1.37:8000").status_code, 400)

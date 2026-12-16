@@ -64,6 +64,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # First on purpose: the load balancer's health check calls the task by its private IP, which isn't in
+    # ALLOWED_HOSTS and isn't HTTPS. This answers /api/health before the host check and the SSL redirect.
+    "config.middleware.HealthCheckMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -100,7 +103,19 @@ def database_from_url(url):
             "CONN_MAX_AGE": 60, "OPTIONS": {"sslmode": env("DB_SSLMODE", "prefer")}}
 
 
-DATABASES = {"default": database_from_url(env("DATABASE_URL"))}
+def database_from_parts():
+    """DB_HOST, DB_NAME, DB_USER, DB_PASSWORD (+ DB_PORT) -> Django DATABASES entry.
+
+    On ECS the password comes straight out of the RDS-managed secret as its own variable,
+    so it never has to be pasted into a URL (where characters like @ or / would break it).
+    """
+    return {"ENGINE": "django.db.backends.postgresql", "NAME": env("DB_NAME", "postgres"), "USER": env("DB_USER", ""),
+            "PASSWORD": env("DB_PASSWORD", ""), "HOST": env("DB_HOST"), "PORT": env("DB_PORT", "5432"),
+            "CONN_MAX_AGE": 60, "OPTIONS": {"sslmode": env("DB_SSLMODE", "prefer")}}
+
+
+DATABASES = {"default": database_from_url(env("DATABASE_URL")) if env("DATABASE_URL") or not env("DB_HOST")
+             else database_from_parts()}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_PASSWORD_VALIDATORS = [
