@@ -23,10 +23,28 @@ database, with every secret injected by ECS and every log line in CloudWatch.
 See `infra/ecs/lesson-09/README.md`.
 
 ## Results
+- **Live:** `GET /api/health` and `/api/products` answered through the load balancer (`fc-alb-…elb.amazonaws.com`), with products read from RDS.
+- **Target health:** one target, `10.20.1.197`, `healthy`. The load balancer reaches the task by its private IP.
+- **Logs in CloudWatch:** 18 migrations ran on the empty RDS database, catalog seeded (49 new variants), gunicorn booted 3 workers.
+  From "started 1 tasks" to the first healthy check took about 45 s, well inside the 120 s grace period.
+- **Load balancer = 2 nodes:** health checks came from 10.20.1.150 and 10.20.0.6, one per availability zone, each every 15 s.
+  My own curl showed up as 10.20.0.6: the app only sees the load balancer (my real IP is in `X-Forwarded-For`).
+- **Self-healing:** stopped the task on purpose. The service deregistered it, drained it, started a new task, registered it
+  and reached steady state again: 48 s from kill to serving, no human involved. The gap returned 503 because there was only 1 task.
+- **Secrets:** the DB username and password came from the RDS-managed secret and the Django key from Parameter Store,
+  injected by ECS at start. Nothing secret is in the task definition.
+- **Image cache:** rebuild took 2.2 s; the push uploaded 2 of 11 layers.
+- **Torn down the same day:** service, load balancer, target group, port 80 rule; database stopped.
+
 
 ## What broke / how I fixed it
 | Problem | Cause | Fix |
 |---|---|---|
+| (caught before deploy) Health check would get 400 forever | The load balancer calls the task by private IP, which isn't in `ALLOWED_HOSTS` | `config/middleware.py` answers `/api/health` before Django's host check and SSL redirect; 2 tests |
+| Events showed no replacement after `stop-task` | Asked right after the kill, before the service reacted | Wait about 2 minutes, then read the events again (newest first) |
+| `ResourceInUse` deleting the target group | The listener is cleaned up a little after the load balancer is deleted | `Start-Sleep 30`, then delete the target group again |
+| Database ran about 10 hours unused | Started it, then paused the lesson overnight | Stop the database whenever the lab pauses for more than an hour |
+| Knew the commands but couldn't answer "how does it work" | Focused on running the steps, not the picture | From Lesson 10: picture first, then commands, then a 3-line recap in my own words |
 
 ## Interview questions
 - **Task definition vs task vs service?** Recipe, one running copy, and the thing that keeps the right number running.
@@ -37,3 +55,4 @@ See `infra/ecs/lesson-09/README.md`.
 - **What happens if a task dies?** The service notices the count is below desired and starts a replacement; the ALB only sends traffic once it passes health checks.
 
 ## Resume line
+Deployed a containerized Django API to Amazon ECS on Fargate behind an Application Load Balancer, with health checks, a startup grace period and CloudWatch logging. Injected database and Django secrets at runtime from Secrets Manager and Parameter Store through a least-privilege execution role, and proved self-healing by killing the running task: the service replaced it and was serving again in 48 seconds.

@@ -130,6 +130,7 @@ aws ecs update-service --cluster fc-cluster --service fc-api --desired-count 0 -
 aws ecs delete-service --cluster fc-cluster --service fc-api --force --query "service.status"
 aws elbv2 delete-load-balancer --load-balancer-arn $alb
 aws elbv2 wait load-balancers-deleted --load-balancer-arns $alb
+Start-Sleep 30   # the listener is cleaned up a little after the load balancer; too soon = ResourceInUse
 aws elbv2 delete-target-group --target-group-arn $tg
 aws ec2 revoke-security-group-ingress --group-id $sgAlb --protocol tcp --port 80 --cidr "$myIp/32"
 aws rds stop-db-instance --db-instance-identifier fc-db --query "DBInstance.DBInstanceStatus"
